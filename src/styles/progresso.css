@@ -1,0 +1,159 @@
+/* ---------- meu progresso ---------- */
+.prog { padding: 24px 44px 48px; max-width: 1000px; display: flex; flex-direction: column; gap: 20px; }
+.prog h1 { margin: 0; font-size: 26px; letter-spacing: -.01em; }
+.prog header p { margin: 6px 0 0; max-width: 62ch; line-height: 1.5; }
+.prog-nome, .cert-acoes label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--tx-2); max-width: 420px; }
+.prog-nome input, .cert-acoes input {
+  min-height: 44px; padding: 8px 12px; background: var(--bg); color: var(--tx);
+  border: 1px solid var(--linha-2); border-radius: 6px; font: 15px var(--sans);
+}
+.prog-numeros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.prog-numeros > div { background: var(--bg-painel); border: 1px solid var(--linha); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 2px; }
+.prog-numeros b { font: 400 30px var(--display); letter-spacing: .01em; }
+.prog-trilha h2 { margin: 2px 0; font-size: 20px; font-weight: 600; }
+.prog-topo { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.prog-rolagem { overflow-x: auto; }
+.prog-tabela { width: 100%; border-collapse: collapse; font-size: 14px; }
+.prog-tabela th { text-align: left; font: 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--mut); }
+.prog-tabela th, .prog-tabela td { padding: 10px 12px 10px 0; border-top: 1px solid var(--linha); vertical-align: top; }
+.prog-tabela a { text-decoration: none; color: var(--tx); }
+.prog-tabela a:hover { color: var(--trilha); }
+.prog-ok { color: #7EE08F; }
+
+/* ---------- certificado ---------- */
+.cert-tela { min-height: 100%; padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 18px; background: var(--bg-fundo); }
+.cert-aviso { margin: auto; max-width: 460px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.cert-aviso h1 { margin: 0; font: 400 44px var(--display); text-transform: uppercase; }
+.cert-aviso p { margin: 0; line-height: 1.5; color: var(--tx-2); }
+.cert-acoes { width: min(100%, 980px); display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
+.cert-acoes label { flex: 1 1 260px; }
+.cert-acoes .btn-pri { min-height: 44px; cursor: pointer; }
+.cert-acoes .btn-pri:disabled { opacity: .45; cursor: default; }
+.cert-acoes p { flex-basis: 100%; margin: 0; font-size: 13px; }
+.cert-acoes .cert-pend { color: var(--amarelo); }
+
+/* a folha: A4 paisagem; as medidas internas são relativas à largura para a tela e o PDF saírem iguais */
+.cert {
+  container-type: inline-size; width: min(100%, 980px); aspect-ratio: 297 / 210; flex-shrink: 0;
+  background: var(--papel); color: var(--tinta); color-scheme: light; box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
+  font-family: var(--mangá);
+}
+.cert-moldura {
+  position: relative; height: 100%; margin: 0; padding: 5cqw 7cqw 4cqw; overflow: hidden;
+  border: 1.6cqw solid var(--papel); outline: .35cqw solid var(--tinta); outline-offset: -1.2cqw;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.cert-moldura::before {
+  content: ""; position: absolute; inset: 0; opacity: .16; pointer-events: none;
+  background-image: radial-gradient(var(--tinta) .16cqw, transparent .19cqw); background-size: .9cqw .9cqw;
+  -webkit-mask: linear-gradient(to top, #000 0 12%, transparent 42%); mask: linear-gradient(to top, #000 0 12%, transparent 42%);
+}
+.cert-moldura > * { position: relative; }
+.cert header { display: flex; align-items: center; gap: 1.4cqw; text-align: left; }
+.cert header svg { width: 5.4cqw; height: 5.4cqw; }
+.cert-inst { display: block; font-weight: 700; font-size: 2cqw; line-height: 1.2; }
+.cert-curso { display: block; font: 1.25cqw var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); }
+.cert h1 { margin: 2.4cqw 0 1.4cqw; font: 400 7.2cqw/1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.cert-texto { margin: 0; max-width: 70cqw; font-size: 1.75cqw; line-height: 1.55; }
+.cert-nome { margin: 1.2cqw 0 1.6cqw; padding: 0 3cqw .5cqw; border-bottom: .3cqw solid var(--destaque); font-weight: 700; font-size: 3.6cqw; line-height: 1.2; }
+.cert-data { margin: 1.6cqw 0 0; font-size: 1.5cqw; }
+.cert footer { margin-top: auto; display: flex; justify-content: center; gap: 9cqw; }
+.cert-ass { min-width: 26cqw; display: flex; flex-direction: column; gap: .2cqw; }
+.cert-rubrica { min-height: 4.4cqw; padding: 0 1cqw; font: 600 3.4cqw/1.25 var(--cursiva); color: #1B2A6B; white-space: nowrap; }
+.cert-ass-nome { padding-top: .7cqw; border-top: .2cqw solid var(--tinta); font-weight: 700; font-size: 1.5cqw; }
+.cert-ass small { font: 1.1cqw var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-2); }
+.cert-nota { margin: 1.6cqw 0 0; font-size: 1.05cqw; color: var(--tinta-2); }
+
+@media (max-width: 900px) {
+  .prog { padding: 20px 18px 40px; }
+  .prog-numeros { grid-template-columns: 1fr; }
+  .cert-tela { padding: 12px; }
+}
+
+/* ---------- PDF: só a folha, em A4 paisagem ---------- */
+@page { size: A4 landscape; margin: 0; }
+@media print {
+  html, body, #root { height: auto; background: #fff; }
+  .ide-titulo, .ide-atividades, .ide-lateral, .ide-fundo, .ide-abas, .ide-status, .cert-acoes { display: none !important; }
+  .ide, .ide-corpo, .ide-main, .ide-editor { display: block; height: auto; overflow: visible; }
+  .cert-tela { padding: 0; background: #fff; }
+  .cert { width: 297mm; height: 210mm; box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ---------- mapa de progresso: git log --graph ---------- */
+.mapa { padding: 24px 44px 48px; max-width: 1100px; display: flex; flex-direction: column; gap: 20px; }
+.mapa h1 { margin: 0; font-size: 26px; letter-spacing: -.01em; }
+.mapa header p { margin: 6px 0 0; max-width: 70ch; line-height: 1.5; }
+.mapa-legenda { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--tx-2); }
+.mapa-legenda li { display: flex; align-items: center; gap: 7px; }
+.mapa-bola { width: 12px; height: 12px; border-radius: 50%; border: 2.5px solid var(--tx-2); }
+.mapa-bola.feito { background: var(--tx-2); }
+.mapa-bola.atual { border-width: 4px; }
+.mapa-traco { width: 18px; height: 3px; border-radius: 2px; }
+.mapa-log { position: relative; background: var(--bg-painel); border: 1px solid var(--linha); border-radius: 10px; padding: 8px 0; overflow-x: auto; }
+.mapa-log svg { position: absolute; left: 12px; top: 8px; pointer-events: none; }
+.mapa-linhas { list-style: none; margin: 0; padding: 0 12px 0 calc(var(--larg) + 20px); min-width: 520px; }
+.mapa-linhas li { height: var(--alt); display: flex; }
+.mapa-linhas li > * { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 0 10px; border-radius: 6px; text-decoration: none; color: var(--tx-2); }
+.mapa-linhas a:hover { background: #1C2330; color: var(--tx); }
+.mapa-linhas li.feito > *, .mapa-linhas li.atual > * { color: var(--tx); }
+.mapa-hash { flex-shrink: 0; width: 5.2em; font-size: 12.5px; color: var(--mut); }
+.mapa-titulo { flex-shrink: 0; white-space: nowrap; font-size: 14.5px; }
+.mapa-head { margin-left: 8px; padding: 1px 6px; border-radius: 4px; background: var(--amarelo); color: #1A1406; font: 700 11.5px var(--mono); vertical-align: 1px; }
+.mapa-elo { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 2px 8px; border: 1px dashed var(--amarelo); border-radius: 5px; font-size: 12.5px; color: var(--tx-2); }
+.lat-secao { margin-top: 18px; }
+
+/* ---------- commit do episódio: o diff do conhecimento ---------- */
+.commit-fundo { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 16px; background: rgba(5, 6, 8, .78); }
+.commit { width: min(100%, 640px); max-height: calc(100dvh - 32px); overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 22px; background: var(--bg-painel); border: 1px solid var(--linha-2); border-top: 3px solid var(--trilha); border-radius: 10px; }
+.commit > * { flex-shrink: 0; }   /* em tela baixa a caixa rola; os itens não encolhem */
+.commit-cab, .commit-meta { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; }
+.commit-hash { color: var(--amarelo); }
+.commit-ramo { color: var(--trilha); }
+.commit-meta { color: var(--mut); font-size: 12.5px; }
+.commit h2 { margin: 6px 0 0; font-size: 21px; line-height: 1.25; }
+.commit > p { margin: 0; }
+.commit-arquivo { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; padding: 8px 12px; background: var(--bg-barra); border: 1px solid var(--linha); border-bottom: 0; border-radius: 6px 6px 0 0; font-size: 13px; color: var(--tx-2); }
+.commit-arquivo .mais { color: #7EE08F; } .commit-arquivo .menos { color: #FF9A94; }
+.commit-diff { list-style: none; margin: -10px 0 0; padding: 0; border: 1px solid var(--linha); border-radius: 0 0 6px 6px; overflow: hidden; font-size: 13.5px; line-height: 1.5; }
+.commit-diff li { display: grid; grid-template-columns: 1.4em minmax(0, 1fr); padding: 6px 12px; }
+.commit-diff li.mais { background: rgba(63, 185, 80, .14); color: #C9F2D0; }
+.commit-diff li.menos { background: rgba(248, 81, 73, .13); color: #FFC9C5; text-decoration: line-through; text-decoration-color: rgba(255, 154, 148, .7); }
+.commit-diff li.menos > span:first-child { text-decoration: none; display: inline-block; }
+.commit-quiz { color: var(--tx-2); font-size: 13px; }
+.commit-acoes { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
+.commit-acoes button { min-height: 44px; padding: 0 14px; background: none; border: 1px solid var(--linha-2); border-radius: 8px; color: var(--tx); font: 600 14px var(--sans); cursor: pointer; }
+
+@media (max-width: 900px) {
+  .mapa { padding: 20px 14px 40px; }
+}
+
+.mapa-curso { display: flex; flex-direction: column; gap: 12px; }
+
+/* ---------- conta do aluno ---------- */
+.conta { padding: 24px 44px 48px; max-width: 560px; display: flex; flex-direction: column; gap: 16px; }
+.conta h1 { margin: 0; font-size: 26px; letter-spacing: -.01em; }
+.conta-caixa { margin: 0; background: var(--bg-painel); border: 1px solid var(--linha); border-radius: 10px; padding: 20px; line-height: 1.5; }
+.conta-form { display: flex; flex-direction: column; gap: 14px; }
+.conta-form p { margin: 0; }
+.conta-form label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--tx-2); }
+.conta-form input { min-height: 44px; padding: 8px 12px; background: var(--bg); color: var(--tx); border: 1px solid var(--linha-2); border-radius: 6px; font: 15px var(--sans); }
+.conta-linha { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+.conta .btn-pri { min-height: 44px; cursor: pointer; }
+.conta .btn-pri:disabled { opacity: .45; cursor: default; }
+.conta-btn { min-height: 44px; padding: 0 14px; background: none; border: 1px solid var(--linha-2); border-radius: 8px; color: var(--tx); font: 600 14px var(--sans); cursor: pointer; }
+.conta-erro { color: #FF9A94; } .conta-ok { color: #7EE08F; }
+.cert-acoes .cert-ok { color: #7EE08F; flex-basis: 100%; font-size: 15px; }
+.cert-acoes > p:not(.mut):not(.cert-pend):not(.cert-ok) { font-size: 14.5px; line-height: 1.5; color: var(--tx); }
+.cert-legenda { width: min(100%, 980px); margin: 0; font-size: 13px; }
+.cert-nota .mono { font-size: 1.15cqw; letter-spacing: .08em; color: var(--tinta); }
+@media (max-width: 900px) { .conta { padding: 20px 18px 40px; } }
+@media print { .cert-legenda { display: none !important; } }
+
+.prog-alerta { margin: 6px 0 0; max-width: 62ch; padding: 12px 14px; border: 1px solid var(--amarelo); border-radius: 8px; line-height: 1.5; color: var(--tx-2); }
+.prog-alerta b { color: var(--tx); }
+.prog-sem { color: var(--amarelo); font-size: 13px; }
+.commit-sem { margin: 0; padding: 10px 12px; border: 1px solid var(--amarelo); border-radius: 6px; font-size: 13px; line-height: 1.5; color: var(--tx-2); }
+
+.conta-pend { padding: 10px 12px; border: 1px solid var(--amarelo); border-radius: 6px; color: var(--tx-2); }
+.conta-pend b { color: var(--tx); }

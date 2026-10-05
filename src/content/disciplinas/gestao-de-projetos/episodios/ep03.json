@@ -1,0 +1,470 @@
+{
+  "numero": 3,
+  "titulo": "A certidão de nascimento",
+  "subtitulo": "Definição de projetos",
+  "elenco": [
+    {
+      "personagem": "kaito",
+      "expressao": "normal"
+    },
+    {
+      "personagem": "yumi",
+      "expressao": "happy"
+    }
+  ],
+  "topicos": [
+    "Custo da mudança",
+    "Objetivos SMART",
+    "Escopo e não-escopo",
+    "Scope creep",
+    "TAP",
+    "Premissa × restrição × risco"
+  ],
+  "cenas": [
+    {
+      "titulo": "Abertura",
+      "visual": {
+        "type": "title"
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Temos o pitch e o MVP. Agora posso programar?"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Ainda não. Primeiro vamos definir o projeto por escrito. É a conversa difícil feita antes, com todos de acordo."
+        }
+      ]
+    },
+    {
+      "titulo": "Custo da mudança",
+      "visual": {
+        "type": "curve",
+        "path": "M24 164 C 170 162, 270 140, 386 18",
+        "labels": [
+          {
+            "x": 18,
+            "y": 74,
+            "t": "no papel: minutos",
+            "s": 2
+          },
+          {
+            "x": 78,
+            "y": 14,
+            "t": "no código pronto: semanas",
+            "s": 2,
+            "cls": "pin"
+          },
+          {
+            "x": 88,
+            "y": 98,
+            "t": "tempo do projeto →",
+            "s": 1,
+            "cls": "plain"
+          },
+          {
+            "x": 14,
+            "y": 5,
+            "t": "custo de mudar ↑",
+            "s": 1,
+            "cls": "plain"
+          }
+        ],
+        "note": {
+          "t": "Definir não é engessar: até times ágeis definem visão, objetivo e limites antes de começar.",
+          "s": 3
+        }
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Olha essa curva: o custo de mudar algo cresce conforme o projeto avança.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Corrigir um mal-entendido no papel leva minutos. No código pronto, custa semanas e a moral do time.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Mas e o ágil? Não era para não planejar?",
+          "passo": 3,
+          "expressao": "surprised"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Todo time sério define o essencial antes. Sem objetivo claro, tudo parece prioridade e a equipe corre para lugar nenhum.",
+          "passo": 3
+        }
+      ]
+    },
+    {
+      "titulo": "Objetivo SMART",
+      "visual": {
+        "type": "cards",
+        "n": 5,
+        "big": true,
+        "items": [
+          {
+            "tag": "S",
+            "h": "Específico",
+            "p": "Diz exatamente o que será alcançado.",
+            "s": 2
+          },
+          {
+            "tag": "M",
+            "h": "Mensurável",
+            "p": "Tem número ou critério verificável.",
+            "s": 2
+          },
+          {
+            "tag": "A",
+            "h": "Atingível",
+            "p": "Desafiador, mas possível com os recursos reais.",
+            "s": 3
+          },
+          {
+            "tag": "R",
+            "h": "Relevante",
+            "p": "Conectado ao problema e ao valor do produto.",
+            "s": 3
+          },
+          {
+            "tag": "T",
+            "h": "Temporal",
+            "p": "Tem prazo: até quando faz parte do objetivo.",
+            "s": 4
+          }
+        ],
+        "note": {
+          "t": "“Fazer um app legal de agendamento” vira “Lançar até 14/12 o MVP do PetHora com agendamento online funcionando, testado por 3 petshops reais.”",
+          "s": 5
+        }
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "O objetivo do projeto precisa ser SMART.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Específico: diz exatamente o que será alcançado. Mensurável: tem um número ou critério para saber se chegou.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Atingível: desafiador, mas possível. Relevante: conectado ao problema real do cliente.",
+          "passo": 3
+        },
+        {
+          "personagem": "yumi",
+          "texto": "E temporal: tem prazo. Os erros mais comuns são esquecer o M e o T.",
+          "passo": 4
+        },
+        {
+          "personagem": "lurdes",
+          "texto": "Agora sim! Esse objetivo eu entendo e consigo cobrar.",
+          "passo": 5,
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "Escopo",
+      "visual": {
+        "type": "versus",
+        "l": {
+          "h": "Escopo",
+          "s": 1,
+          "items": [
+            [
+              "Cadastro de serviços",
+              1
+            ],
+            [
+              "Agenda semanal",
+              1
+            ],
+            [
+              "Confirmação automática por e-mail",
+              1
+            ]
+          ]
+        },
+        "r": {
+          "h": "Não-escopo",
+          "s": 2,
+          "items": [
+            [
+              "Pagamento online",
+              2
+            ],
+            [
+              "App mobile nativo",
+              2
+            ],
+            [
+              "Vários idiomas",
+              2
+            ],
+            [
+              "+ “só mais uma coisinha”",
+              3
+            ],
+            [
+              "+ “e mais esta aqui”",
+              3
+            ]
+          ]
+        },
+        "note": {
+          "t": "Scope creep: o escopo cresce “só mais uma coisinha” por vez até explodir prazo e orçamento.",
+          "s": 4
+        }
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "O escopo é a cerca do projeto: as entregas que vamos produzir, descritas como resultados verificáveis.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "O não-escopo é o que alguém poderia esperar, mas não virá. Escrever evita decepção lá na frente.",
+          "passo": 2
+        },
+        {
+          "personagem": "lurdes",
+          "texto": "E se eu pedir só mais uma coisinha? E depois mais outra?",
+          "passo": 3,
+          "expressao": "happy"
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Isso é o scope creep, o vilão da disciplina!",
+          "passo": 4,
+          "expressao": "surprised"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "O antídoto: não-escopo por escrito e a pergunta do triângulo. O que ajustamos?",
+          "passo": 4
+        }
+      ]
+    },
+    {
+      "titulo": "O TAP",
+      "visual": {
+        "type": "cards",
+        "n": 4,
+        "items": [
+          {
+            "tag": "1",
+            "h": "Identificação",
+            "p": "Nome, equipe, patrocinador, data",
+            "s": 2
+          },
+          {
+            "tag": "2",
+            "h": "Justificativa",
+            "p": "O problema, vindo do pitch",
+            "s": 2
+          },
+          {
+            "tag": "3",
+            "h": "Objetivo SMART",
+            "p": "Mensurável e com prazo",
+            "s": 2
+          },
+          {
+            "tag": "4",
+            "h": "Escopo resumido",
+            "p": "Principais entregas do MVP",
+            "s": 2
+          },
+          {
+            "tag": "5",
+            "h": "Não-escopo",
+            "p": "O que não será feito",
+            "s": 3
+          },
+          {
+            "tag": "6",
+            "h": "Premissas e restrições",
+            "p": "O que assumimos e os limites",
+            "s": 3
+          },
+          {
+            "tag": "7",
+            "h": "Riscos iniciais",
+            "p": "Os 3 a 5 maiores perigos",
+            "s": 3
+          },
+          {
+            "tag": "8",
+            "h": "Marcos macro",
+            "p": "Datas-chave do projeto",
+            "s": 3
+          }
+        ],
+        "note": {
+          "t": "Uma página. TAP é alinhamento, não romance.",
+          "s": 4
+        }
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Tudo isso vai para o Termo de Abertura do Projeto, o TAP. A certidão de nascimento: autoriza o projeto a existir.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Identificação, justificativa vinda do pitch, objetivo SMART e escopo resumido.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Depois não-escopo, premissas e restrições, riscos iniciais e os marcos macro. Oito seções.",
+          "passo": 3
+        },
+        {
+          "personagem": "yumi",
+          "texto": "E tudo em uma página só.",
+          "passo": 4,
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "Premissa, restrição, risco",
+      "visual": {
+        "type": "cards",
+        "n": 3,
+        "items": [
+          {
+            "h": "Premissa",
+            "p": "O que ASSUMIMOS como verdade. “Os petshops têm internet.” Se cair, o plano muda.",
+            "s": 2,
+            "only": 2
+          },
+          {
+            "h": "Restrição",
+            "p": "Limite IMPOSTO de fora. “Entrega até 18/12.” “Só ferramentas gratuitas.” Planeja-se dentro dela.",
+            "s": 3,
+            "only": 3
+          },
+          {
+            "h": "Risco",
+            "p": "Evento INCERTO. “Um membro pode trancar a disciplina.” Monitora-se e prepara-se.",
+            "s": 4,
+            "only": 4
+          }
+        ],
+        "note": {
+          "t": "Pergunte sempre: isso foi assumido, imposto ou é incerto?",
+          "s": 5
+        }
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Agora a confusão campeã: premissa, restrição e risco.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Premissa é o que assumimos como verdade para planejar. Se ela cair, o plano muda.",
+          "passo": 2
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Restrição é um limite imposto de fora, inegociável. A gente planeja dentro dela.",
+          "passo": 3
+        },
+        {
+          "personagem": "kaito",
+          "texto": "E risco é um evento incerto que, se acontecer, impacta o projeto.",
+          "passo": 4
+        },
+        {
+          "personagem": "lurdes",
+          "texto": "Então “prazo apertado” é restrição, não risco?",
+          "passo": 5,
+          "expressao": "surprised"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Isso! É imposto e certo. Risco é o que pode ou não acontecer.",
+          "passo": 5,
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "Revisão",
+      "visual": {
+        "type": "sort",
+        "prompt": "Premissa, restrição ou risco?",
+        "cats": [
+          "Premissa",
+          "Restrição",
+          "Risco"
+        ],
+        "items": [
+          [
+            "A equipe terá 4 horas por semana para o projeto",
+            0,
+            "é algo que assumimos para poder planejar."
+          ],
+          [
+            "Só podemos usar ferramentas gratuitas",
+            1,
+            "é um limite imposto, inegociável."
+          ],
+          [
+            "A API de e-mail pode passar a cobrar",
+            2,
+            "é incerto: pode ou não acontecer."
+          ],
+          [
+            "A entrega final é até 18/12",
+            1,
+            "o prazo é imposto e certo."
+          ],
+          [
+            "O cliente pode sumir no meio do projeto",
+            2,
+            "é um evento incerto que impactaria o projeto."
+          ],
+          [
+            "Os petshops já usam WhatsApp",
+            0,
+            "assumimos como verdade; se não for, o plano muda."
+          ]
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Classifique cada frase. Pergunte: foi imposto, assumido ou é incerto?"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Fim do episódio 3! No próximo, o TAP ganha EAP, cronograma e matriz de riscos.",
+          "expressao": "happy"
+        }
+      ]
+    }
+  ],
+  "conexoes": [
+    {
+      "disciplina": "front-end",
+      "episodio": 3,
+      "motivo": "os requisitos da Atividade Prática I são o escopo do seu projeto"
+    }
+  ]
+}

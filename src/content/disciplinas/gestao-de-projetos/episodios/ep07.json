@@ -1,0 +1,301 @@
+{
+  "numero": 7,
+  "titulo": "Hora do checkpoint",
+  "subtitulo": "Trabalhos práticos",
+  "elenco": [
+    {
+      "personagem": "kaito",
+      "expressao": "surprised"
+    },
+    {
+      "personagem": "lurdes",
+      "expressao": "normal"
+    }
+  ],
+  "topicos": [
+    "O que é avaliado",
+    "Rubrica",
+    "Roteiro de 5 minutos",
+    "Perguntas da banca",
+    "Checklist"
+  ],
+  "cenas": [
+    {
+      "titulo": "Abertura",
+      "visual": {
+        "type": "title"
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Semana que vem é o checkpoint! Vou ter que montar tudo hoje à noite?",
+          "expressao": "surprised"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Se precisar montar tudo ontem à noite, já perdeu. O checkpoint avalia o pacote em uso real."
+        }
+      ]
+    },
+    {
+      "titulo": "O que é avaliado",
+      "visual": {
+        "type": "cards",
+        "n": 4,
+        "items": [
+          {
+            "h": "Visão de produto",
+            "p": "O elevator pitch, defendido em 30 segundos",
+            "s": 2
+          },
+          {
+            "h": "TAP",
+            "p": "Objetivo SMART, escopo, não-escopo, premissas, restrições e riscos",
+            "s": 2
+          },
+          {
+            "h": "PMC",
+            "p": "13 blocos coerentes, testados pela leitura de validação",
+            "s": 3
+          },
+          {
+            "h": "Ferramenta viva",
+            "p": "Cartões com dono e prazo, em movimento",
+            "s": 3
+          }
+        ],
+        "note": {
+          "t": "“Em movimento”: comentários, cartões concluídos, até um atraso admitido. Quadro montado ontem não convence.",
+          "s": 4
+        }
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Não é uma prova nova. É a demonstração de que o pacote de gestão está completo, coerente e em uso.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Primeiro, o pitch e o TAP.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Depois o PMC com os 13 blocos e a ferramenta com os cartões andando.",
+          "passo": 3
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Queremos ver a marca do uso real.",
+          "passo": 4
+        }
+      ]
+    },
+    {
+      "titulo": "Rubrica",
+      "visual": {
+        "type": "bars",
+        "items": [
+          {
+            "h": "Coerência do pacote",
+            "p": "Pitch, TAP e PMC contam a mesma história",
+            "pct": 30,
+            "s": 1
+          },
+          {
+            "h": "Qualidade dos artefatos",
+            "p": "SMART de verdade, não-escopo honesto, riscos com dono",
+            "pct": 25,
+            "s": 2
+          },
+          {
+            "h": "Ferramenta em uso",
+            "p": "Configuração completa e evidência de uso",
+            "pct": 20,
+            "s": 2
+          },
+          {
+            "h": "Apresentação",
+            "p": "Clareza, tempo, todos participam",
+            "pct": 15,
+            "s": 3
+          },
+          {
+            "h": "Autocrítica",
+            "p": "Reconhecer o que está fraco, com plano",
+            "pct": 10,
+            "s": 3
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "A rubrica. Coerência vale mais: pitch, TAP e PMC precisam contar a mesma história.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Depois a qualidade dos artefatos e a ferramenta em uso.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Apresentação vale 15%. E autocrítica 10%? Ganho nota por admitir o que está fraco?",
+          "passo": 3,
+          "expressao": "surprised"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Sim! Honestidade vale mais do que fingir perfeição.",
+          "passo": 3,
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "Roteiro de 5 minutos",
+      "visual": {
+        "type": "seq",
+        "items": [
+          {
+            "time": "0:00–1:00",
+            "h": "Pitch",
+            "p": "Elevator pitch de cor + MVP em uma frase",
+            "at": 1,
+            "only": 1
+          },
+          {
+            "time": "1:00–2:30",
+            "h": "TAP",
+            "p": "Objetivo, 2 de escopo, 1 de não-escopo, o maior risco",
+            "at": 2,
+            "only": 2
+          },
+          {
+            "time": "2:30–4:00",
+            "h": "PMC e ferramenta",
+            "p": "Canvas e o quadro ao vivo, não print",
+            "at": 3,
+            "only": 3
+          },
+          {
+            "time": "4:00–5:00",
+            "h": "Autocrítica",
+            "p": "O ponto mais fraco e o plano",
+            "at": 4,
+            "only": 4
+          }
+        ],
+        "note": {
+          "t": "Mostrar o quadro ao vivo é o momento de maior credibilidade da apresentação.",
+          "s": 3
+        }
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Um roteiro sugerido. Primeiro minuto: o pitch de cor e o MVP.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Depois o TAP em síntese: objetivo, destaques de escopo, um item de não-escopo e o risco mais alto.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Em seguida o canvas e o quadro ao vivo, com histórico de verdade.",
+          "passo": 3
+        },
+        {
+          "personagem": "yumi",
+          "texto": "E fechar com autocrítica. Todo mundo fala, ninguém decora sozinho.",
+          "passo": 4
+        }
+      ]
+    },
+    {
+      "titulo": "Perguntas da banca",
+      "visual": {
+        "type": "cards",
+        "n": 2,
+        "items": [
+          {
+            "h": "Sobre o objetivo",
+            "p": "“Se só pudessem entregar UMA coisa até 14/12, qual seria?”",
+            "s": 1
+          },
+          {
+            "h": "Sobre o não-escopo",
+            "p": "“O que vocês tiveram vontade de incluir e resistiram?”",
+            "s": 2
+          },
+          {
+            "h": "Sobre o risco",
+            "p": "“Qual desses riscos já quase aconteceu?”",
+            "s": 3
+          },
+          {
+            "h": "Sobre a ferramenta",
+            "p": "“Mostrem um cartão que mudou de status esta semana.”",
+            "s": 4
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "lurdes",
+          "texto": "Posso fazer as perguntas da banca? Se vocês só pudessem entregar uma coisa até 14/12, qual seria?",
+          "passo": 1,
+          "expressao": "happy"
+        },
+        {
+          "personagem": "lurdes",
+          "texto": "O que vocês tiveram vontade de incluir, mas resistiram?",
+          "passo": 2
+        },
+        {
+          "personagem": "lurdes",
+          "texto": "Qual desses riscos já quase aconteceu?",
+          "passo": 3
+        },
+        {
+          "personagem": "kaito",
+          "texto": "E mostrar um cartão que mudou de status esta semana. Ensaiar essas respostas é ensaiar a compreensão!",
+          "passo": 4,
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "Checklist",
+      "visual": {
+        "type": "check",
+        "prompt": "Checklist do sprint de polimento",
+        "items": [
+          "Pitch: as 5 lacunas preenchidas, alguém fala em 30s sem ler",
+          "TAP: objetivo passa no teste SMART letra por letra",
+          "TAP: não-escopo tem 3 ou mais itens específicos",
+          "PMC: 13 blocos preenchidos e leitura de validação feita",
+          "PMC: objetivo idêntico ao do TAP, mesma frase e prazo",
+          "Ferramenta: todo cartão tem responsável e prazo",
+          "Ferramenta: há evidência de uso real",
+          "Equipe: decidimos quem apresenta o quê"
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Marque o que a sua equipe já tem pronto. O que ficar em branco é o seu plano para esta semana."
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Fim do episódio 7! No próximo: revisão para a prova intermediária.",
+          "expressao": "happy"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,420 @@
+{
+  "numero": 3,
+  "titulo": "A fundação",
+  "subtitulo": "Atividade Prática I: HTML5",
+  "elenco": [
+    {
+      "personagem": "kaito",
+      "expressao": "surprised"
+    },
+    {
+      "personagem": "yumi",
+      "expressao": "happy"
+    }
+  ],
+  "topicos": [
+    "Projeto que evolui",
+    "Requisitos",
+    "Organização",
+    "3 sprints",
+    "Rubrica",
+    "Erros clássicos",
+    "Entrega"
+  ],
+  "cenas": [
+    {
+      "titulo": "Abertura",
+      "visual": {
+        "type": "title"
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "O PetHora deixou de ser exemplo: agora é o nosso Projeto Semestral!",
+          "expressao": "surprised"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Um site que evolui com o curso. Hoje nasce a estrutura HTML.",
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "O projeto que evolui",
+      "visual": {
+        "type": "seq",
+        "items": [
+          {
+            "time": "hoje",
+            "h": "HTML",
+            "p": "Estrutura estática",
+            "at": 1,
+            "only": 1
+          },
+          {
+            "time": "sem. 6",
+            "h": "+ CSS",
+            "p": "Visual e responsividade",
+            "at": 2,
+            "only": 2
+          },
+          {
+            "time": "sem. 10",
+            "h": "+ JS",
+            "p": "Interatividade",
+            "at": 3,
+            "only": 3
+          },
+          {
+            "time": "sem. 13+",
+            "h": "React",
+            "p": "Componentes e estado",
+            "at": 3,
+            "only": 3
+          },
+          {
+            "time": "sem. 19",
+            "h": "Deploy",
+            "p": "Publicado na internet 🚀",
+            "at": 4,
+            "only": 4
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Hoje nasce a estrutura estática.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Na semana 6, o CSS dá a cara do site.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Depois o JavaScript traz interação, e o React organiza tudo em componentes.",
+          "passo": 3
+        },
+        {
+          "personagem": "yumi",
+          "texto": "E no fim, publicado. É o tipo de projeto que recrutador pede em vaga de estágio. Capriche na base!",
+          "passo": 4,
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "Requisitos",
+      "visual": {
+        "type": "cards",
+        "n": 3,
+        "items": [
+          {
+            "h": "Estrutura",
+            "p": "3 páginas interligadas • esqueleto completo • header, nav, main e footer em todas • menu nav › ul › li › a • section e article • um link de âncora",
+            "s": 1,
+            "only": 1
+          },
+          {
+            "h": "Conteúdo",
+            "p": "um h1 por página • 3 parágrafos reais • ul e ol com propósito • 3 imagens com alt, uma com figure • link externo e mailto • tabela com caption, thead e tbody",
+            "s": 2,
+            "only": 2
+          },
+          {
+            "h": "Formulário",
+            "p": "method=\"post\" • nome e e-mail required com label • select ou radio em fieldset • textarea • aceite obrigatório • botão submit",
+            "s": 3,
+            "only": 3
+          }
+        ],
+        "note": {
+          "t": "Conteúdo REAL sobre o tema. Nada de lorem ipsum!",
+          "s": 4
+        }
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Primeiro a estrutura: três páginas ligadas por um menu, todas com a semântica completa.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Depois o conteúdo: hierarquia de títulos, listas, imagens com alt e uma tabela de dados.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "E o formulário de contato com validação nativa. Tudo que vimos na aula passada!",
+          "passo": 3
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Escolham um tema sobre o qual consigam escrever de verdade.",
+          "passo": 4
+        }
+      ]
+    },
+    {
+      "titulo": "Organização",
+      "visual": {
+        "type": "codecards",
+        "lang": "plain",
+        "code": [
+          [
+            1,
+            0,
+            "projeto-semestral/"
+          ],
+          [
+            1,
+            0,
+            "├── index.html"
+          ],
+          [
+            1,
+            0,
+            "├── sobre.html"
+          ],
+          [
+            1,
+            0,
+            "├── contato.html"
+          ],
+          [
+            1,
+            0,
+            "├── css/   (vazio por enquanto)"
+          ],
+          [
+            1,
+            0,
+            "└── imagens/"
+          ],
+          [
+            1,
+            0,
+            "    └── logo.png"
+          ]
+        ],
+        "items": [
+          {
+            "h": "Uma pasta, um projeto",
+            "p": "Abra a PASTA no VS Code, não o arquivo solto.",
+            "s": 1,
+            "only": 1
+          },
+          {
+            "h": "index.html é a porta",
+            "p": "Servidores procuram esse nome por padrão.",
+            "s": 2,
+            "only": 2
+          },
+          {
+            "h": "Teste no Live Server",
+            "p": "Confira todas as imagens pelos caminhos relativos.",
+            "s": 3,
+            "only": 3
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Tudo do projeto dentro de uma pasta só.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "A home tem que se chamar index.html: é a porta de entrada.",
+          "passo": 2
+        },
+        {
+          "personagem": "yumi",
+          "texto": "E teste no Live Server, não abrindo o arquivo direto.",
+          "passo": 3
+        }
+      ]
+    },
+    {
+      "titulo": "3 sprints",
+      "visual": {
+        "type": "seq",
+        "items": [
+          {
+            "time": "08:40–09:30",
+            "h": "Esqueleto",
+            "p": "3 páginas semânticas e menu funcionando",
+            "sub": "navegar pelas 3 páginas",
+            "at": 1,
+            "only": 1
+          },
+          {
+            "time": "10:00–10:50",
+            "h": "Conteúdo",
+            "p": "Textos reais, listas, imagens e tabela",
+            "sub": "nenhuma imagem quebrada",
+            "at": 2,
+            "only": 2
+          },
+          {
+            "time": "10:50–11:15",
+            "h": "Formulário",
+            "p": "Contato completo com validação nativa",
+            "sub": "enviar vazio dispara avisos",
+            "at": 3,
+            "only": 3
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Como no Projeto de Gestão, o trabalho vem em sprints com checkpoint. Primeiro o esqueleto.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Depois o conteúdo.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "E por último o formulário. Cada sprint termina com um teste rápido.",
+          "passo": 3
+        }
+      ]
+    },
+    {
+      "titulo": "Rubrica",
+      "visual": {
+        "type": "bars",
+        "items": [
+          {
+            "h": "Estrutura semântica",
+            "p": "Esqueleto, semântica, 3 páginas ligadas",
+            "pct": 30,
+            "s": 1
+          },
+          {
+            "h": "Conteúdo e mídia",
+            "p": "Títulos, listas, imagens com alt, tabela",
+            "pct": 25,
+            "s": 1
+          },
+          {
+            "h": "Formulário",
+            "p": "Campos, labels, validação nativa",
+            "pct": 25,
+            "s": 2
+          },
+          {
+            "h": "Organização",
+            "p": "Pastas, nomes de arquivo, indentação",
+            "pct": 10,
+            "s": 2
+          },
+          {
+            "h": "Capricho",
+            "p": "Texto autêntico e atenção aos detalhes",
+            "pct": 10,
+            "s": 2
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "A rubrica: estrutura semântica e conteúdo pesam mais.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Formulário vale 25%. E organização e capricho completam.",
+          "passo": 2
+        }
+      ]
+    },
+    {
+      "titulo": "Erros clássicos",
+      "visual": {
+        "type": "cards",
+        "n": 3,
+        "items": [
+          {
+            "h": "Tag sem fechar",
+            "p": "Um &lt;/div&gt; esquecido bagunça a página toda.",
+            "s": 1
+          },
+          {
+            "h": "Imagem quebrada",
+            "p": "Caminho errado ou nome com espaço ou acento.",
+            "s": 1
+          },
+          {
+            "h": "Charset ausente",
+            "p": "Os acentos viram “&#xFFFD;”.",
+            "s": 1
+          },
+          {
+            "h": "Pular nível de título",
+            "p": "h1 › h3 confunde leitores de tela e o Google.",
+            "s": 2
+          },
+          {
+            "h": "Placeholder no lugar de label",
+            "p": "Some ao digitar. Todo campo tem label.",
+            "s": 2
+          },
+          {
+            "h": "Copiar sem entender",
+            "p": "Consulte, mas digite e adapte. A prova cobra.",
+            "s": 2
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Os clássicos de quem começa. Indentação ajuda a enxergar tag sem fechar.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "E pode consultar os exemplos, mas digitando e adaptando.",
+          "passo": 2
+        }
+      ]
+    },
+    {
+      "titulo": "Entrega",
+      "visual": {
+        "type": "check",
+        "prompt": "Checklist antes de entregar",
+        "items": [
+          "Validei o HTML no validator.w3.org e corrigi os erros",
+          "Cliquei em todos os links e menus: nada quebrado",
+          "Console do DevTools sem erros vermelhos",
+          "Enviei o formulário vazio e as validações dispararam",
+          "Todas as imagens aparecem no Live Server",
+          "Compactei a pasta como projeto-nomedadupla.zip"
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Marque o que já fez antes de entregar."
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Fim do episódio 3! No próximo, o CSS dá cara de site ao PetHora.",
+          "expressao": "happy"
+        }
+      ]
+    }
+  ]
+}

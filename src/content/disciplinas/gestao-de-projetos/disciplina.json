@@ -1,0 +1,19 @@
+{
+  "slug": "gestao-de-projetos",
+  "curso": "ads",
+  "nome": "Gestão de Projetos",
+  "descricao": "Do conceito de projeto à prova intermediária: TAP, EAP, cronograma, riscos, PMC e ferramentas.",
+  "apresentador": "yumi",
+  "cor": "#FF6B97",
+  "tags": [
+    "TAP",
+    "EAP",
+    "PMC",
+    "Kanban"
+  ],
+  "caso": {
+    "nome": "PetHora",
+    "descricao": "Sistema de agendamento online para o petshop da Dona Lurdes."
+  },
+  "ordem": 1
+}

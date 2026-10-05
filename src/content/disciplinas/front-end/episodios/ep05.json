@@ -1,0 +1,488 @@
+{
+  "numero": 5,
+  "titulo": "Cara de site",
+  "subtitulo": "Atividade Prática II: CSS3",
+  "elenco": [
+    {
+      "personagem": "lurdes",
+      "expressao": "happy"
+    },
+    {
+      "personagem": "kaito",
+      "expressao": "normal"
+    }
+  ],
+  "topicos": [
+    "Antes e depois",
+    "Setup",
+    "Requisitos",
+    "3 sprints",
+    "Rubrica",
+    "Erros clássicos",
+    "Fluxo no DevTools"
+  ],
+  "cenas": [
+    {
+      "titulo": "Abertura",
+      "visual": {
+        "type": "title"
+      },
+      "falas": [
+        {
+          "personagem": "lurdes",
+          "texto": "Mesmo HTML e só CSS? Quero ver essa mágica!",
+          "expressao": "happy"
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Hoje o PetHora sai do esqueleto e vira site de verdade."
+        }
+      ]
+    },
+    {
+      "titulo": "Antes e depois",
+      "visual": {
+        "type": "versus",
+        "l": {
+          "h": "Antes",
+          "s": 1,
+          "items": [
+            [
+              "Times New Roman, fundo branco",
+              1
+            ],
+            [
+              "Conteúdo empilhado",
+              1
+            ],
+            [
+              "Menu com bolinhas",
+              1
+            ],
+            [
+              "Mesma cara em qualquer tela",
+              1
+            ]
+          ]
+        },
+        "r": {
+          "h": "Depois",
+          "s": 2,
+          "items": [
+            [
+              "Paleta e fontes próprias",
+              2
+            ],
+            [
+              "Navbar com Flexbox",
+              2
+            ],
+            [
+              "Seções em Grid, cards com sombra",
+              2
+            ],
+            [
+              "Bonito do celular ao desktop",
+              2
+            ]
+          ]
+        },
+        "note": {
+          "t": "Mesmo HTML. Zero alterações de conteúdo. Só CSS.",
+          "s": 3
+        }
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Hoje de manhã o site está com o estilo padrão do navegador.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Até o fim da aula: identidade visual, navbar, cards e responsividade.",
+          "passo": 2,
+          "expressao": "happy"
+        },
+        {
+          "personagem": "lurdes",
+          "texto": "E sem mexer em nenhum texto!",
+          "passo": 3,
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "Setup",
+      "visual": {
+        "type": "codecards",
+        "lang": "css",
+        "code": [
+          [
+            1,
+            0,
+            "/* Paleta: #0E2A36 #028090 #02C39A */"
+          ],
+          [
+            2,
+            0,
+            "* {"
+          ],
+          [
+            2,
+            1,
+            "box-sizing: border-box;"
+          ],
+          [
+            2,
+            1,
+            "margin: 0;"
+          ],
+          [
+            2,
+            1,
+            "padding: 0;"
+          ],
+          [
+            2,
+            0,
+            "}"
+          ],
+          [
+            2,
+            0,
+            "img { max-width: 100%; height: auto; }"
+          ],
+          [
+            3,
+            0,
+            "body {"
+          ],
+          [
+            3,
+            1,
+            "font-family: 'Poppins', sans-serif;"
+          ],
+          [
+            3,
+            1,
+            "line-height: 1.6;"
+          ],
+          [
+            3,
+            0,
+            "}"
+          ]
+        ],
+        "items": [
+          {
+            "h": "Paleta no topo",
+            "p": "Um comentário com os hex escolhidos no coolors.co.",
+            "s": 1,
+            "only": 1
+          },
+          {
+            "h": "Reset",
+            "p": "border-box, margens zeradas e imagem contida.",
+            "s": 2,
+            "only": 2
+          },
+          {
+            "h": "Fonte e cor no body",
+            "p": "Google Fonts aplicada uma vez: tudo herda.",
+            "s": 3,
+            "only": 3
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Quinze minutos de fundação. Primeiro a paleta, anotada no topo do arquivo.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Depois o reset. Sem ele, nada se comporta.",
+          "passo": 2
+        },
+        {
+          "personagem": "yumi",
+          "texto": "E a fonte no body, com um fallback no fim da lista. No máximo duas famílias por site.",
+          "passo": 3
+        }
+      ]
+    },
+    {
+      "titulo": "Requisitos",
+      "visual": {
+        "type": "cards",
+        "n": 3,
+        "items": [
+          {
+            "h": "Identidade visual",
+            "p": "3+ cores da paleta • Google Font • reset • links com :hover • sections com padding generoso",
+            "s": 1,
+            "only": 1
+          },
+          {
+            "h": "Layout",
+            "p": "Navbar flex com space-between • menu sem bolinhas • cards em Grid auto-fit • .container centralizado • footer escuro",
+            "s": 2,
+            "only": 2
+          },
+          {
+            "h": "Formulário e responsividade",
+            "p": "Campos estilizados • :focus visível • botão com :hover • media query em 768px • zero scroll em 320px",
+            "s": 3,
+            "only": 3
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Três grupos de requisitos. Identidade visual: nada de tudo preto no branco.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Layout: a navbar e os cards que vimos na aula passada.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "E formulário estilizado, com o site perfeito em 320, 768 e 1200 pixels.",
+          "passo": 3
+        }
+      ]
+    },
+    {
+      "titulo": "3 sprints",
+      "visual": {
+        "type": "seq",
+        "items": [
+          {
+            "time": "08:15–09:30",
+            "h": "Identidade e navbar",
+            "p": "Paleta, fontes, links e a navbar Flexbox",
+            "sub": "navbar nas 3 páginas",
+            "at": 1,
+            "only": 1
+          },
+          {
+            "time": "10:00–10:50",
+            "h": "Layout e cards",
+            "p": "Container, cards em Grid, footer e formulário",
+            "sub": "cara de site no desktop",
+            "at": 2,
+            "only": 2
+          },
+          {
+            "time": "10:50–11:15",
+            "h": "Responsividade",
+            "p": "Media query e caça ao scroll horizontal",
+            "sub": "perfeito em 320px",
+            "at": 3,
+            "only": 3
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Sprint 1: identidade e navbar.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Sprint 2: layout e cards.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Sprint 3: responsividade, com o Device Mode aberto o tempo todo.",
+          "passo": 3
+        }
+      ]
+    },
+    {
+      "titulo": "Rubrica",
+      "visual": {
+        "type": "bars",
+        "items": [
+          {
+            "h": "Layout (Flexbox/Grid)",
+            "p": "Navbar, cards, container",
+            "pct": 30,
+            "s": 1
+          },
+          {
+            "h": "Identidade visual",
+            "p": "Paleta, tipografia, contraste",
+            "pct": 25,
+            "s": 1
+          },
+          {
+            "h": "Responsividade",
+            "p": "Media query, sem scroll em 320px",
+            "pct": 25,
+            "s": 1
+          },
+          {
+            "h": "Formulário estilizado",
+            "p": "Campos, focus e botão",
+            "pct": 10,
+            "s": 2
+          },
+          {
+            "h": "Organização do CSS",
+            "p": "Comentários por seção, classes claras",
+            "pct": 10,
+            "s": 2
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Layout vale mais: 30%. Identidade e responsividade, 25% cada.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "E o CSS organizado conta: comentário por seção, tipo /* NAVBAR */.",
+          "passo": 2
+        }
+      ]
+    },
+    {
+      "titulo": "Erros clássicos",
+      "visual": {
+        "type": "cards",
+        "n": 3,
+        "items": [
+          {
+            "h": "CSS “não pega”",
+            "p": "Confira o caminho do link, o nome da classe e a especificidade.",
+            "s": 1
+          },
+          {
+            "h": "Esqueceu o ;",
+            "p": "Uma declaração sem ele silencia as seguintes.",
+            "s": 1
+          },
+          {
+            "h": "flex no lugar errado",
+            "p": "Flex e Grid vão no PAI, nunca no item.",
+            "s": 1
+          },
+          {
+            "h": "Scroll horizontal",
+            "p": "Imagem sem max-width ou largura fixa grande.",
+            "s": 2
+          },
+          {
+            "h": "!important para tudo",
+            "p": "Resolva o seletor, não grite com o CSS.",
+            "s": 2
+          },
+          {
+            "h": "Estilizar por id",
+            "p": "Use classes. Id ganha toda disputa e engessa.",
+            "s": 2
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Os seis clássicos do CSS.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Quase todos se resolvem olhando o painel Styles do DevTools.",
+          "passo": 2
+        }
+      ]
+    },
+    {
+      "titulo": "Fluxo no DevTools",
+      "visual": {
+        "type": "seq",
+        "items": [
+          {
+            "h": "Ajuste ao vivo",
+            "p": "Mude valores no painel Styles. As setas ↑↓ mudam números!",
+            "at": 1,
+            "only": 1
+          },
+          {
+            "h": "Copie a regra",
+            "p": "Quando ficar bom, copie a regra final.",
+            "at": 2,
+            "only": 2
+          },
+          {
+            "h": "Cole e salve",
+            "p": "No style.css, e confira no Live Server.",
+            "at": 3,
+            "only": 3
+          }
+        ],
+        "note": {
+          "t": "Muito mais rápido do que salvar e recarregar às cegas.",
+          "s": 3
+        }
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "O fluxo profissional: ajuste direto no DevTools até ficar bom.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Copie a regra final...",
+          "passo": 2
+        },
+        {
+          "personagem": "yumi",
+          "texto": "...e cole no arquivo. A aba Computed ainda mostra o box model de cada elemento.",
+          "passo": 3
+        }
+      ]
+    },
+    {
+      "titulo": "Checklist",
+      "visual": {
+        "type": "check",
+        "prompt": "Checklist final",
+        "items": [
+          "Paleta própria com 3 ou mais cores",
+          "Fonte do Google Fonts no body",
+          "Reset com border-box e img contida",
+          "Links com :hover visível",
+          "Navbar com Flexbox e space-between",
+          "Cards em Grid com auto-fit e minmax",
+          ".container centralizado com margin: 0 auto",
+          "Campos com :focus e botão com :hover",
+          "Media query em 768px funcionando",
+          "Zero scroll horizontal em 320px"
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Passe o checklist requisito por requisito."
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Fim do episódio 5! No próximo, o site ganha cérebro: JavaScript.",
+          "expressao": "happy"
+        }
+      ]
+    }
+  ]
+}

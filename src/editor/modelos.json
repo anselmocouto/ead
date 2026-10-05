@@ -1,0 +1,891 @@
+{
+ "title": {
+  "type": "title"
+ },
+ "cards": {
+  "type": "cards",
+  "n": 3,
+  "items": [
+   {
+    "h": "Parte teórica",
+    "p": "“O que este trecho faz?”, “qual a saída?”, “encontre o erro”.",
+    "s": 1
+   },
+   {
+    "h": "Parte prática",
+    "p": "Página pequena: HTML semântico, CSS com flex ou grid e funções JS.",
+    "s": 2
+   },
+   {
+    "h": "Consulta",
+    "p": "Conforme combinado em sala.",
+    "s": 3
+   }
+  ]
+ },
+ "versus": {
+  "type": "versus",
+  "l": {
+   "h": "http://",
+   "s": 1,
+   "items": [
+    [
+     "Cartão-postal: o carteiro lê tudo",
+     1
+    ],
+    [
+     "Texto puro, visível no Wi-Fi do café",
+     1
+    ],
+    [
+     "Navegador marca como “não seguro”",
+     1
+    ]
+   ]
+  },
+  "r": {
+   "h": "https://",
+   "s": 2,
+   "items": [
+    [
+     "Carta dentro de um cofre",
+     2
+    ],
+    [
+     "Criptografado com TLS",
+     2
+    ],
+    [
+     "Cadeado + certificado: o site é quem diz ser",
+     2
+    ],
+    [
+     "Certificado grátis: Let’s Encrypt",
+     2
+    ]
+   ]
+  }
+ },
+ "seq": {
+  "type": "seq",
+  "items": [
+   {
+    "time": "início",
+    "h": "acc = 0",
+    "p": "o valor inicial",
+    "at": 1,
+    "only": 1
+   },
+   {
+    "time": "+ 10",
+    "h": "acc = 10",
+    "p": "primeiro item",
+    "at": 2,
+    "only": 2
+   },
+   {
+    "time": "+ 20",
+    "h": "acc = 30",
+    "p": "segundo item",
+    "at": 3,
+    "only": 3
+   },
+   {
+    "time": "+ 30",
+    "h": "acc = 60",
+    "p": "o resultado final",
+    "at": 4,
+    "only": 4
+   }
+  ],
+  "note": {
+   "t": "[10, 20, 30].reduce((acc, n) => acc + n, 0) › 60",
+   "s": 1
+  }
+ },
+ "rows": {
+  "type": "rows",
+  "h": "Qual escolher?",
+  "items": [
+   {
+    "k": "Já usam GitHub?",
+    "v": "GitHub Projects",
+    "s": 1
+   },
+   {
+    "k": "Querem simples?",
+    "v": "Trello",
+    "s": 2
+   },
+   {
+    "k": "Muita documentação?",
+    "v": "Notion, sozinho ou com um quadro",
+    "s": 2
+   },
+   {
+    "k": "Curiosos?",
+    "v": "Jira, por conta e risco",
+    "s": 3
+   }
+  ],
+  "note": {
+   "t": "Escolhida a ferramenta, ela não se troca até o fim do semestre. Nada de turismo de app!",
+   "s": 4
+  }
+ },
+ "bars": {
+  "type": "bars",
+  "items": [
+   {
+    "h": "Layout (Flexbox/Grid)",
+    "p": "Navbar, cards, container",
+    "pct": 30,
+    "s": 1
+   },
+   {
+    "h": "Identidade visual",
+    "p": "Paleta, tipografia, contraste",
+    "pct": 25,
+    "s": 1
+   },
+   {
+    "h": "Responsividade",
+    "p": "Media query, sem scroll em 320px",
+    "pct": 25,
+    "s": 1
+   },
+   {
+    "h": "Formulário estilizado",
+    "p": "Campos, focus e botão",
+    "pct": 10,
+    "s": 2
+   },
+   {
+    "h": "Organização do CSS",
+    "p": "Comentários por seção, classes claras",
+    "pct": 10,
+    "s": 2
+   }
+  ]
+ },
+ "case": {
+  "type": "case",
+  "text": "Uma equipe de 4 pessoas vai construir um sistema de controle de estoque para uma distribuidora. A filial tem internet instável e pediu para o sistema funcionar offline. Um dos programadores é estagiário e sai em 2 meses. O prazo combinado é de 4 meses.",
+  "qs": [
+   {
+    "q": "a) Uma premissa",
+    "a": "A distribuidora terá um dispositivo compatível na filial.",
+    "s": 2
+   },
+   {
+    "q": "b) Uma restrição",
+    "a": "Prazo de 4 meses, imposto pelo cliente.",
+    "s": 3
+   },
+   {
+    "q": "c) Um risco e sua resposta",
+    "a": "O estagiário sair no meio do projeto. Mitigação: documentar o código dele desde já.",
+    "s": 4
+   },
+   {
+    "q": "d) Um objetivo SMART",
+    "a": "Lançar até [data] o controle de estoque funcionando offline na filial, com sincronização ao reconectar.",
+    "s": 5
+   }
+  ]
+ },
+ "tri": {
+  "type": "tri",
+  "tag": "+ WhatsApp, + pagamento",
+  "note": {
+   "t": "“Podemos incluir, sim. O que ajustamos: o prazo, o orçamento ou o que fica de fora?”",
+   "s": 4
+  }
+ },
+ "tree": {
+  "type": "tree",
+  "root": "PetHora (MVP)",
+  "branches": [
+   {
+    "h": "1. Gestão",
+    "leaves": [
+     "1.1 TAP",
+     "1.2 Plano",
+     "1.3 Status"
+    ]
+   },
+   {
+    "h": "2. Produto",
+    "leaves": [
+     "2.1 Cadastro",
+     "2.2 Agenda",
+     "2.3 Confirmação"
+    ]
+   },
+   {
+    "h": "3. Implantação",
+    "leaves": [
+     "3.1 Testes piloto",
+     "3.2 Treinamento",
+     "3.3 Lançamento"
+    ]
+   }
+  ],
+  "note": {
+   "t": "Regra dos 100%: a soma das partes cobre todo o trabalho, inclusive a gestão.",
+   "s": 4
+  }
+ },
+ "gantt": {
+  "type": "gantt",
+  "months": [
+   "SET",
+   "OUT",
+   "NOV",
+   "DEZ"
+  ],
+  "rows": [
+   {
+    "h": "Planejamento",
+    "items": [
+     {
+      "l": 0,
+      "w": 22,
+      "s": 1
+     }
+    ]
+   },
+   {
+    "h": "Checkpoint",
+    "items": [
+     {
+      "ms": true,
+      "l": 23,
+      "t": "28/09",
+      "s": 2
+     }
+    ]
+   },
+   {
+    "h": "Execução ágil",
+    "items": [
+     {
+      "l": 25,
+      "w": 45,
+      "s": 1
+     }
+    ]
+   },
+   {
+    "h": "Testes piloto",
+    "dep": {
+     "t": "depende do MVP rodando",
+     "s": 3
+    },
+    "items": [
+     {
+      "l": 66,
+      "w": 18,
+      "s": 1,
+      "at": 3
+     }
+    ]
+   },
+   {
+    "h": "Entrega e final",
+    "items": [
+     {
+      "ms": true,
+      "l": 86,
+      "t": "14/12",
+      "s": 2,
+      "left": true
+     },
+     {
+      "ms": true,
+      "l": 89.5,
+      "t": "18/12",
+      "s": 2
+     }
+    ]
+   }
+  ],
+  "note": {
+   "t": "Marcos são pontos de verificação com data: sem duração, sem desculpa.",
+   "s": 4
+  }
+ },
+ "calc": {
+  "type": "calc",
+  "guess": "Chute do Kaito: 3 dias",
+  "est": [
+   [
+    "3",
+    "otimista"
+   ],
+   [
+    "5",
+    "provável × 4"
+   ],
+   [
+    "12",
+    "pessimista"
+   ]
+  ],
+  "formula": "(3 + 4×5 + 12) ÷ 6 = <em>5,8 ≈ 6 dias</em>",
+  "note": {
+   "t": "Estimativa é faixa, não promessa. E quem faz o trabalho estima o trabalho.",
+   "s": 4
+  }
+ },
+ "matrix": {
+  "type": "matrix",
+  "risks": [
+   {
+    "t": "Membro sem tempo nas provas",
+    "r": 1,
+    "c": 2,
+    "s": 2,
+    "owner": {
+     "t": "Yumi",
+     "s": 4
+    }
+   },
+   {
+    "t": "API de e-mail cobrar",
+    "r": 1,
+    "c": 1,
+    "s": 2
+   },
+   {
+    "t": "Cliente sumir",
+    "r": 2,
+    "c": 2,
+    "s": 2
+   }
+  ],
+  "side": [
+   {
+    "h": "Mitigar",
+    "p": "Reduzir antes: documentar tudo em pasta compartilhada.",
+    "s": 3
+   },
+   {
+    "h": "Plano B",
+    "p": "Se acontecer: redistribuir as tarefas da pessoa.",
+    "s": 3
+   },
+   {
+    "h": "Aceitar ou transferir",
+    "p": "Riscos pequenos: só monitorar.",
+    "s": 3
+   }
+  ],
+  "note": {
+   "t": "Risco sem dono é risco ignorado.",
+   "s": 4
+  }
+ },
+ "canvas": {
+  "type": "canvas",
+  "doneAt": 5,
+  "cols": [
+   {
+    "h": "Por quê?",
+    "s": 1,
+    "blocks": [
+     {
+      "n": 1,
+      "t": "Justificativas",
+      "p": "a dor (passado)"
+     },
+     {
+      "n": 2,
+      "t": "Objetivo SMART",
+      "p": "o alvo",
+      "hero": true,
+      "done": true
+     },
+     {
+      "n": 3,
+      "t": "Benefícios",
+      "p": "o que melhora (futuro)"
+     }
+    ]
+   },
+   {
+    "h": "O quê?",
+    "s": 2,
+    "blocks": [
+     {
+      "n": 4,
+      "t": "Produto",
+      "p": "o que será entregue"
+     },
+     {
+      "n": 5,
+      "t": "Requisitos",
+      "p": "qualidades exigidas"
+     }
+    ]
+   },
+   {
+    "h": "Quem?",
+    "s": 2,
+    "blocks": [
+     {
+      "n": 6,
+      "t": "Stakeholders",
+      "p": "externos e fatores"
+     },
+     {
+      "n": 7,
+      "t": "Equipe",
+      "p": "quem produz"
+     }
+    ]
+   },
+   {
+    "h": "Como?",
+    "s": 3,
+    "blocks": [
+     {
+      "n": 8,
+      "t": "Premissas",
+      "p": "o que assumimos",
+      "done": true
+     },
+     {
+      "n": 9,
+      "t": "Grupos de entregas",
+      "p": "a EAP resumida",
+      "done": true
+     },
+     {
+      "n": 10,
+      "t": "Restrições",
+      "p": "limites impostos",
+      "done": true
+     }
+    ]
+   },
+   {
+    "h": "Quando e quanto?",
+    "s": 4,
+    "blocks": [
+     {
+      "n": 11,
+      "t": "Riscos",
+      "p": "incertezas",
+      "done": true
+     },
+     {
+      "n": 12,
+      "t": "Linha do tempo",
+      "p": "entregas nos marcos",
+      "done": true
+     },
+     {
+      "n": 13,
+      "t": "Custos",
+      "p": "quanto consome"
+     }
+    ]
+   }
+  ],
+  "note": {
+   "t": "TAP, EAP, matriz de riscos e marcos já preenchem 6 dos 13 blocos.",
+   "s": 5
+  }
+ },
+ "board": {
+  "type": "board",
+  "h": "12.8em",
+  "lists": [
+   "A fazer",
+   "Fazendo",
+   "Feito"
+  ],
+  "cards": [
+   [
+    "TAP aprovado",
+    "2",
+    "c-g"
+   ],
+   [
+    "PMC na parede",
+    "2",
+    "c-g"
+   ],
+   [
+    "Configurar hospedagem",
+    "0",
+    "c-i"
+   ],
+   [
+    "Tela de cadastro",
+    "0",
+    "c-p"
+   ],
+   [
+    "Testar com piloto",
+    "0",
+    "c-i"
+   ],
+   [
+    "Agenda do dia",
+    "1,1,1,2",
+    "c-p"
+   ]
+  ],
+  "side": "<div class=\"anat-card\" data-show=\"2\"><h5>Agenda do dia</h5><div><span>Responsável</span><b>@kaito</b></div><div><span>Prazo</span><b>12/10</b></div><div><span>Etiqueta</span><b class=\"lbl\">Produto</b></div><div><span>Checklist</span><b>2 de 3</b></div><div><span>Comentários</span><b>4</b></div></div>",
+  "note": {
+   "t": "Arrastar o cartão é atualizar o status. Sem reunião.",
+   "s": 3
+  }
+ },
+ "mvp": {
+  "type": "mvp",
+  "note": {
+   "t": "MVP do PetHora: o cliente agenda online e o petshop vê a agenda. Pagamento, lembretes e relatórios vêm depois.",
+   "s": 4
+  }
+ },
+ "curve": {
+  "type": "curve",
+  "path": "M24 164 C 170 162, 270 140, 386 18",
+  "labels": [
+   {
+    "x": 18,
+    "y": 74,
+    "t": "no papel: minutos",
+    "s": 2
+   },
+   {
+    "x": 78,
+    "y": 14,
+    "t": "no código pronto: semanas",
+    "s": 2,
+    "cls": "pin"
+   },
+   {
+    "x": 88,
+    "y": 98,
+    "t": "tempo do projeto →",
+    "s": 1,
+    "cls": "plain"
+   },
+   {
+    "x": 14,
+    "y": 5,
+    "t": "custo de mudar ↑",
+    "s": 1,
+    "cls": "plain"
+   }
+  ],
+  "note": {
+   "t": "Definir não é engessar: até times ágeis definem visão, objetivo e limites antes de começar.",
+   "s": 3
+  }
+ },
+ "term": {
+  "type": "term",
+  "lines": [
+   [
+    "# Issue #42",
+    1,
+    "h"
+   ],
+   [
+    "Título: Tela de agendamento do cliente",
+    1
+   ],
+   [
+    "Labels: produto, mvp",
+    1
+   ],
+   [
+    "Milestone: MVP funcionando (23/11)",
+    1
+   ],
+   [
+    "Assignee: @kaito",
+    1
+   ],
+   [
+    "",
+    2,
+    "gap"
+   ],
+   [
+    "$ git commit -m \"Agenda pronta, closes #42\"",
+    2,
+    "cmd"
+   ],
+   [
+    "✓ issue #42 fechada, quadro atualizado",
+    2,
+    "ok"
+   ]
+  ],
+  "note": {
+   "t": "Gestão e código no mesmo endereço: a ferramenta com mais chance de ser usada de verdade.",
+   "s": 3
+  }
+ },
+ "split": {
+  "type": "split",
+  "lang": "css",
+  "file": "style.css",
+  "code": [
+   [
+    1,
+    0,
+    ".cards {"
+   ],
+   [
+    1,
+    1,
+    "display: grid;"
+   ],
+   [
+    2,
+    1,
+    "grid-template-columns:"
+   ],
+   [
+    2,
+    2,
+    "repeat(auto-fit, minmax(250px, 1fr));"
+   ],
+   [
+    1,
+    1,
+    "gap: 16px;"
+   ],
+   [
+    1,
+    0,
+    "}"
+   ]
+  ],
+  "preview": "<div class=\"glabel\" data-var=\"text\" data-vals=\"desktop|desktop|desktop|tablet|celular\">desktop</div><div class=\"gdemo\" data-show=\"1\" data-var=\"--w\" data-vals=\"100%|100%|100%|62%|34%\"><i></i><i></i><i></i><i></i><i></i><i></i></div>"
+ },
+ "codecards": {
+  "type": "codecards",
+  "lang": "js",
+  "code": [
+   [
+    1,
+    0,
+    "// no <head>:"
+   ],
+   [
+    1,
+    0,
+    "// <script src=\"js/app.js\" defer></script>"
+   ],
+   [
+    2,
+    0,
+    ""
+   ],
+   [
+    2,
+    0,
+    "// js/app.js"
+   ],
+   [
+    2,
+    0,
+    "console.log('JS conectado! 🚀');"
+   ]
+  ],
+  "items": [
+   {
+    "h": "Arquivo separado",
+    "p": "Como no CSS: um js/app.js para todas as páginas.",
+    "s": 1,
+    "only": 1
+   },
+   {
+    "h": "defer",
+    "p": "Espera o HTML carregar. Evita “elemento não encontrado”.",
+    "s": 1,
+    "only": 1
+   },
+   {
+    "h": "Console",
+    "p": "Seu laboratório: teste cada conceito ali, na hora.",
+    "s": 2,
+    "only": 2
+   }
+  ]
+ },
+ "arrays": {
+  "type": "arrays",
+  "rows": [
+   {
+    "code": "numeros",
+    "items": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ],
+    "s": 1
+   },
+   {
+    "code": ".map(n => n * 2)",
+    "items": [
+     "2",
+     "4",
+     "6",
+     "8"
+    ],
+    "s": 2,
+    "out": true
+   },
+   {
+    "code": "produtos",
+    "items": [
+     "{Ração}",
+     "{Coleira}",
+     "{Cama}",
+     "{Shampoo}",
+     "{Bolinha}"
+    ],
+    "s": 3
+   },
+   {
+    "code": ".map(p => p.nome)",
+    "items": [
+     "'Ração'",
+     "'Coleira'",
+     "'Cama'",
+     "'Shampoo'",
+     "'Bolinha'"
+    ],
+    "s": 3,
+    "out": true
+   }
+  ],
+  "note": {
+   "t": "Array novo, mesmo tamanho, itens transformados. O original fica intacto.",
+   "s": 4
+  }
+ },
+ "mcq": {
+  "type": "mcq",
+  "qs": [
+   {
+    "q": "Qual declaração usar por padrão?",
+    "o": [
+     "var",
+     "let",
+     "const"
+    ],
+    "a": 2,
+    "why": "const por padrão; let só quando muda."
+   },
+   {
+    "q": "const dobrar = n => n * 2; Quanto vale dobrar(5)?",
+    "o": [
+     "5",
+     "10",
+     "undefined"
+    ],
+    "a": 1,
+    "why": "Retorno implícito: n leva a n vezes 2."
+   },
+   {
+    "q": "const { nome } = { nome: 'Bia', nota: 8 }; nome vale:",
+    "o": [
+     "'Bia'",
+     "8",
+     "undefined"
+    ],
+    "a": 0,
+    "why": "O destructuring busca a chave pelo nome."
+   },
+   {
+    "q": "[...[7, 9], 10].length é:",
+    "o": [
+     "2",
+     "3",
+     "10"
+    ],
+    "a": 1,
+    "why": "O spread espalha 7 e 9, e o 10 é adicionado: três itens."
+   },
+   {
+    "q": "8 === '8' resulta em:",
+    "o": [
+     "true",
+     "false"
+    ],
+    "a": 1,
+    "why": "=== compara valor E tipo: number não é string."
+   }
+  ]
+ },
+ "sort": {
+  "type": "sort",
+  "prompt": "A pergunta decide o método",
+  "cats": [
+   "map",
+   "filter",
+   "reduce",
+   "find"
+  ],
+  "items": [
+   [
+    "Lista de preços formatados em reais",
+    0,
+    "transformar cada item."
+   ],
+   [
+    "Só os produtos disponíveis",
+    1,
+    "pegar um subconjunto."
+   ],
+   [
+    "Valor total do estoque",
+    2,
+    "resumir tudo num valor."
+   ],
+   [
+    "O produto de id 3",
+    3,
+    "achar UM item."
+   ],
+   [
+    "Nomes em letras maiúsculas",
+    0,
+    "transformar cada item."
+   ],
+   [
+    "Produtos abaixo de R$ 100",
+    1,
+    "selecionar quem passa no teste."
+   ],
+   [
+    "Quantidade total de itens em estoque",
+    2,
+    "somar tudo num único número."
+   ]
+  ]
+ },
+ "check": {
+  "type": "check",
+  "prompt": "Checklist antes de entregar",
+  "items": [
+   "Validei o HTML no validator.w3.org e corrigi os erros",
+   "Cliquei em todos os links e menus: nada quebrado",
+   "Console do DevTools sem erros vermelhos",
+   "Enviei o formulário vazio e as validações dispararam",
+   "Todas as imagens aparecem no Live Server",
+   "Compactei a pasta como projeto-nomedadupla.zip"
+  ]
+ }
+}

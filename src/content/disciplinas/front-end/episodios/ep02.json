@@ -1,0 +1,720 @@
+{
+  "numero": 2,
+  "titulo": "O esqueleto",
+  "subtitulo": "HTML5: estrutura da página",
+  "elenco": [
+    {
+      "personagem": "kaito",
+      "expressao": "happy"
+    },
+    {
+      "personagem": "yumi",
+      "expressao": "normal"
+    }
+  ],
+  "topicos": [
+    "Anatomia da tag",
+    "Esqueleto",
+    "Semântica",
+    "Texto, listas, links, imagens",
+    "Caminhos",
+    "Tabelas",
+    "Formulários"
+  ],
+  "cenas": [
+    {
+      "titulo": "Abertura",
+      "visual": {
+        "type": "title"
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Hoje o HTML deixa de ser mistério: a gente escreve!",
+          "expressao": "happy"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "E lembre: HTML é linguagem de marcação, não de programação. Ele descreve o significado de cada pedaço do conteúdo."
+        }
+      ]
+    },
+    {
+      "titulo": "Anatomia da tag",
+      "visual": {
+        "type": "codecards",
+        "lang": "html",
+        "code": [
+          [
+            1,
+            0,
+            "<a href=\"https://pethora.com.br\">"
+          ],
+          [
+            1,
+            1,
+            "Agende aqui"
+          ],
+          [
+            1,
+            0,
+            "</a>"
+          ]
+        ],
+        "items": [
+          {
+            "h": "Tag de abertura",
+            "p": "&lt;a ...&gt; inicia o elemento. O nome diz o que ele é.",
+            "s": 1,
+            "only": 1
+          },
+          {
+            "h": "Atributo",
+            "p": "href=\"...\" é uma configuração extra, sempre na abertura.",
+            "s": 2,
+            "only": 2
+          },
+          {
+            "h": "Conteúdo",
+            "p": "O que aparece na página. Pode conter outras tags.",
+            "s": 2,
+            "only": 2
+          },
+          {
+            "h": "Tag de fechamento",
+            "p": "&lt;/a&gt; encerra. Repare na barra.",
+            "s": 3,
+            "only": 3
+          }
+        ],
+        "note": {
+          "t": "Tags vazias não fecham: &lt;img&gt;, &lt;br&gt;, &lt;input&gt;, &lt;hr&gt;.",
+          "s": 4
+        }
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Toda tag começa pela abertura. O nome diz o que o elemento é: “a” é âncora, um link.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "O atributo configura: href diz para onde o link leva. E o conteúdo é o que aparece.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Por fim, o fechamento, com a barra.",
+          "passo": 3
+        },
+        {
+          "personagem": "yumi",
+          "texto": "E algumas tags são vazias, sem fechamento.",
+          "passo": 4
+        }
+      ]
+    },
+    {
+      "titulo": "O esqueleto",
+      "visual": {
+        "type": "codecards",
+        "lang": "html",
+        "code": [
+          [
+            1,
+            0,
+            "<!DOCTYPE html>"
+          ],
+          [
+            1,
+            0,
+            "<html lang=\"pt-BR\">"
+          ],
+          [
+            2,
+            1,
+            "<head>"
+          ],
+          [
+            2,
+            2,
+            "<meta charset=\"UTF-8\">"
+          ],
+          [
+            2,
+            2,
+            "<meta name=\"viewport\" content=\"width=device-width\">"
+          ],
+          [
+            2,
+            2,
+            "<title>PetHora</title>"
+          ],
+          [
+            2,
+            1,
+            "</head>"
+          ],
+          [
+            3,
+            1,
+            "<body>"
+          ],
+          [
+            3,
+            2,
+            "<h1>Olá, mundo!</h1>"
+          ],
+          [
+            3,
+            1,
+            "</body>"
+          ],
+          [
+            1,
+            0,
+            "</html>"
+          ]
+        ],
+        "items": [
+          {
+            "h": "&lt;!DOCTYPE html&gt;",
+            "p": "Avisa: isto é HTML5. Sempre a primeira linha.",
+            "s": 1,
+            "only": 1
+          },
+          {
+            "h": "&lt;head&gt;: invisível",
+            "p": "Título da aba, charset para os acentos, viewport para o celular.",
+            "s": 2,
+            "only": 2
+          },
+          {
+            "h": "&lt;body&gt;: visível",
+            "p": "Tudo o que o usuário vê fica aqui.",
+            "s": 3,
+            "only": 3
+          },
+          {
+            "h": "Atalho no VS Code",
+            "p": "Digite ! e aperte Tab: o esqueleto inteiro aparece.",
+            "s": 4,
+            "only": 4
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Todo documento começa igual. O DOCTYPE avisa ao navegador: isto é HTML5.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "O head é invisível. Sem o charset UTF-8, o “ç” vira um losango com interrogação!",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Tudo que aparece na tela fica dentro do body.",
+          "passo": 3
+        },
+        {
+          "personagem": "yumi",
+          "texto": "E no VS Code, é só digitar exclamação e Tab.",
+          "passo": 4,
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "Semântica",
+      "visual": {
+        "type": "split",
+        "lang": "html",
+        "file": "index.html",
+        "code": [
+          [
+            1,
+            0,
+            "<body>"
+          ],
+          [
+            2,
+            1,
+            "<header>PetHora</header>"
+          ],
+          [
+            2,
+            1,
+            "<nav>...</nav>"
+          ],
+          [
+            2,
+            1,
+            "<main>"
+          ],
+          [
+            2,
+            2,
+            "<section>Serviços</section>"
+          ],
+          [
+            2,
+            1,
+            "</main>"
+          ],
+          [
+            2,
+            1,
+            "<footer>© 2026</footer>"
+          ],
+          [
+            1,
+            0,
+            "</body>"
+          ]
+        ],
+        "preview": "<div class=\"blank\" data-show=\"1\">página em branco</div>\n        <div class=\"blk\" data-show=\"2\"><em>header</em></div><div class=\"blk\" data-show=\"2\"><em>nav</em></div>\n        <div class=\"blk b-main\" data-show=\"2\"><em>main</em><div class=\"blk b-section\"><em>section</em></div></div>\n        <div class=\"blk\" data-show=\"2\"><em>footer</em></div>\n        <div class=\"bubble\" data-show=\"3\" data-only-show=\"3\">div, div, div…?</div>",
+        "extra": "<div class=\"badges\" data-show=\"4\"><span>Leitores de tela</span><span>Buscadores (SEO)</span><span>Manutenção</span></div>"
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Cada área da página tem seu nome.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "header é o topo, nav o menu, main o conteúdo principal, só um por página, e footer o rodapé.",
+          "passo": 2,
+          "expressao": "happy"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Mas não daria para fazer tudo só com div?",
+          "passo": 3,
+          "expressao": "surprised"
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Daria, mas isso é “divite”! A semântica ajuda leitores de tela, buscadores e quem mantém o código. A div continua útil como agrupador genérico.",
+          "passo": 4
+        }
+      ]
+    },
+    {
+      "titulo": "Texto e mídia",
+      "visual": {
+        "type": "codecards",
+        "lang": "html",
+        "code": [
+          [
+            1,
+            0,
+            "<h1>PetHora</h1>"
+          ],
+          [
+            1,
+            0,
+            "<h2>Serviços</h2>"
+          ],
+          [
+            2,
+            0,
+            "<ul>"
+          ],
+          [
+            2,
+            1,
+            "<li>Banho</li>"
+          ],
+          [
+            2,
+            1,
+            "<li>Tosa</li>"
+          ],
+          [
+            2,
+            0,
+            "</ul>"
+          ],
+          [
+            3,
+            0,
+            "<a href=\"#contato\">Fale conosco</a>"
+          ],
+          [
+            4,
+            0,
+            "<img src=\"imagens/pet.jpg\""
+          ],
+          [
+            4,
+            1,
+            "alt=\"Cão branco saindo do banho\">"
+          ]
+        ],
+        "items": [
+          {
+            "h": "Títulos",
+            "p": "Um h1 por página, sem pular níveis. É o sumário.",
+            "s": 1,
+            "only": 1
+          },
+          {
+            "h": "Listas",
+            "p": "ul quando a ordem não importa, ol quando importa. Menus são ul!",
+            "s": 2,
+            "only": 2
+          },
+          {
+            "h": "Links",
+            "p": "href é o destino. target=\"_blank\" para externos. # para âncoras.",
+            "s": 3,
+            "only": 3
+          },
+          {
+            "h": "Imagens",
+            "p": "alt não é opcional: descreva a cena.",
+            "s": 4,
+            "only": 4
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Títulos em hierarquia: um h1, depois h2, h3, sem pular. Tamanho se ajusta com CSS.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Listas: inspecione o menu de qualquer site grande e você vai achar uma ul.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Links: texto bom diz para onde vai. “Veja os serviços”, nunca “clique aqui”.",
+          "passo": 3
+        },
+        {
+          "personagem": "yumi",
+          "texto": "E imagem sem alt é barreira. O alt descreve a cena para quem usa leitor de tela, e aparece quando a imagem falha.",
+          "passo": 4
+        }
+      ]
+    },
+    {
+      "titulo": "Caminhos",
+      "visual": {
+        "type": "codecards",
+        "lang": "plain",
+        "code": [
+          [
+            1,
+            0,
+            "meu-site/"
+          ],
+          [
+            1,
+            0,
+            "├── index.html"
+          ],
+          [
+            1,
+            0,
+            "├── css/"
+          ],
+          [
+            1,
+            0,
+            "│   └── estilo.css"
+          ],
+          [
+            1,
+            0,
+            "└── imagens/"
+          ],
+          [
+            1,
+            0,
+            "    ├── logo.png"
+          ],
+          [
+            1,
+            0,
+            "    └── equipe/ana.jpg"
+          ]
+        ],
+        "items": [
+          {
+            "h": "imagens/logo.png",
+            "p": "Entra na pasta, a partir do index.html.",
+            "s": 1,
+            "only": 1
+          },
+          {
+            "h": "../logo.png",
+            "p": "Os dois pontos sobem um nível (de dentro de css/).",
+            "s": 2,
+            "only": 2
+          },
+          {
+            "h": "https://site.com/foto.jpg",
+            "p": "Caminho absoluto: outro servidor.",
+            "s": 3,
+            "only": 3
+          }
+        ],
+        "note": {
+          "t": "Nomes de arquivo: minúsculos, sem espaços e sem acentos.",
+          "s": 4
+        }
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Caminho errado é a dor número um de quem começa. O caminho relativo parte do arquivo que o usa.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Ponto-ponto-barra sobe um nível de pasta.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "E o endereço completo aponta para outro servidor.",
+          "passo": 3
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Dica de ouro para evitar imagem quebrada.",
+          "passo": 4
+        }
+      ]
+    },
+    {
+      "titulo": "Tabelas",
+      "visual": {
+        "type": "split",
+        "lang": "html",
+        "file": "precos.html",
+        "code": [
+          [
+            1,
+            0,
+            "<table>"
+          ],
+          [
+            2,
+            1,
+            "<caption>Banho</caption>"
+          ],
+          [
+            1,
+            1,
+            "<tr><th>Porte</th><th>Preço</th></tr>"
+          ],
+          [
+            1,
+            1,
+            "<tr><td>Pequeno</td><td>R$ 50</td></tr>"
+          ],
+          [
+            1,
+            1,
+            "<tr><td>Grande</td><td>R$ 80</td></tr>"
+          ],
+          [
+            3,
+            1,
+            "<tr><td colspan=\"2\">Tosa: consulte</td></tr>"
+          ],
+          [
+            1,
+            0,
+            "</table>"
+          ]
+        ],
+        "preview": "<table class=\"tbl\" data-show=\"1\"><caption data-show=\"2\">Banho</caption><thead><tr><th>Porte</th><th>Preço</th></tr></thead><tbody><tr><td>Pequeno</td><td>R$ 50</td></tr><tr><td>Grande</td><td>R$ 80</td></tr></tbody><tfoot data-show=\"3\"><tr><td colspan=\"2\">Tosa: consulte</td></tr></tfoot></table>"
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Tabela se monta linha por linha: tr é a linha, th é cabeçalho e td é célula.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "caption dá o título, e thead, tbody e tfoot organizam as partes. Leitores de tela agradecem.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "colspan estica a célula na horizontal; rowspan, na vertical.",
+          "passo": 3
+        },
+        {
+          "personagem": "yumi",
+          "texto": "E tabela é só para dados. Se faz sentido numa planilha, é tabela. Posicionar coisas é trabalho do CSS.",
+          "passo": 3
+        }
+      ]
+    },
+    {
+      "titulo": "Formulários",
+      "visual": {
+        "type": "split",
+        "lang": "html",
+        "file": "contato.html",
+        "code": [
+          [
+            1,
+            0,
+            "<form action=\"/agendar\" method=\"post\">"
+          ],
+          [
+            2,
+            1,
+            "<label for=\"email\">E-mail</label>"
+          ],
+          [
+            2,
+            1,
+            "<input type=\"email\" id=\"email\""
+          ],
+          [
+            2,
+            2,
+            "name=\"email\" required>"
+          ],
+          [
+            3,
+            1,
+            "<select id=\"servico\" name=\"servico\">"
+          ],
+          [
+            3,
+            2,
+            "<option>Banho</option>"
+          ],
+          [
+            3,
+            1,
+            "</select>"
+          ],
+          [
+            1,
+            1,
+            "<button type=\"submit\">Agendar</button>"
+          ],
+          [
+            1,
+            0,
+            "</form>"
+          ]
+        ],
+        "preview": "<div class=\"fform\"><label for=\"pv-email\" data-show=\"2\">E-mail</label><input id=\"pv-email\" type=\"email\" placeholder=\"voce@exemplo.com\" data-show=\"2\"><label for=\"pv-serv\" data-show=\"3\">Serviço</label><select id=\"pv-serv\" data-show=\"3\"><option>Banho</option><option>Tosa</option></select><button class=\"btn\" type=\"button\" data-show=\"1\">Agendar</button></div>"
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "O form é o pacote de envio. action diz para onde vão os dados; method diz como. Senha nunca vai por GET!",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "O trio essencial: label ligado ao campo por for e id, e o name. Sem name, o campo nem é enviado!",
+          "passo": 2
+        },
+        {
+          "personagem": "yumi",
+          "texto": "E placeholder não substitui label: ele some quando a pessoa digita.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "O type certo dá validação de graça e o teclado certo no celular. select, textarea, radio, checkbox...",
+          "passo": 3
+        },
+        {
+          "personagem": "yumi",
+          "texto": "E required, minlength e pattern validam sem uma linha de JavaScript. Mas o servidor sempre valida de novo.",
+          "passo": 3
+        }
+      ]
+    },
+    {
+      "titulo": "Revisão",
+      "visual": {
+        "type": "mcq",
+        "qs": [
+          {
+            "q": "Onde ficam o charset e o title?",
+            "o": [
+              "&lt;body&gt;",
+              "&lt;head&gt;",
+              "&lt;footer&gt;"
+            ],
+            "a": 1,
+            "why": "O head guarda os metadados invisíveis."
+          },
+          {
+            "q": "Quantos &lt;h1&gt; uma página deve ter?",
+            "o": [
+              "Um",
+              "Um por seção",
+              "Quantos precisar"
+            ],
+            "a": 0,
+            "why": "Um h1, e os outros títulos sem pular níveis."
+          },
+          {
+            "q": "Um campo sem o atributo name...",
+            "o": [
+              "Fica invisível",
+              "Não é enviado com o formulário",
+              "Não aceita digitação"
+            ],
+            "a": 1,
+            "why": "O name é o nome do dado no envio."
+          },
+          {
+            "q": "Para mostrar a tabela de preços do petshop, use:",
+            "o": [
+              "&lt;table&gt;",
+              "divs posicionadas",
+              "uma lista &lt;ol&gt;"
+            ],
+            "a": 0,
+            "why": "Dados em linhas e colunas são tabela."
+          },
+          {
+            "q": "Qual a diferença entre &lt;section&gt; e &lt;div&gt;?",
+            "o": [
+              "Nenhuma",
+              "section tem significado; div é agrupador genérico",
+              "div é mais nova"
+            ],
+            "a": 1,
+            "why": "section é um bloco temático; div não diz nada sobre o conteúdo."
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Revisão relâmpago!"
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Fim do episódio 2! No próximo, o Projeto Semestral ganha a estrutura inteira.",
+          "expressao": "happy"
+        }
+      ]
+    }
+  ]
+}

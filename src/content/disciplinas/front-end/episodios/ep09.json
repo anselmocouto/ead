@@ -1,0 +1,593 @@
+{
+  "numero": 9,
+  "titulo": "Dados na tela",
+  "subtitulo": "Atividade Prática III: JS e DOM",
+  "elenco": [
+    {
+      "personagem": "kaito",
+      "expressao": "happy"
+    },
+    {
+      "personagem": "lurdes",
+      "expressao": "surprised"
+    }
+  ],
+  "topicos": [
+    "DOM",
+    "querySelector",
+    "Eventos",
+    "Renderizar lista",
+    "Filtrar sem mutar",
+    "Requisitos",
+    "Erros clássicos"
+  ],
+  "cenas": [
+    {
+      "titulo": "Abertura",
+      "visual": {
+        "type": "title"
+      },
+      "falas": [
+        {
+          "personagem": "lurdes",
+          "texto": "Os produtos estão no código, mas eu queria ver no site!",
+          "expressao": "surprised"
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Hoje a lógica toca a página. O ciclo do front-end se fecha!",
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "O DOM",
+      "visual": {
+        "type": "codecards",
+        "lang": "plain",
+        "code": [
+          [
+            1,
+            0,
+            "document"
+          ],
+          [
+            1,
+            0,
+            " └─ html"
+          ],
+          [
+            1,
+            0,
+            "     ├─ head"
+          ],
+          [
+            1,
+            0,
+            "     └─ body"
+          ],
+          [
+            1,
+            0,
+            "         ├─ header"
+          ],
+          [
+            1,
+            0,
+            "         ├─ main"
+          ],
+          [
+            1,
+            0,
+            "         │   └─ ul#lista"
+          ],
+          [
+            1,
+            0,
+            "         └─ footer"
+          ]
+        ],
+        "items": [
+          {
+            "h": "Uma árvore de objetos",
+            "p": "O navegador transforma o HTML no Document Object Model.",
+            "s": 1,
+            "only": 1
+          },
+          {
+            "h": "Você já conhece",
+            "p": "É a árvore da aba Elements, desde o episódio 1.",
+            "s": 2,
+            "only": 2
+          },
+          {
+            "h": "O JS lê e altera",
+            "p": "E a tela reflete na hora.",
+            "s": 3,
+            "only": 3
+          },
+          {
+            "h": "DOM não é o arquivo",
+            "p": "A mudança vive na memória, não no .html.",
+            "s": 4,
+            "only": 4
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "O navegador transforma o HTML numa árvore: o DOM.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "É exatamente o que a aba Elements mostra.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "E o JavaScript pode mexer nessa árvore. A tela muda na hora.",
+          "passo": 3,
+          "expressao": "happy"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Mas o arquivo continua igual: a mudança vive na memória.",
+          "passo": 4
+        }
+      ]
+    },
+    {
+      "titulo": "querySelector",
+      "visual": {
+        "type": "codecards",
+        "lang": "js",
+        "code": [
+          [
+            1,
+            0,
+            "const titulo = document.querySelector('h1');"
+          ],
+          [
+            1,
+            0,
+            "const lista = document.querySelector('#lista');"
+          ],
+          [
+            2,
+            0,
+            "titulo.textContent = 'PetHora: loja';"
+          ],
+          [
+            3,
+            0,
+            "titulo.classList.add('destaque');"
+          ],
+          [
+            3,
+            0,
+            "titulo.classList.toggle('escuro');"
+          ],
+          [
+            4,
+            0,
+            "document.querySelectorAll('.filtro')"
+          ],
+          [
+            4,
+            1,
+            ".forEach(b => console.log(b));"
+          ]
+        ],
+        "items": [
+          {
+            "h": "Qualquer seletor CSS",
+            "p": "'h1', '.classe', '#id', 'nav a': a aula de CSS de volta.",
+            "s": 1,
+            "only": 1
+          },
+          {
+            "h": "textContent",
+            "p": "Lê e troca o texto.",
+            "s": 2,
+            "only": 2
+          },
+          {
+            "h": "classList",
+            "p": "Liga e desliga classes: CSS e JS juntos.",
+            "s": 3,
+            "only": 3
+          },
+          {
+            "h": "querySelectorAll",
+            "p": "Vários elementos: percorra com forEach.",
+            "s": 4,
+            "only": 4
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "querySelector aceita qualquer seletor CSS que você já sabe.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "textContent lê ou troca o texto.",
+          "passo": 2
+        },
+        {
+          "personagem": "yumi",
+          "texto": "classList liga e desliga classes. Defina .escondido no CSS e controle pelo JS.",
+          "passo": 3
+        },
+        {
+          "personagem": "kaito",
+          "texto": "E para vários elementos, querySelectorAll com forEach.",
+          "passo": 4
+        }
+      ]
+    },
+    {
+      "titulo": "Eventos",
+      "visual": {
+        "type": "split",
+        "lang": "js",
+        "file": "index.html",
+        "code": [
+          [
+            1,
+            0,
+            "// app.js"
+          ],
+          [
+            2,
+            0,
+            "const botao = document.querySelector('#agendar');"
+          ],
+          [
+            2,
+            0,
+            "const msg = document.querySelector('#msg');"
+          ],
+          [
+            3,
+            0,
+            "botao.addEventListener('click', () => {"
+          ],
+          [
+            4,
+            1,
+            "msg.textContent = 'Horário agendado! 🐾';"
+          ],
+          [
+            3,
+            0,
+            "});"
+          ]
+        ],
+        "preview": "<div class=\"hdr at\">PetHora</div><div class=\"order\"><p>Banho e tosa, sábado às 10h.</p>\n        <span class=\"btnwrap\"><svg class=\"cursor\" data-show=\"3\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 2 L4 20 L9 15 L12 22 L15 21 L12 14 L19 14 Z\" fill=\"#fff\" stroke=\"#1B2233\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/></svg><button class=\"btn\" id=\"agendar\" data-at=\"2\" type=\"button\">Agendar banho</button><span class=\"tag-id\" data-show=\"2\">#agendar</span></span>\n        <p class=\"msg\" id=\"msg\" data-show=\"4\">Horário agendado! 🐾</p></div>"
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Eventos: quando X acontecer, rode Y.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Primeiro, seleciono os elementos.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Depois registro a função para o clique. O navegador chama você!",
+          "passo": 3
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Quando o clique acontece, o texto muda. Experimente clicar no botão!",
+          "passo": 4,
+          "expressao": "happy"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Para reagir enquanto a pessoa digita, o evento é input, e .value lê o campo. No React vai ser onClick.",
+          "passo": 4
+        }
+      ]
+    },
+    {
+      "titulo": "Renderizar a lista",
+      "visual": {
+        "type": "split",
+        "lang": "js",
+        "file": "produtos.html",
+        "code": [
+          [
+            1,
+            0,
+            "const renderizar = (itens) => {"
+          ],
+          [
+            1,
+            1,
+            "lista.innerHTML = itens"
+          ],
+          [
+            1,
+            2,
+            ".map(p => `<li class=\"card\">"
+          ],
+          [
+            1,
+            3,
+            "<b>${p.nome}</b>"
+          ],
+          [
+            1,
+            3,
+            "<small>R$ ${p.preco.toFixed(2)}</small>"
+          ],
+          [
+            1,
+            2,
+            "</li>`)"
+          ],
+          [
+            2,
+            2,
+            ".join('');"
+          ],
+          [
+            1,
+            0,
+            "};"
+          ],
+          [
+            3,
+            0,
+            "renderizar(produtos);"
+          ]
+        ],
+        "preview": "<ul class=\"plist\"><li data-show=\"3\"><b>Ração</b><small>R$ 199.90</small></li><li data-show=\"3\" class=\"zero\"><b>Coleira</b><small>R$ 89.90</small></li><li data-show=\"3\"><b>Cama</b><small>R$ 249.00</small></li><li data-show=\"3\"><b>Shampoo</b><small>R$ 49.90</small></li><li data-show=\"3\" class=\"zero\"><b>Bolinha</b><small>R$ 29.90</small></li></ul>"
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "O padrão do dia. Primeiro, map: cada objeto vira um template literal com o HTML do card.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "join de aspas vazias cola tudo numa string só. Sem ele, aparecem vírgulas na tela!",
+          "passo": 2,
+          "expressao": "surprised"
+        },
+        {
+          "personagem": "kaito",
+          "texto": "E innerHTML coloca na página. Dados na tela!",
+          "passo": 3,
+          "expressao": "happy"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "A função é pura: dá para chamar com qualquer array.",
+          "passo": 3
+        }
+      ]
+    },
+    {
+      "titulo": "Filtrar sem mutar",
+      "visual": {
+        "type": "split",
+        "lang": "js",
+        "file": "produtos.html",
+        "code": [
+          [
+            1,
+            0,
+            "botaoTodos.addEventListener('click', () => {"
+          ],
+          [
+            1,
+            1,
+            "renderizar(produtos);"
+          ],
+          [
+            1,
+            0,
+            "});"
+          ],
+          [
+            2,
+            0,
+            "botaoDisp.addEventListener('click', () => {"
+          ],
+          [
+            2,
+            1,
+            "const filtrados = produtos"
+          ],
+          [
+            2,
+            2,
+            ".filter(p => p.estoque > 0);"
+          ],
+          [
+            2,
+            1,
+            "renderizar(filtrados);"
+          ],
+          [
+            2,
+            0,
+            "});"
+          ]
+        ],
+        "preview": "<div class=\"fbtns\"><button type=\"button\" id=\"f-todos\">Todos</button><button type=\"button\" id=\"f-disp\" data-at=\"3\">Disponíveis</button></div>\n        <div class=\"count\" data-var=\"text\" data-vals=\"Exibindo 5 de 5|Exibindo 5 de 5|Exibindo 5 de 5|Exibindo 3 de 5\">Exibindo 5 de 5</div>\n        <ul class=\"plist\" id=\"f-list\"><li><b>Ração</b><small>estoque: 12</small></li><li class=\"zero\" data-at=\"3\"><b>Coleira</b><small>esgotado</small></li><li><b>Cama</b><small>estoque: 5</small></li><li><b>Shampoo</b><small>estoque: 8</small></li><li class=\"zero\" data-at=\"3\"><b>Bolinha</b><small>esgotado</small></li></ul>"
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Os dados originais são a verdade e nunca mudam.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Cada botão cria uma visão derivada: const filtrados.",
+          "passo": 2
+        },
+        {
+          "personagem": "lurdes",
+          "texto": "Olha, sumiram os esgotados! Posso clicar nos botões também?",
+          "passo": 3,
+          "expressao": "happy"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Pode! Evento, filtro, render: é o ciclo de toda interface. E é exatamente o que o React automatiza.",
+          "passo": 3
+        }
+      ]
+    },
+    {
+      "titulo": "Requisitos",
+      "visual": {
+        "type": "check",
+        "prompt": "Requisitos da atividade",
+        "items": [
+          "Dataset próprio (5+ objetos, 4+ propriedades) em js/dados.js",
+          "renderizar(itens) pura: map + template literal + join + innerHTML",
+          "Lista na tela ao carregar, com os cards do seu CSS",
+          "Pelo menos 2 botões de filtro funcionando",
+          "Contador “Exibindo X de Y” atualizado a cada filtro",
+          "Zero mutação: sem push ou sort direto nos dados",
+          "Bônus: busca por nome com evento input + filter + includes"
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Marque o que o seu projeto já cumpre."
+        },
+        {
+          "personagem": "kaito",
+          "texto": "E se travar: Console aberto, leia o erro, console.log dos dados, confira o seletor."
+        }
+      ]
+    },
+    {
+      "titulo": "Erros clássicos",
+      "visual": {
+        "type": "cards",
+        "n": 3,
+        "items": [
+          {
+            "h": "querySelector devolve null",
+            "p": "O seletor não bate com o HTML. # esquecido?",
+            "s": 1
+          },
+          {
+            "h": "Script rodou cedo",
+            "p": "Sem defer ou type=\"module\", o HTML ainda não existe.",
+            "s": 1
+          },
+          {
+            "h": "Vírgulas na tela",
+            "p": "Esqueceu o .join('').",
+            "s": 1
+          },
+          {
+            "h": "Filtro que gasta os dados",
+            "p": "Nunca filtre por cima da variável original.",
+            "s": 2
+          },
+          {
+            "h": "Concatenação com +",
+            "p": "Use template literals: legibilidade conta.",
+            "s": 2
+          },
+          {
+            "h": "Evento no elemento errado",
+            "p": "Vários botões? querySelectorAll + forEach.",
+            "s": 2
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Os clássicos do DOM.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Quase todos aparecem no Console. Leia a mensagem: ela diz o arquivo e a linha.",
+          "passo": 2
+        }
+      ]
+    },
+    {
+      "titulo": "Revisão",
+      "visual": {
+        "type": "mcq",
+        "qs": [
+          {
+            "q": "querySelector devolveu null. A causa mais provável:",
+            "o": [
+              "O seletor não bate com o HTML",
+              "Faltou o join",
+              "O CSS está errado"
+            ],
+            "a": 0,
+            "why": "Confira o id ou a classe na aba Elements."
+          },
+          {
+            "q": "Os cards aparecem com vírgulas entre eles. O que faltou?",
+            "o": [
+              ".join('')",
+              "defer",
+              "textContent"
+            ],
+            "a": 0,
+            "why": "Sem join, o array vira string separada por vírgulas."
+          },
+          {
+            "q": "Qual evento reage enquanto a pessoa digita?",
+            "o": [
+              "click",
+              "input",
+              "submit"
+            ],
+            "a": 1,
+            "why": "input dispara a cada mudança no campo."
+          },
+          {
+            "q": "Ao filtrar, o certo é:",
+            "o": [
+              "Sobrescrever produtos com o resultado",
+              "Criar const filtrados = produtos.filter(...)",
+              "Usar push nos resultados"
+            ],
+            "a": 1,
+            "why": "Os dados originais são a fonte da verdade."
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Última revisão da temporada!"
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Fim da temporada! Na próxima: React, que automatiza exatamente o que você fez à mão.",
+          "expressao": "happy"
+        }
+      ]
+    }
+  ]
+}

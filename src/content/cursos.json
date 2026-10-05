@@ -1,0 +1,13 @@
+[
+  {
+    "slug": "ads",
+    "instituicao": "Centro Universitário Paulistana",
+    "curso": "Análise e Desenvolvimento de Sistemas",
+    "cidade": "São Paulo",
+    "assinatura": {
+      "nome": "Anselmo Couto",
+      "cargo": "Coordenador de curso"
+    },
+    "ordem": 1
+  }
+]

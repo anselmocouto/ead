@@ -1,0 +1,19 @@
+{
+  "slug": "front-end",
+  "curso": "ads",
+  "nome": "Desenvolvimento Front-end",
+  "descricao": "Da web por dentro aos dados na tela: HTML5, CSS3, JavaScript moderno, arrays e DOM.",
+  "apresentador": "kaito",
+  "cor": "#6CB6FF",
+  "tags": [
+    "HTML5",
+    "CSS3",
+    "ES6+",
+    "DOM"
+  ],
+  "caso": {
+    "nome": "PetHora",
+    "descricao": "Sistema de agendamento online para o petshop da Dona Lurdes."
+  },
+  "ordem": 2
+}

@@ -1,0 +1,616 @@
+{
+  "numero": 8,
+  "titulo": "Listas que se transformam",
+  "subtitulo": "ES6+ e arrays: map, filter, reduce",
+  "elenco": [
+    {
+      "personagem": "lurdes",
+      "expressao": "happy"
+    },
+    {
+      "personagem": "kaito",
+      "expressao": "happy"
+    }
+  ],
+  "topicos": [
+    "Dataset",
+    "forEach, find, some, every",
+    ".map()",
+    ".filter()",
+    ".reduce()",
+    "Qual método?",
+    "Imutabilidade"
+  ],
+  "cenas": [
+    {
+      "titulo": "Abertura",
+      "visual": {
+        "type": "title"
+      },
+      "falas": [
+        {
+          "personagem": "lurdes",
+          "texto": "Quero mostrar os produtos do petshop no site. São vários!",
+          "expressao": "happy"
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Isso é um array de objetos. Hoje aprendemos a transformar listas!",
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "O dataset",
+      "visual": {
+        "type": "codecards",
+        "lang": "js",
+        "code": [
+          [
+            1,
+            0,
+            "const produtos = ["
+          ],
+          [
+            1,
+            1,
+            "{ id: 1, nome: 'Ração',   preco: 199.9, estoque: 12 },"
+          ],
+          [
+            1,
+            1,
+            "{ id: 2, nome: 'Coleira', preco: 89.9,  estoque: 0 },"
+          ],
+          [
+            1,
+            1,
+            "{ id: 3, nome: 'Cama',    preco: 249,   estoque: 5 },"
+          ],
+          [
+            1,
+            1,
+            "{ id: 4, nome: 'Shampoo', preco: 49.9,  estoque: 8 },"
+          ],
+          [
+            1,
+            1,
+            "{ id: 5, nome: 'Bolinha', preco: 29.9,  estoque: 0 }"
+          ],
+          [
+            1,
+            0,
+            "];"
+          ]
+        ],
+        "items": [
+          {
+            "h": "O formato universal",
+            "p": "Loja, playlist, feed, agenda: tudo é array de objetos.",
+            "s": 1,
+            "only": 1
+          },
+          {
+            "h": "Igual ao JSON de API",
+            "p": "Listas assim chegam do servidor.",
+            "s": 2,
+            "only": 2
+          },
+          {
+            "h": "As perguntas do dia",
+            "p": "Listar nomes (map), disponíveis (filter), valor do estoque (reduce).",
+            "s": 3,
+            "only": 3
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Este é o estoque da Dona Lurdes: cinco produtos, cada um com as mesmas propriedades.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "É exatamente o formato que uma API devolve.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "E hoje vamos responder três perguntas sem nenhum laço for.",
+          "passo": 3,
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "Procurar e verificar",
+      "visual": {
+        "type": "codecards",
+        "lang": "js",
+        "code": [
+          [
+            1,
+            0,
+            "produtos.forEach(p => console.log(p.nome));"
+          ],
+          [
+            2,
+            0,
+            "const cama = produtos.find(p => p.id === 3);"
+          ],
+          [
+            3,
+            0,
+            "const temBarato = produtos.some(p => p.preco < 50);"
+          ],
+          [
+            3,
+            0,
+            "const tudoTem = produtos.every(p => p.estoque > 0);"
+          ]
+        ],
+        "items": [
+          {
+            "h": "forEach",
+            "p": "Faz algo com cada item. Não devolve nada.",
+            "s": 1,
+            "only": 1
+          },
+          {
+            "h": "find",
+            "p": "O PRIMEIRO que satisfaz, ou undefined.",
+            "s": 2,
+            "only": 2
+          },
+          {
+            "h": "some e every",
+            "p": "Algum satisfaz? Todos satisfazem? true ou false.",
+            "s": 3,
+            "only": 3
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "forEach chama sua função uma vez por item. Sem contador, sem i++.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "find busca um item, como a página de detalhes de um produto.",
+          "passo": 2
+        },
+        {
+          "personagem": "lurdes",
+          "texto": "E some responde “tem algum barato?”, e every, “tem tudo em estoque?”. Não tem: a coleira acabou!",
+          "passo": 3,
+          "expressao": "surprised"
+        }
+      ]
+    },
+    {
+      "titulo": ".map()",
+      "visual": {
+        "type": "arrays",
+        "rows": [
+          {
+            "code": "numeros",
+            "items": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "s": 1
+          },
+          {
+            "code": ".map(n => n * 2)",
+            "items": [
+              "2",
+              "4",
+              "6",
+              "8"
+            ],
+            "s": 2,
+            "out": true
+          },
+          {
+            "code": "produtos",
+            "items": [
+              "{Ração}",
+              "{Coleira}",
+              "{Cama}",
+              "{Shampoo}",
+              "{Bolinha}"
+            ],
+            "s": 3
+          },
+          {
+            "code": ".map(p => p.nome)",
+            "items": [
+              "'Ração'",
+              "'Coleira'",
+              "'Cama'",
+              "'Shampoo'",
+              "'Bolinha'"
+            ],
+            "s": 3,
+            "out": true
+          }
+        ],
+        "note": {
+          "t": "Array novo, mesmo tamanho, itens transformados. O original fica intacto.",
+          "s": 4
+        }
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "map cria um array NOVO, transformando cada item.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Cada número passa pela função e sai dobrado.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Com objetos: de produtos, só os nomes.",
+          "passo": 3
+        },
+        {
+          "personagem": "yumi",
+          "texto": "É o método número um do React: objeto vira componente na tela.",
+          "passo": 4
+        }
+      ]
+    },
+    {
+      "titulo": "map com objetos",
+      "visual": {
+        "type": "codecards",
+        "lang": "js",
+        "code": [
+          [
+            1,
+            0,
+            "const etiquetas = produtos.map(p =>"
+          ],
+          [
+            1,
+            1,
+            "`${p.nome}: R$ ${p.preco.toFixed(2)}`"
+          ],
+          [
+            1,
+            0,
+            ");"
+          ],
+          [
+            2,
+            0,
+            "const promo = produtos.map(p => ({"
+          ],
+          [
+            2,
+            1,
+            "...p,"
+          ],
+          [
+            2,
+            1,
+            "precoPromo: p.preco * 0.9"
+          ],
+          [
+            2,
+            0,
+            "}));"
+          ]
+        ],
+        "items": [
+          {
+            "h": "Objeto › string",
+            "p": "Etiquetas formatadas. No React: objeto › componente.",
+            "s": 1,
+            "only": 1
+          },
+          {
+            "h": "Enriquecer com spread",
+            "p": "Copia o produto e adiciona um campo.",
+            "s": 2,
+            "only": 2
+          },
+          {
+            "h": "Por que os parênteses?",
+            "p": "Sem eles, o JS acha que { } é o corpo da função.",
+            "s": 3,
+            "only": 3
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Padrão 1: transformar cada produto numa etiqueta de texto.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Padrão 2: copiar com spread e adicionar um preço promocional.",
+          "passo": 2
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Atenção aos parênteses em volta do objeto. Pegadinha clássica de prova!",
+          "passo": 3,
+          "expressao": "surprised"
+        }
+      ]
+    },
+    {
+      "titulo": ".filter()",
+      "visual": {
+        "type": "arrays",
+        "rows": [
+          {
+            "code": "produtos",
+            "items": [
+              {
+                "t": "Ração · 12"
+              },
+              {
+                "t": "Coleira · 0",
+                "x": 2
+              },
+              {
+                "t": "Cama · 5"
+              },
+              {
+                "t": "Shampoo · 8"
+              },
+              {
+                "t": "Bolinha · 0",
+                "x": 2
+              }
+            ],
+            "s": 1
+          },
+          {
+            "code": ".filter(p => p.estoque > 0)",
+            "items": [
+              "Ração",
+              "Cama",
+              "Shampoo"
+            ],
+            "s": 2,
+            "out": true
+          },
+          {
+            "code": ".filter(...).map(p => p.nome)",
+            "items": [
+              "'Ração'",
+              "'Cama'",
+              "'Shampoo'"
+            ],
+            "s": 3,
+            "out": true
+          }
+        ],
+        "note": {
+          "t": "O predicado devolve true ou false. O resultado é sempre um array.",
+          "s": 3
+        }
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "filter é uma peneira.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Só passa quem responde true: estoque maior que zero.",
+          "passo": 2
+        },
+        {
+          "personagem": "lurdes",
+          "texto": "E dá para encadear: filtrar e depois pegar só os nomes!",
+          "passo": 3,
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": ".reduce()",
+      "visual": {
+        "type": "seq",
+        "items": [
+          {
+            "time": "início",
+            "h": "acc = 0",
+            "p": "o valor inicial",
+            "at": 1,
+            "only": 1
+          },
+          {
+            "time": "+ 10",
+            "h": "acc = 10",
+            "p": "primeiro item",
+            "at": 2,
+            "only": 2
+          },
+          {
+            "time": "+ 20",
+            "h": "acc = 30",
+            "p": "segundo item",
+            "at": 3,
+            "only": 3
+          },
+          {
+            "time": "+ 30",
+            "h": "acc = 60",
+            "p": "o resultado final",
+            "at": 4,
+            "only": 4
+          }
+        ],
+        "note": {
+          "t": "[10, 20, 30].reduce((acc, n) => acc + n, 0) › 60",
+          "s": 1
+        }
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "reduce resume uma lista inteira num valor só. Começa com o acumulador no valor inicial.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "A cada item, a função recebe o acumulador e o item.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "E devolve o novo acumulador.",
+          "passo": 3
+        },
+        {
+          "personagem": "yumi",
+          "texto": "No fim, um único valor. Para o estoque: acc + p.preco × p.estoque, começando do zero.",
+          "passo": 4
+        }
+      ]
+    },
+    {
+      "titulo": "Imutabilidade",
+      "visual": {
+        "type": "versus",
+        "l": {
+          "h": "Mutação ❌",
+          "s": 1,
+          "items": [
+            [
+              "produtos.push(novo)",
+              1
+            ],
+            [
+              "produtos.sort() muta!",
+              1
+            ],
+            [
+              "produto.preco = 99",
+              1
+            ]
+          ]
+        },
+        "r": {
+          "h": "Imutável ✅",
+          "s": 2,
+          "items": [
+            [
+              "[...produtos, novo]",
+              2
+            ],
+            [
+              "[...produtos].sort(...)",
+              2
+            ],
+            [
+              "{ ...produto, preco: 99 }",
+              2
+            ],
+            [
+              "map, filter e reduce já são imutáveis",
+              2
+            ]
+          ]
+        },
+        "note": {
+          "t": "Adicionar: [...arr, item]. Remover: filter. Atualizar: map + spread. O React só atualiza a tela se vir um array NOVO.",
+          "s": 3
+        }
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Mutar é alterar o original. Aí aparece o bug “quem mudou isso?”.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "O jeito imutável cria versões novas. E cuidado: sort muta! Ordene uma cópia.",
+          "passo": 2
+        },
+        {
+          "personagem": "yumi",
+          "texto": "A receita prática, e a razão de tanta cerimônia.",
+          "passo": 3
+        }
+      ]
+    },
+    {
+      "titulo": "Qual método?",
+      "visual": {
+        "type": "sort",
+        "prompt": "A pergunta decide o método",
+        "cats": [
+          "map",
+          "filter",
+          "reduce",
+          "find"
+        ],
+        "items": [
+          [
+            "Lista de preços formatados em reais",
+            0,
+            "transformar cada item."
+          ],
+          [
+            "Só os produtos disponíveis",
+            1,
+            "pegar um subconjunto."
+          ],
+          [
+            "Valor total do estoque",
+            2,
+            "resumir tudo num valor."
+          ],
+          [
+            "O produto de id 3",
+            3,
+            "achar UM item."
+          ],
+          [
+            "Nomes em letras maiúsculas",
+            0,
+            "transformar cada item."
+          ],
+          [
+            "Produtos abaixo de R$ 100",
+            1,
+            "selecionar quem passa no teste."
+          ],
+          [
+            "Quantidade total de itens em estoque",
+            2,
+            "somar tudo num único número."
+          ]
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Transformar? map. Selecionar? filter. Resumir? reduce. Achar um? find. Classifique!"
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Fim do episódio 8! No próximo, esses dados aparecem NA TELA.",
+          "expressao": "happy"
+        }
+      ]
+    }
+  ]
+}

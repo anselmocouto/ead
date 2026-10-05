@@ -1,0 +1,753 @@
+{
+  "numero": 6,
+  "titulo": "O cérebro do site",
+  "subtitulo": "JavaScript moderno",
+  "elenco": [
+    {
+      "personagem": "kaito",
+      "expressao": "happy"
+    },
+    {
+      "personagem": "yumi",
+      "expressao": "normal"
+    }
+  ],
+  "topicos": [
+    "const e let",
+    "Tipos",
+    "Template literals",
+    "Arrow functions",
+    "Objetos e arrays",
+    "Destructuring",
+    "Spread",
+    "Módulos"
+  ],
+  "cenas": [
+    {
+      "titulo": "Abertura",
+      "visual": {
+        "type": "title"
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "HTML estrutura, CSS estiliza... e agora o JavaScript dá comportamento!",
+          "expressao": "happy"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "E hoje é a sintaxe que o React usa o tempo todo."
+        }
+      ]
+    },
+    {
+      "titulo": "Conectando",
+      "visual": {
+        "type": "codecards",
+        "lang": "js",
+        "code": [
+          [
+            1,
+            0,
+            "// no <head>:"
+          ],
+          [
+            1,
+            0,
+            "// <script src=\"js/app.js\" defer></script>"
+          ],
+          [
+            2,
+            0,
+            ""
+          ],
+          [
+            2,
+            0,
+            "// js/app.js"
+          ],
+          [
+            2,
+            0,
+            "console.log('JS conectado! 🚀');"
+          ]
+        ],
+        "items": [
+          {
+            "h": "Arquivo separado",
+            "p": "Como no CSS: um js/app.js para todas as páginas.",
+            "s": 1,
+            "only": 1
+          },
+          {
+            "h": "defer",
+            "p": "Espera o HTML carregar. Evita “elemento não encontrado”.",
+            "s": 1,
+            "only": 1
+          },
+          {
+            "h": "Console",
+            "p": "Seu laboratório: teste cada conceito ali, na hora.",
+            "s": 2,
+            "only": 2
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Primeiro, conectar o arquivo. O defer faz o script esperar o HTML.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "E o Console vira bancada de testes. Erro vermelho é o JS conversando com você.",
+          "passo": 2
+        }
+      ]
+    },
+    {
+      "titulo": "const e let",
+      "visual": {
+        "type": "codecards",
+        "lang": "js",
+        "code": [
+          [
+            1,
+            0,
+            "const nomeCurso = 'Front-end';"
+          ],
+          [
+            1,
+            0,
+            "nomeCurso = 'Outro'; // ❌ TypeError"
+          ],
+          [
+            2,
+            0,
+            "let contador = 0;"
+          ],
+          [
+            2,
+            0,
+            "contador = contador + 1; // ✅"
+          ],
+          [
+            3,
+            0,
+            "var x = 1; // jeito antigo: evite"
+          ]
+        ],
+        "items": [
+          {
+            "h": "const por padrão",
+            "p": "Valor que não será reatribuído.",
+            "s": 1,
+            "only": 1
+          },
+          {
+            "h": "let quando muda",
+            "p": "Contadores, acumuladores.",
+            "s": 2,
+            "only": 2
+          },
+          {
+            "h": "var nunca",
+            "p": "Escopo confuso. Ficou no passado.",
+            "s": 3,
+            "only": 3
+          },
+          {
+            "h": "camelCase",
+            "p": "nomeCompleto, precoTotal: sem acento, começando minúsculo.",
+            "s": 4,
+            "only": 4
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Regra do curso: const por padrão.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "let só quando o valor realmente muda.",
+          "passo": 2
+        },
+        {
+          "personagem": "yumi",
+          "texto": "E var nunca. Os componentes React usam const o tempo todo.",
+          "passo": 3
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Nomes descritivos em camelCase.",
+          "passo": 4
+        }
+      ]
+    },
+    {
+      "titulo": "Tipos e strings",
+      "visual": {
+        "type": "codecards",
+        "lang": "js",
+        "code": [
+          [
+            1,
+            0,
+            "typeof 'Ana'  // 'string'"
+          ],
+          [
+            1,
+            0,
+            "typeof 42     // 'number'"
+          ],
+          [
+            1,
+            0,
+            "typeof true   // 'boolean'"
+          ],
+          [
+            2,
+            0,
+            "const nome = 'Ana';"
+          ],
+          [
+            2,
+            0,
+            "const msg = `Aluna ${nome} tirou ${9.5}`;"
+          ],
+          [
+            3,
+            0,
+            "5 === '5'  // false: valor E tipo"
+          ],
+          [
+            3,
+            0,
+            "const status = idade >= 18 ? 'maior' : 'menor';"
+          ]
+        ],
+        "items": [
+          {
+            "h": "Tipos",
+            "p": "string, number, boolean, undefined, null, object e array.",
+            "s": 1,
+            "only": 1
+          },
+          {
+            "h": "Template literals",
+            "p": "Crase e ${ }: aceita variáveis e contas.",
+            "s": 2,
+            "only": 2
+          },
+          {
+            "h": "=== e ternário",
+            "p": "Compare valor e tipo. Ternário é o if/else de uma linha.",
+            "s": 3,
+            "only": 3
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "typeof descobre o tipo de qualquer coisa. Inteiro e decimal são o mesmo number.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Template literal: crase e cifrão-chaves. Adeus concatenação confusa!",
+          "passo": 2,
+          "expressao": "happy"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "E compare sempre com três iguais: valor e tipo.",
+          "passo": 3
+        }
+      ]
+    },
+    {
+      "titulo": "Arrow functions",
+      "visual": {
+        "type": "codecards",
+        "lang": "js",
+        "code": [
+          [
+            1,
+            0,
+            "function dobrar(n) { return n * 2; }"
+          ],
+          [
+            2,
+            0,
+            "const dobrar = (n) => { return n * 2; };"
+          ],
+          [
+            3,
+            0,
+            "const dobrar = n => n * 2;"
+          ],
+          [
+            4,
+            0,
+            "const saudacao = (nome = 'visitante') =>"
+          ],
+          [
+            4,
+            1,
+            "`Olá, ${nome}!`;"
+          ]
+        ],
+        "items": [
+          {
+            "h": "Tradicional",
+            "p": "Entra parâmetro, sai return. Nome é verbo.",
+            "s": 1,
+            "only": 1
+          },
+          {
+            "h": "Arrow",
+            "p": "=> se lê “leva a”.",
+            "s": 2,
+            "only": 2
+          },
+          {
+            "h": "Retorno implícito",
+            "p": "Sem chaves, a expressão é devolvida sozinha.",
+            "s": 3,
+            "only": 3
+          },
+          {
+            "h": "Valor padrão",
+            "p": "Evita o “Olá, undefined!”.",
+            "s": 4,
+            "only": 4
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Uma função tradicional: parâmetros entram, o return devolve.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "A mesma coisa como arrow.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "E com retorno implícito: n leva a n vezes dois. Curta e expressiva!",
+          "passo": 3,
+          "expressao": "happy"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Valor padrão evita bug silencioso. E map, filter e o React usam arrows o tempo todo.",
+          "passo": 4
+        }
+      ]
+    },
+    {
+      "titulo": "Objetos e arrays",
+      "visual": {
+        "type": "codecards",
+        "lang": "js",
+        "code": [
+          [
+            1,
+            0,
+            "const pet = {"
+          ],
+          [
+            1,
+            1,
+            "nome: 'Thor',"
+          ],
+          [
+            1,
+            1,
+            "idade: 3,"
+          ],
+          [
+            1,
+            1,
+            "vacinado: true"
+          ],
+          [
+            1,
+            0,
+            "};"
+          ],
+          [
+            1,
+            0,
+            "pet.nome  // Thor"
+          ],
+          [
+            2,
+            0,
+            "const servicos = ['banho', 'tosa'];"
+          ],
+          [
+            2,
+            0,
+            "servicos[0]      // 'banho'"
+          ],
+          [
+            2,
+            0,
+            "servicos.length  // 2"
+          ]
+        ],
+        "items": [
+          {
+            "h": "Objeto",
+            "p": "Chave: valor. Acesso por ponto. É o formato do JSON!",
+            "s": 1,
+            "only": 1
+          },
+          {
+            "h": "Array",
+            "p": "Lista ordenada. O índice começa em ZERO.",
+            "s": 2,
+            "only": 2
+          },
+          {
+            "h": "Array de objetos",
+            "p": "Pets, produtos, posts: toda lista real é assim.",
+            "s": 3,
+            "only": 3
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Objeto é um cadastro: cada propriedade tem nome e valor.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Array é uma lista, e o primeiro item é o zero. Fonte eterna de bugs!",
+          "passo": 2,
+          "expressao": "surprised"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "E array de objetos é o formato de toda lista de verdade. Vai ser o assunto do episódio 8.",
+          "passo": 3
+        }
+      ]
+    },
+    {
+      "titulo": "Destructuring",
+      "visual": {
+        "type": "codecards",
+        "lang": "js",
+        "code": [
+          [
+            1,
+            0,
+            "const pet = { nome: 'Thor', idade: 3 };"
+          ],
+          [
+            1,
+            0,
+            "const { nome, idade } = pet;"
+          ],
+          [
+            2,
+            0,
+            "const { nome: apelido, porte = 'pequeno' } = pet;"
+          ],
+          [
+            3,
+            0,
+            "const [primeiro, segundo] = ['banho', 'tosa'];"
+          ]
+        ],
+        "items": [
+          {
+            "h": "De objeto",
+            "p": "Pelo NOME da chave. A ordem não importa.",
+            "s": 1,
+            "only": 1
+          },
+          {
+            "h": "Renomear e padrão",
+            "p": "nome: apelido renomeia; = define um padrão.",
+            "s": 2,
+            "only": 2
+          },
+          {
+            "h": "De array",
+            "p": "Pela POSIÇÃO. Os nomes você escolhe.",
+            "s": 3,
+            "only": 3
+          },
+          {
+            "h": "No React",
+            "p": "Props e useState são puro destructuring.",
+            "s": 4,
+            "only": 4
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Em vez de repetir pet.nome, pet.idade... extraia de uma vez.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Dá para renomear e dar valor padrão.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Com arrays, pela posição.",
+          "passo": 3
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Dominar isso hoje é ter React fluido depois.",
+          "passo": 4,
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "Spread",
+      "visual": {
+        "type": "codecards",
+        "lang": "js",
+        "code": [
+          [
+            1,
+            0,
+            "const base = [1, 2, 3];"
+          ],
+          [
+            1,
+            0,
+            "const copia = [...base];"
+          ],
+          [
+            2,
+            0,
+            "const maior = [...base, 4, 5];"
+          ],
+          [
+            3,
+            0,
+            "const pet = { nome: 'Thor', idade: 3 };"
+          ],
+          [
+            3,
+            0,
+            "const maisVelho = { ...pet, idade: 4 };"
+          ]
+        ],
+        "items": [
+          {
+            "h": "Copiar",
+            "p": "Uma cópia real, não uma referência.",
+            "s": 1,
+            "only": 1
+          },
+          {
+            "h": "Combinar",
+            "p": "Despeje os itens dentro de outro array.",
+            "s": 2,
+            "only": 2
+          },
+          {
+            "h": "Copiar e sobrescrever",
+            "p": "O original fica intacto.",
+            "s": 3,
+            "only": 3
+          },
+          {
+            "h": "Imutabilidade",
+            "p": "Estado no React nunca é mutado: sempre uma versão nova.",
+            "s": 4,
+            "only": 4
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Os três pontinhos espalham: “despeje aqui dentro”.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Dá para combinar arrays...",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "...e copiar um objeto mudando só um campo.",
+          "passo": 3
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Criar uma versão nova em vez de mexer na antiga tem nome: imutabilidade. Regra de ouro do React.",
+          "passo": 4
+        }
+      ]
+    },
+    {
+      "titulo": "Módulos",
+      "visual": {
+        "type": "codecards",
+        "lang": "js",
+        "code": [
+          [
+            1,
+            0,
+            "// js/utils.js"
+          ],
+          [
+            1,
+            0,
+            "export const formatarPreco = v =>"
+          ],
+          [
+            1,
+            1,
+            "`R$ ${v.toFixed(2)}`;"
+          ],
+          [
+            2,
+            0,
+            "export default function saudacao(nome) { ... }"
+          ],
+          [
+            3,
+            0,
+            "// js/app.js"
+          ],
+          [
+            3,
+            0,
+            "import saudacao, { formatarPreco } from './utils.js';"
+          ]
+        ],
+        "items": [
+          {
+            "h": "Um arquivo, um propósito",
+            "p": "utils.js, carrinho.js, api.js.",
+            "s": 1,
+            "only": 1
+          },
+          {
+            "h": "Nomeado × default",
+            "p": "Nomeados com { }; default sem chaves, um por arquivo.",
+            "s": 2,
+            "only": 2
+          },
+          {
+            "h": "type=\"module\"",
+            "p": "E precisa de servidor: Live Server!",
+            "s": 3,
+            "only": 3
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Código organizado em arquivos pequenos. O export disponibiliza.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Exports nomeados vêm entre chaves; o default vem sem.",
+          "passo": 2
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Reconhecem import useState from react? Cada componente será um módulo.",
+          "passo": 3
+        }
+      ]
+    },
+    {
+      "titulo": "Revisão",
+      "visual": {
+        "type": "mcq",
+        "qs": [
+          {
+            "q": "Qual declaração usar por padrão?",
+            "o": [
+              "var",
+              "let",
+              "const"
+            ],
+            "a": 2,
+            "why": "const por padrão; let só quando muda."
+          },
+          {
+            "q": "const dobrar = n => n * 2; Quanto vale dobrar(5)?",
+            "o": [
+              "5",
+              "10",
+              "undefined"
+            ],
+            "a": 1,
+            "why": "Retorno implícito: n leva a n vezes 2."
+          },
+          {
+            "q": "const { nome } = { nome: 'Bia', nota: 8 }; nome vale:",
+            "o": [
+              "'Bia'",
+              "8",
+              "undefined"
+            ],
+            "a": 0,
+            "why": "O destructuring busca a chave pelo nome."
+          },
+          {
+            "q": "[...[7, 9], 10].length é:",
+            "o": [
+              "2",
+              "3",
+              "10"
+            ],
+            "a": 1,
+            "why": "O spread espalha 7 e 9, e o 10 é adicionado: três itens."
+          },
+          {
+            "q": "8 === '8' resulta em:",
+            "o": [
+              "true",
+              "false"
+            ],
+            "a": 1,
+            "why": "=== compara valor E tipo: number não é string."
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Revisão relâmpago!"
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Fim do episódio 6! No próximo: revisão para a prova intermediária.",
+          "expressao": "happy"
+        }
+      ]
+    }
+  ]
+}

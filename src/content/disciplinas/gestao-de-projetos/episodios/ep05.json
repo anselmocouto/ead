@@ -1,0 +1,423 @@
+{
+  "numero": 5,
+  "titulo": "O plano na parede",
+  "subtitulo": "PMC: Project Model Canvas",
+  "elenco": [
+    {
+      "personagem": "lurdes",
+      "expressao": "surprised"
+    },
+    {
+      "personagem": "yumi",
+      "expressao": "happy"
+    }
+  ],
+  "topicos": [
+    "Plano de 40 páginas × canvas",
+    "5 perguntas",
+    "13 blocos",
+    "Passado, presente, futuro",
+    "Leitura de validação"
+  ],
+  "cenas": [
+    {
+      "titulo": "Abertura",
+      "visual": {
+        "type": "title"
+      },
+      "falas": [
+        {
+          "personagem": "lurdes",
+          "texto": "TAP, EAP, cronograma, matriz de riscos... eu me perdi no meio de tanto papel!",
+          "expressao": "surprised"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Então vamos juntar tudo numa folha só: o Project Model Canvas.",
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "Folha × calhamaço",
+      "visual": {
+        "type": "versus",
+        "l": {
+          "h": "Plano tradicional",
+          "s": 1,
+          "items": [
+            [
+              "Dezenas de páginas que ninguém relê",
+              1
+            ],
+            [
+              "Escrito por um, ignorado por todos",
+              1
+            ],
+            [
+              "Desatualiza na primeira semana",
+              1
+            ]
+          ]
+        },
+        "r": {
+          "h": "Project Model Canvas",
+          "s": 2,
+          "items": [
+            [
+              "Uma folha, 13 blocos, visão completa",
+              2
+            ],
+            [
+              "Construído junto, com post-its",
+              2
+            ],
+            [
+              "Na parede, sempre à vista",
+              2
+            ]
+          ]
+        },
+        "note": {
+          "t": "Metodologia brasileira, de José Finocchio Jr.",
+          "s": 3
+        }
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Plano de 40 páginas: a informação existe, mas o alinhamento não.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "O canvas é uma folha com 13 blocos, feita em grupo e pendurada onde todos veem.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "E é metodologia brasileira, inspirada no Business Model Canvas!",
+          "passo": 3,
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "Os 13 blocos",
+      "visual": {
+        "type": "canvas",
+        "doneAt": 5,
+        "cols": [
+          {
+            "h": "Por quê?",
+            "s": 1,
+            "blocks": [
+              {
+                "n": 1,
+                "t": "Justificativas",
+                "p": "a dor (passado)"
+              },
+              {
+                "n": 2,
+                "t": "Objetivo SMART",
+                "p": "o alvo",
+                "hero": true,
+                "done": true
+              },
+              {
+                "n": 3,
+                "t": "Benefícios",
+                "p": "o que melhora (futuro)"
+              }
+            ]
+          },
+          {
+            "h": "O quê?",
+            "s": 2,
+            "blocks": [
+              {
+                "n": 4,
+                "t": "Produto",
+                "p": "o que será entregue"
+              },
+              {
+                "n": 5,
+                "t": "Requisitos",
+                "p": "qualidades exigidas"
+              }
+            ]
+          },
+          {
+            "h": "Quem?",
+            "s": 2,
+            "blocks": [
+              {
+                "n": 6,
+                "t": "Stakeholders",
+                "p": "externos e fatores"
+              },
+              {
+                "n": 7,
+                "t": "Equipe",
+                "p": "quem produz"
+              }
+            ]
+          },
+          {
+            "h": "Como?",
+            "s": 3,
+            "blocks": [
+              {
+                "n": 8,
+                "t": "Premissas",
+                "p": "o que assumimos",
+                "done": true
+              },
+              {
+                "n": 9,
+                "t": "Grupos de entregas",
+                "p": "a EAP resumida",
+                "done": true
+              },
+              {
+                "n": 10,
+                "t": "Restrições",
+                "p": "limites impostos",
+                "done": true
+              }
+            ]
+          },
+          {
+            "h": "Quando e quanto?",
+            "s": 4,
+            "blocks": [
+              {
+                "n": 11,
+                "t": "Riscos",
+                "p": "incertezas",
+                "done": true
+              },
+              {
+                "n": 12,
+                "t": "Linha do tempo",
+                "p": "entregas nos marcos",
+                "done": true
+              },
+              {
+                "n": 13,
+                "t": "Custos",
+                "p": "quanto consome"
+              }
+            ]
+          }
+        ],
+        "note": {
+          "t": "TAP, EAP, matriz de riscos e marcos já preenchem 6 dos 13 blocos.",
+          "s": 5
+        }
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "O canvas responde a cinco perguntas. Por quê? Justificativas, objetivo SMART e benefícios.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "O quê? Produto e requisitos. Quem? Stakeholders e equipe.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Como? Premissas, grupos de entregas e restrições.",
+          "passo": 3
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Quando e quanto? Riscos, linha do tempo e custos. Treze blocos!",
+          "passo": 4
+        },
+        {
+          "personagem": "yumi",
+          "texto": "E olha só: o que fizemos nos episódios anteriores já preenche quase metade. O trabalho estava feito.",
+          "passo": 5,
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "Passado, presente, futuro",
+      "visual": {
+        "type": "seq",
+        "items": [
+          {
+            "time": "passado",
+            "h": "1. Justificativas",
+            "p": "Petshops perdem cerca de 20% dos horários pela agenda desorganizada.",
+            "at": 1,
+            "only": 1
+          },
+          {
+            "time": "presente",
+            "h": "2. Objetivo",
+            "p": "Lançar até 14/12 o MVP com agendamento funcionando, testado por 3 petshops.",
+            "at": 2,
+            "only": 2
+          },
+          {
+            "time": "futuro",
+            "h": "3. Benefícios",
+            "p": "Agenda cheia sem telefonemas, menos faltas, dados para decidir horários.",
+            "at": 3,
+            "only": 3
+          }
+        ],
+        "note": {
+          "t": "Benefício não é a entrega reescrita: é a consequência dela.",
+          "s": 4
+        }
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Um truque do canvas: a justificativa olha para o passado. É a dor que motivou o projeto, com fatos, não opinião.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "O objetivo é o presente. Um só! Canvas com dois objetivos são dois projetos.",
+          "passo": 2
+        },
+        {
+          "personagem": "lurdes",
+          "texto": "E o benefício é o futuro: agenda cheia sem ficar no telefone!",
+          "passo": 3,
+          "expressao": "happy"
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Então “ter o sistema” não é benefício. É a entrega. Benefício é o que melhora por causa dela.",
+          "passo": 4
+        }
+      ]
+    },
+    {
+      "titulo": "Protocolo",
+      "visual": {
+        "type": "cards",
+        "n": 4,
+        "items": [
+          {
+            "tag": "1",
+            "h": "Post-its, não caneta",
+            "p": "Dá para mover, agrupar e jogar fora sem drama.",
+            "s": 1
+          },
+          {
+            "tag": "2",
+            "h": "Ordem 1 → 13",
+            "p": "Justificativa antes do objetivo, objetivo antes de tudo.",
+            "s": 2
+          },
+          {
+            "tag": "3",
+            "h": "Todo mundo escreve",
+            "p": "Canvas de um só é plano tradicional disfarçado.",
+            "s": 2
+          },
+          {
+            "tag": "4",
+            "h": "Leitura de validação",
+            "p": "Ler em voz alta como história. Travou? Tem furo.",
+            "s": 3
+          }
+        ],
+        "note": {
+          "t": "“Porque petshops perdem horários, vamos lançar o MVP até 14/12, entregando a agenda online com a nossa equipe...”",
+          "s": 4
+        }
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Para preencher, cada ideia vai num post-it.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Na ordem de 1 a 13, sem pular, e com todo mundo escrevendo.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "No fim vem a leitura de validação: ler o canvas em voz alta como uma história.",
+          "passo": 3
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Se a história travar, achamos um furo no plano. E o canvas não vai para a gaveta: fica na parede e volta no status semanal.",
+          "passo": 4,
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "Revisão",
+      "visual": {
+        "type": "mcq",
+        "qs": [
+          {
+            "q": "Qual bloco do canvas olha para o passado?",
+            "o": [
+              "Benefícios",
+              "Justificativas",
+              "Riscos"
+            ],
+            "a": 1,
+            "why": "A justificativa é a dor que motivou o projeto."
+          },
+          {
+            "q": "Quantos objetivos um canvas deve ter?",
+            "o": [
+              "Um",
+              "Dois: um técnico e um de negócio",
+              "Quantos a equipe quiser"
+            ],
+            "a": 0,
+            "why": "Dois objetivos são, na prática, dois projetos."
+          },
+          {
+            "q": "Para que serve a leitura de validação?",
+            "o": [
+              "Aprovar o canvas com o patrocinador",
+              "Encontrar furos lendo o canvas como uma história",
+              "Conferir a ortografia dos post-its"
+            ],
+            "a": 1,
+            "why": "Onde a história trava, há um furo no plano."
+          },
+          {
+            "q": "“Ter o sistema de agendamento no ar” é um bom benefício?",
+            "o": [
+              "Sim, é o principal benefício",
+              "Não, isso é a entrega; benefício é a consequência dela"
+            ],
+            "a": 1,
+            "why": "Benefício é o que melhora: agenda cheia, menos faltas."
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Revisão relâmpago!"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Fim do episódio 5! No próximo, o plano sai do papel e entra numa ferramenta.",
+          "expressao": "happy"
+        }
+      ]
+    }
+  ]
+}

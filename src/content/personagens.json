@@ -1,0 +1,20 @@
+[
+  {
+    "id": "yumi",
+    "nome": "Yumi",
+    "papel": "gerente de projeto",
+    "aparencia": { "cabelo": "longo", "corCabelo": "#FF4F86", "corOlhos": "#8A2C7E", "corRoupa": "#3D2B5E", "oculos": false, "fundo": "#2A1A24" }
+  },
+  {
+    "id": "kaito",
+    "nome": "Kaito",
+    "papel": "desenvolvedor",
+    "aparencia": { "cabelo": "espetado", "corCabelo": "#2F8CFF", "corOlhos": "#1E4FA8", "corRoupa": "#243B6B", "oculos": false, "fundo": "#16213A" }
+  },
+  {
+    "id": "lurdes",
+    "nome": "Dona Lurdes",
+    "papel": "dona do petshop",
+    "aparencia": { "cabelo": "coque", "corCabelo": "#C9CDD6", "corOlhos": "#4A3B2A", "corRoupa": "#2E7D5B", "oculos": true, "fundo": "#17291F" }
+  }
+]

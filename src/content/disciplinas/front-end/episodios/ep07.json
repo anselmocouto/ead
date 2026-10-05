@@ -1,0 +1,534 @@
+{
+  "numero": 7,
+  "titulo": "Revisão de véspera",
+  "subtitulo": "Preparação para a prova intermediária",
+  "elenco": [
+    {
+      "personagem": "yumi",
+      "expressao": "happy"
+    },
+    {
+      "personagem": "kaito",
+      "expressao": "surprised"
+    }
+  ],
+  "topicos": [
+    "Formato da prova",
+    "Encontre os erros",
+    "Qual a cor?",
+    "Qual a saída?",
+    "Simulado",
+    "Plano de estudo"
+  ],
+  "cenas": [
+    {
+      "titulo": "Abertura",
+      "visual": {
+        "type": "title"
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Prova de HTML, CSS e JavaScript na semana que vem!",
+          "expressao": "surprised"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Quem praticou não depende de consulta. Vamos treinar como é a prova.",
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "Formato",
+      "visual": {
+        "type": "cards",
+        "n": 3,
+        "items": [
+          {
+            "h": "Parte teórica",
+            "p": "“O que este trecho faz?”, “qual a saída?”, “encontre o erro”.",
+            "s": 1
+          },
+          {
+            "h": "Parte prática",
+            "p": "Página pequena: HTML semântico, CSS com flex ou grid e funções JS.",
+            "s": 2
+          },
+          {
+            "h": "Consulta",
+            "p": "Conforme combinado em sala.",
+            "s": 3
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "A parte teórica é de interpretação de código.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "A prática pede para construir ou completar uma página.",
+          "passo": 2
+        },
+        {
+          "personagem": "yumi",
+          "texto": "E o que pode consultar é o que foi combinado em sala.",
+          "passo": 3
+        }
+      ]
+    },
+    {
+      "titulo": "Encontre os 3 erros",
+      "visual": {
+        "type": "codecards",
+        "lang": "html",
+        "code": [
+          [
+            1,
+            0,
+            "<form>"
+          ],
+          [
+            1,
+            1,
+            "<h3>Fale conosco</h3>"
+          ],
+          [
+            1,
+            1,
+            "E-mail:"
+          ],
+          [
+            1,
+            1,
+            "<input type=\"email\" id=\"email\">"
+          ],
+          [
+            1,
+            1,
+            "<textarea name=\"msg\">"
+          ],
+          [
+            1,
+            1,
+            "<button>Enviar</button>"
+          ],
+          [
+            1,
+            0,
+            "</form>"
+          ]
+        ],
+        "items": [
+          {
+            "h": "1. Rótulo sem &lt;label&gt;",
+            "p": "“E-mail:” solto. Falta &lt;label for=\"email\"&gt;.",
+            "s": 2
+          },
+          {
+            "h": "2. input sem name",
+            "p": "O campo não é enviado no submit.",
+            "s": 3
+          },
+          {
+            "h": "3. textarea sem fechar",
+            "p": "Falta &lt;/textarea&gt;.",
+            "s": 4
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Encontre três erros neste formulário. Pense antes de avançar!",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Primeiro: o rótulo está acessível? Não! Falta o label ligado ao campo.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Segundo: o input tem id, mas não tem name. Não vai ser enviado.",
+          "passo": 3
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Terceiro: a textarea não fecha.",
+          "passo": 4,
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "Qual a cor?",
+      "visual": {
+        "type": "codecards",
+        "lang": "css",
+        "code": [
+          [
+            1,
+            0,
+            "p { color: gray; }"
+          ],
+          [
+            1,
+            0,
+            ".destaque { color: orange; }"
+          ],
+          [
+            1,
+            0,
+            "#principal { color: teal; }"
+          ],
+          [
+            1,
+            0,
+            "p { color: purple; }"
+          ],
+          [
+            1,
+            0,
+            "/* <p class=\"destaque\" id=\"principal\"> */"
+          ]
+        ],
+        "below": "<div class=\"result\" data-show=\"2\">Resposta: <span style=\"color:#028090\">teal</span>. O id vence, mesmo com a regra purple por último.</div>",
+        "items": [
+          {
+            "h": "Ordem de força",
+            "p": "inline › #id › .classe › elemento",
+            "s": 1
+          },
+          {
+            "h": "Pergunta bônus",
+            "p": "Com p { color: purple !important; }, purple venceria. Por isso evitamos: quebra a cascata.",
+            "s": 3
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Qual a cor final do parágrafo? Justifique pela especificidade.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Teal! A ordem só desempata quando a especificidade é igual.",
+          "passo": 2,
+          "expressao": "happy"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "E a pergunta bônus da prova.",
+          "passo": 3
+        }
+      ]
+    },
+    {
+      "titulo": "Qual a saída?",
+      "visual": {
+        "type": "codecards",
+        "lang": "js",
+        "code": [
+          [
+            1,
+            0,
+            "const dobrar = n => n * 2;"
+          ],
+          [
+            1,
+            0,
+            "const aluno = { nome: 'Bia', nota: 8 };"
+          ],
+          [
+            1,
+            0,
+            "const { nome } = aluno;"
+          ],
+          [
+            1,
+            0,
+            "const todas = [...[7, 9], 10];"
+          ],
+          [
+            1,
+            0,
+            "console.log(dobrar(5));"
+          ],
+          [
+            1,
+            0,
+            "console.log(`Oi, ${nome}!`);"
+          ],
+          [
+            1,
+            0,
+            "console.log(todas.length);"
+          ],
+          [
+            1,
+            0,
+            "console.log(aluno.nota === '8');"
+          ]
+        ],
+        "items": [
+          {
+            "h": "dobrar(5)",
+            "p": "10: arrow com retorno implícito.",
+            "s": 2
+          },
+          {
+            "h": "`Oi, ${nome}!`",
+            "p": "Oi, Bia!: destructuring + template literal.",
+            "s": 3
+          },
+          {
+            "h": "todas.length",
+            "p": "3: spread em array.",
+            "s": 4
+          },
+          {
+            "h": "aluno.nota === '8'",
+            "p": "false: === compara valor E tipo.",
+            "s": 5
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "O que aparece no Console em cada linha? Siga linha a linha, como o computador.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Primeira: 10.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Segunda: Oi, Bia!",
+          "passo": 3
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Terceira: 3.",
+          "passo": 4
+        },
+        {
+          "personagem": "kaito",
+          "texto": "E a quarta é pegadinha: false. O número 8 não é a string 8.",
+          "passo": 5,
+          "expressao": "surprised"
+        }
+      ]
+    },
+    {
+      "titulo": "Simulado",
+      "visual": {
+        "type": "seq",
+        "items": [
+          {
+            "time": "15 min",
+            "h": "HTML",
+            "p": "header, nav, main, footer, um h1, uma lista e um formulário com label e required",
+            "at": 1,
+            "only": 1
+          },
+          {
+            "time": "15 min",
+            "h": "CSS",
+            "p": "Navbar flex com space-between, 3 cards em Grid e media query de 768px",
+            "at": 2,
+            "only": 2
+          },
+          {
+            "time": "10 min",
+            "h": "JS",
+            "p": "Arrow formatarPreco, um objeto destructurado e um log com template literal",
+            "at": 3,
+            "only": 3
+          }
+        ],
+        "note": {
+          "t": "Conseguiu em 40 minutos? Está pronto. Travou? Achou exatamente o que revisar.",
+          "s": 4
+        }
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Simule a parte prática com cronômetro. Quinze minutos de HTML.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Quinze de CSS.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "E dez de JavaScript. Sem copiar de projeto pronto!",
+          "passo": 3
+        },
+        {
+          "personagem": "yumi",
+          "texto": "A ordem do curso é a ordem da prova: HTML, depois CSS, depois JS.",
+          "passo": 4
+        }
+      ]
+    },
+    {
+      "titulo": "Plano de estudo",
+      "visual": {
+        "type": "cards",
+        "n": 3,
+        "items": [
+          {
+            "tag": "Seg",
+            "h": "HTML",
+            "p": "Recap da aula 3 + “Sobre mim” de memória",
+            "s": 1
+          },
+          {
+            "tag": "Ter",
+            "h": "CSS parte 1",
+            "p": "Seletores, cascata e box model",
+            "s": 1
+          },
+          {
+            "tag": "Qua",
+            "h": "CSS parte 2",
+            "p": "Flexbox Froggy e Grid Garden",
+            "s": 1
+          },
+          {
+            "tag": "Qui",
+            "h": "JavaScript",
+            "p": "Refazer o kit de utilidades sem consultar",
+            "s": 2
+          },
+          {
+            "tag": "Sex",
+            "h": "Simulado",
+            "p": "Os 40 minutos completos",
+            "s": 2
+          },
+          {
+            "tag": "Fds",
+            "h": "Revisar e descansar",
+            "p": "Só o que travou no simulado",
+            "s": 2
+          }
+        ],
+        "note": {
+          "t": "30 a 50 minutos por dia batem 5 horas de véspera. Constância vence maratona.",
+          "s": 3
+        }
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Um plano para a semana.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Simulado na sexta e fim de semana leve.",
+          "passo": 2
+        },
+        {
+          "personagem": "yumi",
+          "texto": "E durma bem na véspera. Cérebro descansado depura melhor.",
+          "passo": 3,
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "Treino",
+      "visual": {
+        "type": "mcq",
+        "h": "Treino",
+        "qs": [
+          {
+            "q": "Qual tag deve ser a primeira linha de um documento HTML5?",
+            "o": [
+              "&lt;html&gt;",
+              "&lt;!DOCTYPE html&gt;",
+              "&lt;head&gt;"
+            ],
+            "a": 1,
+            "why": "O DOCTYPE avisa ao navegador que é HTML5."
+          },
+          {
+            "q": "Um radio de “Manhã” e outro de “Noite” devem ter:",
+            "o": [
+              "O mesmo id",
+              "O mesmo name",
+              "O mesmo value"
+            ],
+            "a": 1,
+            "why": "Mesmo name faz só um poder ser marcado."
+          },
+          {
+            "q": "Qual combinação centraliza qualquer coisa?",
+            "o": [
+              "display: flex + justify-content: center + align-items: center",
+              "text-align: center",
+              "margin: auto em tudo"
+            ],
+            "a": 0,
+            "why": "O combo do Flexbox centraliza nos dois eixos."
+          },
+          {
+            "q": "Por que a imagem gigante causa scroll horizontal no celular?",
+            "o": [
+              "Falta img { max-width: 100% }",
+              "Falta o alt",
+              "O formato é PNG"
+            ],
+            "a": 0,
+            "why": "Sem max-width, a imagem estoura o container."
+          },
+          {
+            "q": "const [a, b] = [10, 20]; Quanto vale b?",
+            "o": [
+              "10",
+              "20",
+              "undefined"
+            ],
+            "a": 1,
+            "why": "Destructuring de array é por posição."
+          },
+          {
+            "q": "const f = (x = 3) => x + 1; Quanto vale f()?",
+            "o": [
+              "1",
+              "4",
+              "NaN"
+            ],
+            "a": 1,
+            "why": "Sem argumento, x assume o padrão 3."
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Treino rápido misturando tudo."
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Fim do episódio 7! Boa prova, e no próximo: arrays de verdade.",
+          "expressao": "happy"
+        }
+      ]
+    }
+  ]
+}

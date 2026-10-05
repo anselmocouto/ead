@@ -1,0 +1,522 @@
+{
+  "numero": 4,
+  "titulo": "Fatiando o elefante",
+  "subtitulo": "Gerenciamento de projetos",
+  "elenco": [
+    {
+      "personagem": "yumi",
+      "expressao": "normal"
+    },
+    {
+      "personagem": "kaito",
+      "expressao": "happy"
+    }
+  ],
+  "topicos": [
+    "5 grupos de processos",
+    "EAP",
+    "Marcos e dependências",
+    "Três pontos",
+    "Matriz de riscos",
+    "Comunicação"
+  ],
+  "cenas": [
+    {
+      "titulo": "Abertura",
+      "visual": {
+        "type": "title"
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "TAP aprovado pela Dona Lurdes! Agora sim, código?",
+          "expressao": "happy"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Agora vem o plano: decompor o trabalho, distribuir no tempo, estimar e cuidar dos riscos."
+        }
+      ]
+    },
+    {
+      "titulo": "5 grupos de processos",
+      "visual": {
+        "type": "seq",
+        "items": [
+          {
+            "h": "Iniciação",
+            "p": "Autorizar e alinhar",
+            "sub": "TAP ✓",
+            "at": 2,
+            "only": 2
+          },
+          {
+            "h": "Planejamento",
+            "p": "Definir como chegar lá",
+            "sub": "EAP, cronograma, riscos",
+            "at": 2,
+            "only": 2
+          },
+          {
+            "h": "Execução",
+            "p": "Fazer o trabalho",
+            "sub": "construir, integrar o time",
+            "at": 3,
+            "only": 3
+          },
+          {
+            "h": "Encerramento",
+            "p": "Entregar e aprender",
+            "sub": "aceite, lições",
+            "at": 4,
+            "only": 4
+          }
+        ],
+        "band": {
+          "t": "Monitoramento e controle: comparar real × plano o tempo todo, em paralelo a tudo",
+          "at": 3,
+          "only": 3
+        },
+        "note": {
+          "t": "No ágil, esses grupos se repetem em miniatura a cada iteração.",
+          "s": 5
+        }
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Gerenciar passa por cinco grupos de processos.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "A iniciação autoriza e alinha: é o nosso TAP. O planejamento define como chegar lá, e é onde estamos agora.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Na execução eu faço o trabalho. E o monitoramento não é uma fase: é uma vigília constante, em paralelo.",
+          "passo": 3
+        },
+        {
+          "personagem": "yumi",
+          "texto": "O encerramento entrega, recebe o aceite e registra as lições aprendidas.",
+          "passo": 4
+        },
+        {
+          "personagem": "kaito",
+          "texto": "E não confundir com o ciclo de desenvolvimento: esses são processos de gestão, valem para qualquer ciclo técnico.",
+          "passo": 5
+        }
+      ]
+    },
+    {
+      "titulo": "EAP",
+      "visual": {
+        "type": "tree",
+        "root": "PetHora (MVP)",
+        "branches": [
+          {
+            "h": "1. Gestão",
+            "leaves": [
+              "1.1 TAP",
+              "1.2 Plano",
+              "1.3 Status"
+            ]
+          },
+          {
+            "h": "2. Produto",
+            "leaves": [
+              "2.1 Cadastro",
+              "2.2 Agenda",
+              "2.3 Confirmação"
+            ]
+          },
+          {
+            "h": "3. Implantação",
+            "leaves": [
+              "3.1 Testes piloto",
+              "3.2 Treinamento",
+              "3.3 Lançamento"
+            ]
+          }
+        ],
+        "note": {
+          "t": "Regra dos 100%: a soma das partes cobre todo o trabalho, inclusive a gestão.",
+          "s": 4
+        }
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "A EAP, estrutura analítica do projeto, quebra o elefante em fatias.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "No PetHora, três grandes grupos: Gestão, Produto e Implantação.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "E cada grupo desce até entregas pequenas o bastante para estimar e distribuir.",
+          "passo": 3
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Cada folha é uma entrega, um substantivo, não uma tarefa solta. Se não dá para estimar, quebre mais.",
+          "passo": 4
+        }
+      ]
+    },
+    {
+      "titulo": "Cronograma",
+      "visual": {
+        "type": "gantt",
+        "months": [
+          "SET",
+          "OUT",
+          "NOV",
+          "DEZ"
+        ],
+        "rows": [
+          {
+            "h": "Planejamento",
+            "items": [
+              {
+                "l": 0,
+                "w": 22,
+                "s": 1
+              }
+            ]
+          },
+          {
+            "h": "Checkpoint",
+            "items": [
+              {
+                "ms": true,
+                "l": 23,
+                "t": "28/09",
+                "s": 2
+              }
+            ]
+          },
+          {
+            "h": "Execução ágil",
+            "items": [
+              {
+                "l": 25,
+                "w": 45,
+                "s": 1
+              }
+            ]
+          },
+          {
+            "h": "Testes piloto",
+            "dep": {
+              "t": "depende do MVP rodando",
+              "s": 3
+            },
+            "items": [
+              {
+                "l": 66,
+                "w": 18,
+                "s": 1,
+                "at": 3
+              }
+            ]
+          },
+          {
+            "h": "Entrega e final",
+            "items": [
+              {
+                "ms": true,
+                "l": 86,
+                "t": "14/12",
+                "s": 2,
+                "left": true
+              },
+              {
+                "ms": true,
+                "l": 89.5,
+                "t": "18/12",
+                "s": 2
+              }
+            ]
+          }
+        ],
+        "note": {
+          "t": "Marcos são pontos de verificação com data: sem duração, sem desculpa.",
+          "s": 4
+        }
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Agora distribuímos as entregas no tempo.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Os marcos são pontos de verificação com data: checkpoint, entrega e entrega final.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "E os testes piloto só começam com a jornada do MVP funcionando. Isso é uma dependência!",
+          "passo": 3
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Desenhar essas amarras evita surpresas. Para nós, um cronograma de marcos basta; o detalhe fino virá das sprints.",
+          "passo": 4
+        }
+      ]
+    },
+    {
+      "titulo": "Estimativas",
+      "visual": {
+        "type": "calc",
+        "guess": "Chute do Kaito: 3 dias",
+        "est": [
+          [
+            "3",
+            "otimista"
+          ],
+          [
+            "5",
+            "provável × 4"
+          ],
+          [
+            "12",
+            "pessimista"
+          ]
+        ],
+        "formula": "(3 + 4×5 + 12) ÷ 6 = <em>5,8 ≈ 6 dias</em>",
+        "note": {
+          "t": "Estimativa é faixa, não promessa. E quem faz o trabalho estima o trabalho.",
+          "s": 4
+        }
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Quanto tempo leva a agenda semanal? Uns três dias, fácil!",
+          "expressao": "happy"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Somos otimistas por padrão: lembramos do caminho feliz e esquecemos os imprevistos.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Use três pontos: otimista, provável e pessimista.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Três mais quatro vezes cinco mais doze, dividido por seis... quase o dobro do meu chute!",
+          "passo": 3,
+          "expressao": "surprised"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "O pessimista puxa a conta para cima de propósito: é ele quem paga o imprevisto.",
+          "passo": 4
+        }
+      ]
+    },
+    {
+      "titulo": "Matriz de riscos",
+      "visual": {
+        "type": "matrix",
+        "risks": [
+          {
+            "t": "Membro sem tempo nas provas",
+            "r": 1,
+            "c": 2,
+            "s": 2,
+            "owner": {
+              "t": "Yumi",
+              "s": 4
+            }
+          },
+          {
+            "t": "API de e-mail cobrar",
+            "r": 1,
+            "c": 1,
+            "s": 2
+          },
+          {
+            "t": "Cliente sumir",
+            "r": 2,
+            "c": 2,
+            "s": 2
+          }
+        ],
+        "side": [
+          {
+            "h": "Mitigar",
+            "p": "Reduzir antes: documentar tudo em pasta compartilhada.",
+            "s": 3
+          },
+          {
+            "h": "Plano B",
+            "p": "Se acontecer: redistribuir as tarefas da pessoa.",
+            "s": 3
+          },
+          {
+            "h": "Aceitar ou transferir",
+            "p": "Riscos pequenos: só monitorar.",
+            "s": 3
+          }
+        ],
+        "note": {
+          "t": "Risco sem dono é risco ignorado.",
+          "s": 4
+        }
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Os riscos do TAP vão para a matriz probabilidade × impacto.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Um membro ficar sem tempo nas semanas de prova: probabilidade média, impacto alto. Risco alto!",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Mitigação: documentar tudo desde já. Plano B: redistribuir as tarefas.",
+          "passo": 3
+        },
+        {
+          "personagem": "yumi",
+          "texto": "E todo risco alto precisa de um dono. Esse fica comigo.",
+          "passo": 4,
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "Comunicação",
+      "visual": {
+        "type": "cards",
+        "n": 3,
+        "items": [
+          {
+            "h": "Status semanal",
+            "p": "15 minutos fixos: o que fizemos, o que faremos, o que está travando.",
+            "s": 2
+          },
+          {
+            "h": "Registro acessível",
+            "p": "Decisões e pendências onde todos veem.",
+            "s": 3
+          },
+          {
+            "h": "Stakeholder informado",
+            "p": "Cliente sabendo cedo, inclusive dos problemas.",
+            "s": 4
+          }
+        ],
+        "note": {
+          "t": "Má notícia cedo é boa notícia.",
+          "s": 4
+        }
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Por fim, comunicação: o oxigênio do projeto.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Toda semana, 15 minutos: o que fizemos, o que faremos e o que está travando.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "E decisões anotadas onde todos veem. Nada de “tá no meu caderno”.",
+          "passo": 3
+        },
+        {
+          "personagem": "lurdes",
+          "texto": "E eu prefiro saber dos problemas cedo. Assim dá tempo de ajudar!",
+          "passo": 4,
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "Revisão",
+      "visual": {
+        "type": "mcq",
+        "qs": [
+          {
+            "q": "O que diz a regra dos 100% da EAP?",
+            "o": [
+              "Cada entrega deve estar 100% pronta antes da próxima",
+              "A soma das partes cobre todo o trabalho, inclusive a gestão",
+              "Toda a equipe participa de 100% das entregas"
+            ],
+            "a": 1,
+            "why": "Nada fica de fora da decomposição, nem os artefatos de gestão."
+          },
+          {
+            "q": "Otimista 2 dias, provável 4, pessimista 12. Qual é a estimativa de três pontos?",
+            "o": [
+              "6 dias",
+              "5 dias",
+              "4 dias"
+            ],
+            "a": 1,
+            "why": "(2 + 4×4 + 12) ÷ 6 = 30 ÷ 6 = 5 dias."
+          },
+          {
+            "q": "O que todo risco ALTO precisa ter?",
+            "o": [
+              "Mitigação, plano B e um dono",
+              "Apenas um plano B",
+              "Aprovação do patrocinador"
+            ],
+            "a": 0,
+            "why": "Risco sem dono é risco ignorado."
+          },
+          {
+            "q": "Monitoramento e controle é:",
+            "o": [
+              "A última fase do projeto",
+              "Uma vigília que acontece em paralelo a tudo",
+              "Uma etapa exclusiva do ágil"
+            ],
+            "a": 1,
+            "why": "Comparar real × plano acontece do começo ao fim."
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Revisão relâmpago! Pode fazer as contas no papel."
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Fim do episódio 4! No próximo: todo esse plano numa folha só.",
+          "expressao": "happy"
+        }
+      ]
+    }
+  ],
+  "conexoes": [
+    {
+      "disciplina": "front-end",
+      "episodio": 3,
+      "motivo": "os 3 sprints da atividade são marcos de um cronograma"
+    }
+  ]
+}

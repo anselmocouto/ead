@@ -1,0 +1,705 @@
+{
+  "numero": 1,
+  "titulo": "Do Enter à tela",
+  "subtitulo": "Fundamentos da web e DevTools",
+  "elenco": [
+    {
+      "personagem": "lurdes",
+      "expressao": "surprised"
+    },
+    {
+      "personagem": "kaito",
+      "expressao": "happy"
+    }
+  ],
+  "topicos": [
+    "URL até a tela",
+    "Cliente e servidor",
+    "DNS e portas",
+    "HTTP e status",
+    "HTTPS",
+    "Front × back",
+    "DevTools"
+  ],
+  "cenas": [
+    {
+      "titulo": "Abertura",
+      "visual": {
+        "type": "title"
+      },
+      "falas": [
+        {
+          "personagem": "lurdes",
+          "texto": "Kaito, quando eu digito o endereço do PetHora, como a página aparece no meu celular?",
+          "expressao": "surprised"
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Ótima pergunta! São cinco etapas, e tudo acontece em milissegundos.",
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "Da URL à tela",
+      "visual": {
+        "type": "seq",
+        "items": [
+          {
+            "h": "Você digita",
+            "p": "pethora.com.br no navegador",
+            "at": 1,
+            "only": 1
+          },
+          {
+            "h": "DNS resolve",
+            "p": "O nome vira um endereço IP",
+            "at": 2,
+            "only": 2
+          },
+          {
+            "h": "Conexão",
+            "p": "Navegador conecta ao servidor (TCP + TLS)",
+            "at": 3,
+            "only": 3
+          },
+          {
+            "h": "Request e response",
+            "p": "Pede a página; o servidor responde HTML",
+            "at": 4,
+            "only": 4
+          },
+          {
+            "h": "Renderização",
+            "p": "Desenha HTML, CSS e JS na tela",
+            "at": 5,
+            "only": 5
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Primeiro você digita o endereço no navegador.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "O DNS traduz o nome num endereço IP. É a agenda de contatos da internet: você toca em “Mãe” e o telefone disca o número.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "O navegador se conecta ao servidor, de forma segura.",
+          "passo": 3
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Ele pede a página, e o servidor responde com o HTML.",
+          "passo": 4
+        },
+        {
+          "personagem": "yumi",
+          "texto": "E o navegador desenha tudo: HTML, CSS e JavaScript. Vamos ver cada etapa no DevTools.",
+          "passo": 5
+        }
+      ]
+    },
+    {
+      "titulo": "Cliente e servidor",
+      "visual": {
+        "type": "versus",
+        "l": {
+          "h": "Cliente",
+          "s": 1,
+          "items": [
+            [
+              "É quem PEDE",
+              1
+            ],
+            [
+              "Roda na máquina do usuário",
+              1
+            ],
+            [
+              "Interpreta HTML, CSS e JavaScript",
+              1
+            ],
+            [
+              "Chrome, Firefox, Safari",
+              1
+            ]
+          ]
+        },
+        "r": {
+          "h": "Servidor",
+          "s": 2,
+          "items": [
+            [
+              "É quem RESPONDE",
+              2
+            ],
+            [
+              "Fica ligado 24 horas, em datacenters",
+              2
+            ],
+            [
+              "Regras de negócio e banco de dados",
+              2
+            ],
+            [
+              "Nginx, Node.js, Vercel",
+              2
+            ]
+          ]
+        },
+        "note": {
+          "t": "Seu próprio computador pode ser um servidor: é o localhost.",
+          "s": 4
+        }
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "A web é uma conversa entre dois lados. O cliente é quem pede: o navegador.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "O servidor é quem responde. Um computador sempre ligado, esperando pedidos.",
+          "passo": 2
+        },
+        {
+          "personagem": "lurdes",
+          "texto": "E o WhatsApp Web? É cliente ou servidor?",
+          "passo": 3,
+          "expressao": "surprised"
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Cliente! Ele roda no seu navegador e pede as mensagens ao servidor.",
+          "passo": 4,
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "Anatomia da URL",
+      "visual": {
+        "type": "rows",
+        "h": "https://www.pethora.com.br:443/servicos?tipo=banho",
+        "items": [
+          {
+            "k": "protocolo",
+            "v": "https://",
+            "s": 1
+          },
+          {
+            "k": "domínio",
+            "v": "www.pethora.com.br",
+            "s": 1
+          },
+          {
+            "k": "porta",
+            "v": ":443, normalmente escondida",
+            "s": 2
+          },
+          {
+            "k": "caminho",
+            "v": "/servicos, qual página",
+            "s": 2
+          },
+          {
+            "k": "query string",
+            "v": "?tipo=banho, parâmetros extras",
+            "s": 2
+          },
+          {
+            "k": "5173",
+            "v": "a porta padrão do Vite. Vocês vão ver muito!",
+            "s": 3,
+            "hi": true
+          }
+        ],
+        "note": {
+          "t": "A porta é o apartamento dentro do prédio. O prédio é o IP.",
+          "s": 3
+        }
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Toda URL tem partes. Protocolo e domínio você já conhece.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "A porta costuma ficar escondida. O caminho diz qual página, e a query string leva parâmetros.",
+          "passo": 2
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Quando rodarem o primeiro projeto com Vite, vão ver localhost:5173. Guardem esse número!",
+          "passo": 3
+        }
+      ]
+    },
+    {
+      "titulo": "Request e response",
+      "visual": {
+        "type": "term",
+        "lines": [
+          [
+            "# Request: o navegador pede",
+            1,
+            "h"
+          ],
+          [
+            "GET /servicos HTTP/1.1",
+            1,
+            "cmd"
+          ],
+          [
+            "Host: www.pethora.com.br",
+            1
+          ],
+          [
+            "Accept: text/html",
+            1
+          ],
+          [
+            "Cookie: sessao=abc123",
+            1
+          ],
+          [
+            "",
+            2,
+            "gap"
+          ],
+          [
+            "# Response: o servidor responde",
+            2,
+            "h"
+          ],
+          [
+            "HTTP/1.1 200 OK",
+            2,
+            "cmd"
+          ],
+          [
+            "Content-Type: text/html; charset=utf-8",
+            2
+          ],
+          [
+            "<!DOCTYPE html> ...",
+            2
+          ]
+        ],
+        "note": {
+          "t": "HTTP é stateless: cada pedido é independente. Cookies e tokens criam a memória.",
+          "s": 3
+        }
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "HTTP é o idioma da conversa. E é texto puro: dá para ler! Linha de pedido, headers e, às vezes, um corpo.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "A response traz o status, os headers e o body. Esse body é o HTML que vamos escrever.",
+          "passo": 2
+        },
+        {
+          "personagem": "yumi",
+          "texto": "E o servidor não lembra de você entre um pedido e outro. É uma comanda nova a cada pedido.",
+          "passo": 3
+        }
+      ]
+    },
+    {
+      "titulo": "Métodos",
+      "visual": {
+        "type": "cards",
+        "n": 4,
+        "items": [
+          {
+            "tag": "GET",
+            "h": "Buscar",
+            "p": "Abrir uma página, carregar uma lista",
+            "s": 1
+          },
+          {
+            "tag": "POST",
+            "h": "Criar",
+            "p": "Enviar um formulário de cadastro",
+            "s": 1
+          },
+          {
+            "tag": "PUT",
+            "h": "Atualizar",
+            "p": "Editar o perfil (ou PATCH)",
+            "s": 1
+          },
+          {
+            "tag": "DELETE",
+            "h": "Remover",
+            "p": "Excluir um comentário",
+            "s": 1
+          }
+        ],
+        "note": {
+          "t": "CRUD: Create (POST), Read (GET), Update (PUT/PATCH), Delete (DELETE).",
+          "s": 2
+        }
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "O método é o verbo do pedido. GET busca, POST cria, PUT atualiza e DELETE remove.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Juntos formam o CRUD. Uma sigla que vocês vão ouvir a vida toda.",
+          "passo": 2
+        }
+      ]
+    },
+    {
+      "titulo": "Status codes",
+      "visual": {
+        "type": "cards",
+        "n": 4,
+        "items": [
+          {
+            "tag": "2xx",
+            "h": "Sucesso",
+            "p": "200 OK, 201 Created",
+            "s": 1,
+            "only": 1
+          },
+          {
+            "tag": "3xx",
+            "h": "Redirecionamento",
+            "p": "301 Moved, 304 Not Modified",
+            "s": 2,
+            "only": 2
+          },
+          {
+            "tag": "4xx",
+            "h": "Erro do cliente",
+            "p": "400 Bad Request, 404 Not Found",
+            "s": 3,
+            "only": 3
+          },
+          {
+            "tag": "5xx",
+            "h": "Erro do servidor",
+            "p": "500 Internal Error, 503 Unavailable",
+            "s": 4,
+            "only": 4
+          }
+        ],
+        "note": {
+          "t": "4xx: você errou o pedido. 5xx: a cozinha pegou fogo.",
+          "s": 5
+        }
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "A resposta vem com um número. 2xx: deu certo.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "3xx é redirecionamento. O 304 diz “nada mudou, use o que está guardado”.",
+          "passo": 2
+        },
+        {
+          "personagem": "lurdes",
+          "texto": "E aquele 404 que aparece quando o link está errado?",
+          "passo": 3,
+          "expressao": "surprised"
+        },
+        {
+          "personagem": "kaito",
+          "texto": "4xx é erro do cliente: o caminho pedido não existe.",
+          "passo": 3
+        },
+        {
+          "personagem": "kaito",
+          "texto": "E 5xx é erro do servidor. Aí a culpa é deles!",
+          "passo": 4,
+          "expressao": "happy"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Um macete para a prova.",
+          "passo": 5
+        }
+      ]
+    },
+    {
+      "titulo": "HTTPS",
+      "visual": {
+        "type": "versus",
+        "l": {
+          "h": "http://",
+          "s": 1,
+          "items": [
+            [
+              "Cartão-postal: o carteiro lê tudo",
+              1
+            ],
+            [
+              "Texto puro, visível no Wi-Fi do café",
+              1
+            ],
+            [
+              "Navegador marca como “não seguro”",
+              1
+            ]
+          ]
+        },
+        "r": {
+          "h": "https://",
+          "s": 2,
+          "items": [
+            [
+              "Carta dentro de um cofre",
+              2
+            ],
+            [
+              "Criptografado com TLS",
+              2
+            ],
+            [
+              "Cadeado + certificado: o site é quem diz ser",
+              2
+            ],
+            [
+              "Certificado grátis: Let’s Encrypt",
+              2
+            ]
+          ]
+        }
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Sem HTTPS, qualquer um na mesma rede pode ler senhas e mensagens.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "O S é de Secure: a conversa é criptografada, e o certificado confirma a identidade do site.",
+          "passo": 2
+        },
+        {
+          "personagem": "lurdes",
+          "texto": "Então é isso que o cadeadinho do navegador quer dizer!",
+          "passo": 2,
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "Front × back",
+      "visual": {
+        "type": "versus",
+        "l": {
+          "h": "Front-end",
+          "s": 1,
+          "items": [
+            [
+              "Roda no navegador",
+              1
+            ],
+            [
+              "Interface e experiência",
+              1
+            ],
+            [
+              "HTML, CSS e JavaScript",
+              1
+            ],
+            [
+              "Código público: todo mundo vê",
+              1
+            ]
+          ]
+        },
+        "r": {
+          "h": "Back-end",
+          "s": 2,
+          "items": [
+            [
+              "Roda no servidor",
+              2
+            ],
+            [
+              "Lógica, dados e segurança",
+              2
+            ],
+            [
+              "Node, Python, Java, PHP",
+              2
+            ],
+            [
+              "Código protegido",
+              2
+            ]
+          ]
+        },
+        "note": {
+          "t": "Eles conversam por APIs, em JSON. E validação de segurança nunca fica só no front.",
+          "s": 3
+        }
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Front-end é o que o usuário vê e toca. HTML estrutura, CSS estiliza e JavaScript dá comportamento.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Back-end são os bastidores: cálculo de frete, login, banco de dados.",
+          "passo": 2
+        },
+        {
+          "personagem": "yumi",
+          "texto": "E todo código do front é público: Ctrl+U mostra tudo. Por isso o servidor sempre valida de novo.",
+          "passo": 3
+        }
+      ]
+    },
+    {
+      "titulo": "DevTools",
+      "visual": {
+        "type": "cards",
+        "n": 3,
+        "items": [
+          {
+            "h": "Elements",
+            "p": "Raio-X da página: veja e edite HTML e CSS ao vivo.",
+            "s": 1,
+            "only": 1
+          },
+          {
+            "h": "Console",
+            "p": "Execute JavaScript e veja os erros. Vermelho é erro; amarelo, aviso.",
+            "s": 2,
+            "only": 2
+          },
+          {
+            "h": "Network",
+            "p": "Todas as requests: status, tipo, tamanho e tempo. Simule 3G.",
+            "s": 3,
+            "only": 3
+          }
+        ],
+        "note": {
+          "t": "F12, Ctrl+Shift+I ou botão direito > Inspecionar. Abram todos os dias.",
+          "s": 4
+        }
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "A ferramenta que vocês vão usar todo dia: o DevTools. Na aba Elements dá até para trocar a manchete de um portal. Só para você, e some no F5!",
+          "passo": 1,
+          "expressao": "happy"
+        },
+        {
+          "personagem": "kaito",
+          "texto": "O Console é um playground de JavaScript e o lugar onde os erros aparecem.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "E a Network mostra todo o HTTP ao vivo. Um portal de notícias faz dezenas de requests!",
+          "passo": 3
+        },
+        {
+          "personagem": "yumi",
+          "texto": "E erro vermelho não é fracasso. É informação.",
+          "passo": 4,
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "Revisão",
+      "visual": {
+        "type": "mcq",
+        "qs": [
+          {
+            "q": "O que o DNS faz?",
+            "o": [
+              "Criptografa a conexão",
+              "Traduz domínios em endereços IP",
+              "Guarda o HTML da página"
+            ],
+            "a": 1,
+            "why": "É a agenda de contatos da internet."
+          },
+          {
+            "q": "Um status 404 significa:",
+            "o": [
+              "O servidor quebrou",
+              "O recurso pedido não existe",
+              "A página foi redirecionada"
+            ],
+            "a": 1,
+            "why": "4xx é erro do cliente: o caminho pedido não existe."
+          },
+          {
+            "q": "Qual método costuma enviar um formulário de cadastro?",
+            "o": [
+              "GET",
+              "POST",
+              "DELETE"
+            ],
+            "a": 1,
+            "why": "POST cria algo novo e leva os dados no body."
+          },
+          {
+            "q": "Por que validar só no front-end não é seguro?",
+            "o": [
+              "Porque o front é lento",
+              "Porque todo código do front é público e alterável",
+              "Porque o HTML não valida nada"
+            ],
+            "a": 1,
+            "why": "O usuário vê e pode mudar tudo no navegador. O servidor sempre valida de novo."
+          },
+          {
+            "q": "Onde você vê todas as requests que uma página faz?",
+            "o": [
+              "Aba Elements",
+              "Aba Network",
+              "Aba Console"
+            ],
+            "a": 1,
+            "why": "A Network lista cada request com status, tipo e tempo."
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Revisão relâmpago!"
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Fim do episódio 1! No próximo, você escreve a sua primeira página.",
+          "expressao": "happy"
+        }
+      ]
+    }
+  ]
+}

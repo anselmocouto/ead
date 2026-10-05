@@ -1,0 +1,468 @@
+{
+  "numero": 6,
+  "titulo": "A ferramenta certa",
+  "subtitulo": "Ferramentas de projeto",
+  "elenco": [
+    {
+      "personagem": "kaito",
+      "expressao": "happy"
+    },
+    {
+      "personagem": "yumi",
+      "expressao": "normal"
+    }
+  ],
+  "topicos": [
+    "Processo antes da ferramenta",
+    "Categorias",
+    "Trello",
+    "GitHub Projects",
+    "Guia de decisão",
+    "Cartão bem escrito"
+  ],
+  "cenas": [
+    {
+      "titulo": "Abertura",
+      "visual": {
+        "type": "title"
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Agora vou montar o Jira mais completo do mundo, com automação, relatório, tudo!",
+          "expressao": "happy"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Calma. Ferramenta não gerencia por você. Primeiro o processo, depois a ferramenta."
+        }
+      ]
+    },
+    {
+      "titulo": "Processo primeiro",
+      "visual": {
+        "type": "cards",
+        "n": 3,
+        "items": [
+          {
+            "h": "Ferramenta não gerencia por você",
+            "p": "Ela amplifica o processo que existe, inclusive o ruim.",
+            "s": 1
+          },
+          {
+            "h": "Fonte única da verdade",
+            "p": "Um lugar onde qualquer membro vê o estado real do projeto.",
+            "s": 2
+          },
+          {
+            "h": "Visibilidade muda comportamento",
+            "p": "Tarefa com dono e prazo à vista de todos anda.",
+            "s": 3
+          }
+        ],
+        "note": {
+          "t": "WhatsApp continua ótimo para conversa. Tarefa e decisão moram na ferramenta.",
+          "s": 4
+        }
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Trello vazio e Jira caótico existem aos milhões. O processo vem primeiro; a ferramenta só o torna visível.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "O maior valor é ter uma fonte única da verdade: um lugar onde todos, e até a Dona Lurdes, veem o estado real.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Tarefa com dono e prazo à vista anda. Tarefa em conversa de WhatsApp morre no scroll.",
+          "passo": 3
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Exato.",
+          "passo": 4,
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "Categorias",
+      "visual": {
+        "type": "cards",
+        "n": 4,
+        "items": [
+          {
+            "h": "Quadros de tarefas",
+            "p": "Trello, Todoist. Simples e visual: listas e cartões.",
+            "s": 1
+          },
+          {
+            "h": "Suítes de gestão",
+            "p": "Jira, ClickUp, Asana. Backlog, sprints, relatórios. Poderosas e complexas.",
+            "s": 2
+          },
+          {
+            "h": "Integradas ao código",
+            "p": "GitHub Projects, GitLab. Commit fecha tarefa.",
+            "s": 3
+          },
+          {
+            "h": "Docs e wiki",
+            "p": "Notion, Confluence. Atas, decisões e bases de conhecimento.",
+            "s": 3
+          }
+        ],
+        "note": {
+          "t": "Critérios: gratuito, colaborativo, fácil de aprender, com quadro visual e acesso de leitura para o professor.",
+          "s": 4
+        }
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "As ferramentas se dividem em quatro categorias. Quadros de tarefas são simples e visuais: ótimos para equipes pequenas.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Suítes de gestão têm backlog, sprints e relatórios. Poderosas, mas bem mais complexas.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "As integradas ao código deixam a tarefa ao lado do repositório. E Notion e Confluence guardam a documentação.",
+          "passo": 3
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Para o nosso projeto, os critérios são simples.",
+          "passo": 4
+        }
+      ]
+    },
+    {
+      "titulo": "Trello",
+      "visual": {
+        "type": "board",
+        "h": "12.8em",
+        "lists": [
+          "A fazer",
+          "Fazendo",
+          "Feito"
+        ],
+        "cards": [
+          [
+            "TAP aprovado",
+            "2",
+            "c-g"
+          ],
+          [
+            "PMC na parede",
+            "2",
+            "c-g"
+          ],
+          [
+            "Configurar hospedagem",
+            "0",
+            "c-i"
+          ],
+          [
+            "Tela de cadastro",
+            "0",
+            "c-p"
+          ],
+          [
+            "Testar com piloto",
+            "0",
+            "c-i"
+          ],
+          [
+            "Agenda do dia",
+            "1,1,1,2",
+            "c-p"
+          ]
+        ],
+        "side": "<div class=\"anat-card\" data-show=\"2\"><h5>Agenda do dia</h5><div><span>Responsável</span><b>@kaito</b></div><div><span>Prazo</span><b>12/10</b></div><div><span>Etiqueta</span><b class=\"lbl\">Produto</b></div><div><span>Checklist</span><b>2 de 3</b></div><div><span>Comentários</span><b>4</b></div></div>",
+        "note": {
+          "t": "Arrastar o cartão é atualizar o status. Sem reunião.",
+          "s": 3
+        }
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "No Trello: o quadro é o projeto, cada lista é uma etapa e cada cartão é uma tarefa.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Um cartão completo tem responsável, prazo, etiqueta, checklist e comentários.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "E quando termino, arrasto para Feito. Que satisfação!",
+          "passo": 3,
+          "expressao": "happy"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "E com filtros dá para ver só os seus cartões ou os atrasados.",
+          "passo": 3
+        }
+      ]
+    },
+    {
+      "titulo": "GitHub Projects",
+      "visual": {
+        "type": "term",
+        "lines": [
+          [
+            "# Issue #42",
+            1,
+            "h"
+          ],
+          [
+            "Título: Tela de agendamento do cliente",
+            1
+          ],
+          [
+            "Labels: produto, mvp",
+            1
+          ],
+          [
+            "Milestone: MVP funcionando (23/11)",
+            1
+          ],
+          [
+            "Assignee: @kaito",
+            1
+          ],
+          [
+            "",
+            2,
+            "gap"
+          ],
+          [
+            "$ git commit -m \"Agenda pronta, closes #42\"",
+            2,
+            "cmd"
+          ],
+          [
+            "✓ issue #42 fechada, quadro atualizado",
+            2,
+            "ok"
+          ]
+        ],
+        "note": {
+          "t": "Gestão e código no mesmo endereço: a ferramenta com mais chance de ser usada de verdade.",
+          "s": 3
+        }
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "No GitHub Projects cada tarefa é uma issue: título, descrição, responsável, labels e milestone.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "E o superpoder: escrever “closes #42” na mensagem do commit fecha a issue sozinha!",
+          "passo": 2,
+          "expressao": "happy"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Milestones viram os marcos do cronograma, com progresso automático. Zero troca de contexto para quem programa.",
+          "passo": 3
+        }
+      ]
+    },
+    {
+      "titulo": "Guia de decisão",
+      "visual": {
+        "type": "rows",
+        "h": "Qual escolher?",
+        "items": [
+          {
+            "k": "Já usam GitHub?",
+            "v": "GitHub Projects",
+            "s": 1
+          },
+          {
+            "k": "Querem simples?",
+            "v": "Trello",
+            "s": 2
+          },
+          {
+            "k": "Muita documentação?",
+            "v": "Notion, sozinho ou com um quadro",
+            "s": 2
+          },
+          {
+            "k": "Curiosos?",
+            "v": "Jira, por conta e risco",
+            "s": 3
+          }
+        ],
+        "note": {
+          "t": "Escolhida a ferramenta, ela não se troca até o fim do semestre. Nada de turismo de app!",
+          "s": 4
+        }
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "A equipe já usa GitHub na disciplina de desenvolvimento? GitHub Projects.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Querem o mais simples e visual possível? Trello. Documentação farta junto das tarefas? Notion.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "E se eu quiser conhecer o mercado corporativo, Jira. Por minha conta e risco!",
+          "passo": 3,
+          "expressao": "happy"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "E escolham em cinco minutos, sem novela.",
+          "passo": 4
+        }
+      ]
+    },
+    {
+      "titulo": "Cartão bem escrito",
+      "visual": {
+        "type": "cards",
+        "n": 5,
+        "items": [
+          {
+            "h": "Título",
+            "p": "Verbo + objeto: “Criar tela de cadastro”",
+            "s": 1
+          },
+          {
+            "h": "Descrição",
+            "p": "O que significa “pronto”",
+            "s": 2
+          },
+          {
+            "h": "Responsável",
+            "p": "UMA pessoa só",
+            "s": 2
+          },
+          {
+            "h": "Prazo",
+            "p": "Realista: use os três pontos!",
+            "s": 3
+          },
+          {
+            "h": "Etiqueta",
+            "p": "O grupo da EAP: Gestão, Produto ou Implantação",
+            "s": 3
+          }
+        ],
+        "note": {
+          "t": "Configuração mínima: quadro A fazer / Fazendo / Feito, um cartão por entrega da EAP, todos com responsável e prazo, marcos registrados e professor com acesso.",
+          "s": 4
+        }
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Cartão bem escrito começa pelo título: verbo mais objeto.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Na descrição, o que significa pronto. E um responsável só: tarefa de todo mundo é tarefa de ninguém.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Prazo realista, estimado com três pontos, e a etiqueta do grupo da EAP.",
+          "passo": 3
+        },
+        {
+          "personagem": "yumi",
+          "texto": "É esse setup que o checkpoint vai avaliar.",
+          "passo": 4
+        }
+      ]
+    },
+    {
+      "titulo": "Revisão",
+      "visual": {
+        "type": "mcq",
+        "qs": [
+          {
+            "q": "Qual é o maior valor de uma ferramenta de gestão?",
+            "o": [
+              "Gerar relatórios bonitos",
+              "Ser uma fonte única da verdade",
+              "Substituir o status semanal"
+            ],
+            "a": 1,
+            "why": "Um lugar onde todos veem o estado real do projeto."
+          },
+          {
+            "q": "Como fechar a issue #42 automaticamente no GitHub?",
+            "o": [
+              "Escrever “closes #42” na mensagem do commit",
+              "Arrastar a issue para Feito",
+              "Apagar a issue"
+            ],
+            "a": 0,
+            "why": "O commit com “closes #42” fecha a issue e atualiza o quadro."
+          },
+          {
+            "q": "Quantas pessoas devem ser responsáveis por um cartão?",
+            "o": [
+              "A equipe inteira",
+              "Duas, para uma cobrir a outra",
+              "Uma"
+            ],
+            "a": 2,
+            "why": "Tarefa de todo mundo é tarefa de ninguém."
+          },
+          {
+            "q": "Qual título de cartão está bem escrito?",
+            "o": [
+              "Cadastro",
+              "Criar tela de cadastro de serviços",
+              "Coisas do cadastro que faltam"
+            ],
+            "a": 1,
+            "why": "Verbo + objeto deixa claro o que fazer."
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Revisão relâmpago!"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Fim do episódio 6! No próximo: hora de mostrar tudo no checkpoint.",
+          "expressao": "happy"
+        }
+      ]
+    }
+  ],
+  "conexoes": [
+    {
+      "disciplina": "front-end",
+      "episodio": 5,
+      "motivo": "organize os sprints da Atividade Prática II num quadro"
+    }
+  ]
+}

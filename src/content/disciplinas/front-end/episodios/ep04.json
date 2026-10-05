@@ -1,0 +1,760 @@
+{
+  "numero": 4,
+  "titulo": "Tudo é caixa",
+  "subtitulo": "CSS3: estilização e layout",
+  "elenco": [
+    {
+      "personagem": "lurdes",
+      "expressao": "surprised"
+    },
+    {
+      "personagem": "kaito",
+      "expressao": "happy"
+    }
+  ],
+  "topicos": [
+    "Regra CSS",
+    "Seletores",
+    "Cascata",
+    "Box model",
+    "display",
+    "Flexbox",
+    "Grid",
+    "Mobile-first"
+  ],
+  "cenas": [
+    {
+      "titulo": "Abertura",
+      "visual": {
+        "type": "title"
+      },
+      "falas": [
+        {
+          "personagem": "lurdes",
+          "texto": "O site está certinho, mas parece um documento de 1998!",
+          "expressao": "surprised"
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Hoje ele ganha estilo. Chegou a hora do CSS!",
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "A regra",
+      "visual": {
+        "type": "codecards",
+        "lang": "css",
+        "code": [
+          [
+            1,
+            0,
+            "h1 {"
+          ],
+          [
+            1,
+            1,
+            "color: teal;"
+          ],
+          [
+            1,
+            1,
+            "font-size: 2rem;"
+          ],
+          [
+            1,
+            0,
+            "}"
+          ]
+        ],
+        "below": "<div class=\"anat\" data-show=\"1\"><b class=\"a-sel\">seletor</b> { <b class=\"a-prop\">propriedade</b>: <b class=\"a-val\">valor</b>; }</div>",
+        "items": [
+          {
+            "h": "Seletor",
+            "p": "QUEM será estilizado",
+            "s": 1,
+            "only": 1
+          },
+          {
+            "h": "Propriedade e valor",
+            "p": "O QUE muda e COMO fica",
+            "s": 2,
+            "only": 2
+          },
+          {
+            "h": "Ponto e vírgula",
+            "p": "Esquecer um silencia a linha, sem aviso.",
+            "s": 3,
+            "only": 3
+          },
+          {
+            "h": "CSS externo",
+            "p": "&lt;link rel=\"stylesheet\" href=\"css/style.css\"&gt; estiliza todas as páginas.",
+            "s": 4,
+            "only": 4
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "CSS descreve como o HTML aparece. Toda regra começa com o seletor.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Dentro das chaves, declarações: propriedade, dois-pontos, valor.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "E ponto e vírgula no fim de cada uma. É o erro número um, e silencioso!",
+          "passo": 3,
+          "expressao": "surprised"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Inline mistura tudo; interno vale para uma página. O profissional é o arquivo externo.",
+          "passo": 4
+        }
+      ]
+    },
+    {
+      "titulo": "Seletores",
+      "visual": {
+        "type": "codecards",
+        "lang": "css",
+        "code": [
+          [
+            1,
+            0,
+            "p { line-height: 1.6; }"
+          ],
+          [
+            1,
+            0,
+            ".destaque { background: yellow; }"
+          ],
+          [
+            1,
+            0,
+            "#topo { padding: 20px; }"
+          ],
+          [
+            2,
+            0,
+            "nav a { color: teal; }"
+          ],
+          [
+            2,
+            0,
+            "a:hover { color: tomato; }"
+          ],
+          [
+            2,
+            0,
+            "input:focus { outline: 2px solid teal; }"
+          ]
+        ],
+        "items": [
+          {
+            "h": "Elemento",
+            "p": "Todos daquele tipo",
+            "s": 1
+          },
+          {
+            "h": ".classe",
+            "p": "A favorita: reutilizável",
+            "s": 1
+          },
+          {
+            "h": "#id",
+            "p": "Único. Prefira para âncoras e JS",
+            "s": 1
+          },
+          {
+            "h": "Combinados",
+            "p": "nav a (descendente), :hover, :focus, li:first-child",
+            "s": 2
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Três seletores básicos: por elemento, por classe e por id. Para estilo, prefira classes.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "E dá para combinar: só os links dentro do nav, o efeito ao passar o mouse, o campo em foco.",
+          "passo": 2
+        }
+      ]
+    },
+    {
+      "titulo": "Cascata",
+      "visual": {
+        "type": "codecards",
+        "lang": "css",
+        "code": [
+          [
+            1,
+            0,
+            "p { color: gray; }"
+          ],
+          [
+            1,
+            0,
+            ".aviso { color: orange; }"
+          ],
+          [
+            1,
+            0,
+            "#urgente { color: red; }"
+          ],
+          [
+            1,
+            0,
+            "/* <p class=\"aviso\" id=\"urgente\"> */"
+          ]
+        ],
+        "below": "<div class=\"result\" data-show=\"2\">Resultado: <span style=\"color:#E0314F\">vermelho</span>. O id vence.</div>",
+        "items": [
+          {
+            "h": "Especificidade",
+            "p": "inline › #id › .classe › elemento",
+            "s": 1,
+            "only": 1
+          },
+          {
+            "h": "Empate",
+            "p": "Vence a regra que aparece por último.",
+            "s": 2,
+            "only": 2
+          },
+          {
+            "h": "Herança",
+            "p": "Filhos herdam cor e fonte, mas não margem e borda.",
+            "s": 3,
+            "only": 3
+          },
+          {
+            "h": "Debug",
+            "p": "No painel Styles, regra riscada perdeu a disputa.",
+            "s": 4,
+            "only": 4
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Quando duas regras brigam, vence a mais específica.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Aqui o id ganha. E se a especificidade empatar, vence a última do arquivo.",
+          "passo": 2
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Alguns valores escorrem para os filhos, como cor e fonte. Por isso é cascata.",
+          "passo": 3
+        },
+        {
+          "personagem": "kaito",
+          "texto": "E fuja do !important: ele quebra a cascata e vicia.",
+          "passo": 4
+        }
+      ]
+    },
+    {
+      "titulo": "Box model",
+      "visual": {
+        "type": "split",
+        "lang": "css",
+        "file": "style.css",
+        "code": [
+          [
+            1,
+            0,
+            ".card {"
+          ],
+          [
+            1,
+            1,
+            "padding: 16px;"
+          ],
+          [
+            1,
+            1,
+            "border: 2px solid #028090;"
+          ],
+          [
+            1,
+            1,
+            "margin: 24px;"
+          ],
+          [
+            1,
+            0,
+            "}"
+          ],
+          [
+            3,
+            0,
+            "* {"
+          ],
+          [
+            3,
+            1,
+            "box-sizing: border-box;"
+          ],
+          [
+            3,
+            0,
+            "}"
+          ]
+        ],
+        "preview": "<div class=\"boxm\" data-show=\"1\"><div class=\"bm-m\"><i>margin: fora da borda</i><div class=\"bm-b\"><i>border: a moldura</i><div class=\"bm-p\"><i>padding: respiro interno</i><div class=\"bm-c\">conteúdo</div></div></div></div></div>\n        <div class=\"glabel\" data-show=\"3\" style=\"margin-top:1em\">border-box: 300px é 300px</div>"
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Tudo no CSS é uma caixa. De dentro para fora: conteúdo, padding, borda e margem.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Padding afasta a borda do conteúdo; margem afasta a caixa das vizinhas.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "E a primeira linha de todo CSS: box-sizing border-box. Sem ela, 300px mais padding viram 340px reais!",
+          "passo": 3,
+          "expressao": "surprised"
+        }
+      ]
+    },
+    {
+      "titulo": "display",
+      "visual": {
+        "type": "cards",
+        "n": 3,
+        "items": [
+          {
+            "h": "block",
+            "p": "Ocupa a linha inteira: div, p, section",
+            "s": 1
+          },
+          {
+            "h": "inline",
+            "p": "Flui no texto, ignora width: a, span",
+            "s": 1
+          },
+          {
+            "h": "inline-block",
+            "p": "Na linha, mas aceita tamanho: botões",
+            "s": 1
+          },
+          {
+            "h": "none",
+            "p": "Some da página, nem ocupa espaço",
+            "s": 2
+          },
+          {
+            "h": "flex",
+            "p": "Container Flexbox: menus, cards lado a lado",
+            "s": 2
+          },
+          {
+            "h": "grid",
+            "p": "Container Grid: o layout da página",
+            "s": 2
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "display decide como a caixa se comporta. block ocupa a linha; inline flui no texto.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "none esconde. E flex e grid transformam a caixa num container de layout.",
+          "passo": 2
+        }
+      ]
+    },
+    {
+      "titulo": "Flexbox",
+      "visual": {
+        "type": "split",
+        "lang": "css",
+        "file": "style.css",
+        "code": [
+          [
+            1,
+            0,
+            ".menu {"
+          ],
+          [
+            1,
+            1,
+            "display: flex;"
+          ],
+          [
+            1,
+            "1",
+            "@<span class=\"p\">justify-content</span>: <span class=\"v\" data-var=\"text\" data-vals=\"flex-start|flex-start|center|space-between|space-around\">flex-start</span>;"
+          ],
+          [
+            1,
+            1,
+            "gap: 16px;"
+          ],
+          [
+            1,
+            0,
+            "}"
+          ]
+        ],
+        "preview": "<div class=\"fx\" data-show=\"1\" data-var=\"--jc\" data-vals=\"flex-start|flex-start|center|space-between|space-around\"><i>Logo</i><i>Sobre</i><i>Contato</i></div>"
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "display flex vai no PAI. Os filhos se alinham sozinhos, lado a lado.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "justify-content distribui no eixo principal. center agrupa no meio.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "space-between: espaço igual entre eles. Logo de um lado, menu do outro: a navbar clássica!",
+          "passo": 3,
+          "expressao": "happy"
+        },
+        {
+          "personagem": "kaito",
+          "texto": "space-around: espaço ao redor de cada um.",
+          "passo": 4
+        },
+        {
+          "personagem": "yumi",
+          "texto": "E para centralizar qualquer coisa: display flex, justify-content center e align-items center.",
+          "passo": 4
+        }
+      ]
+    },
+    {
+      "titulo": "Grid",
+      "visual": {
+        "type": "split",
+        "lang": "css",
+        "file": "style.css",
+        "code": [
+          [
+            1,
+            0,
+            ".cards {"
+          ],
+          [
+            1,
+            1,
+            "display: grid;"
+          ],
+          [
+            2,
+            1,
+            "grid-template-columns:"
+          ],
+          [
+            2,
+            2,
+            "repeat(auto-fit, minmax(250px, 1fr));"
+          ],
+          [
+            1,
+            1,
+            "gap: 16px;"
+          ],
+          [
+            1,
+            0,
+            "}"
+          ]
+        ],
+        "preview": "<div class=\"glabel\" data-var=\"text\" data-vals=\"desktop|desktop|desktop|tablet|celular\">desktop</div><div class=\"gdemo\" data-show=\"1\" data-var=\"--w\" data-vals=\"100%|100%|100%|62%|34%\"><i></i><i></i><i></i><i></i><i></i><i></i></div>"
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Grid trabalha em duas dimensões: linhas e colunas ao mesmo tempo.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Leia em voz alta: crie quantas colunas couberem, cada uma com no mínimo 250 pixels.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Olha: a tela diminui e o grid se reorganiza sozinho.",
+          "passo": 3,
+          "expressao": "surprised"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "No celular, uma coluna. Sem uma media query sequer!",
+          "passo": 4,
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "Mobile-first",
+      "visual": {
+        "type": "codecards",
+        "lang": "css",
+        "code": [
+          [
+            1,
+            0,
+            ".cards {"
+          ],
+          [
+            1,
+            1,
+            "grid-template-columns: 1fr;"
+          ],
+          [
+            1,
+            0,
+            "}"
+          ],
+          [
+            2,
+            0,
+            "@media (min-width: 768px) {"
+          ],
+          [
+            2,
+            1,
+            ".cards {"
+          ],
+          [
+            2,
+            2,
+            "grid-template-columns: repeat(3, 1fr);"
+          ],
+          [
+            2,
+            1,
+            "}"
+          ],
+          [
+            2,
+            0,
+            "}"
+          ],
+          [
+            4,
+            0,
+            "img { max-width: 100%; height: auto; }"
+          ]
+        ],
+        "items": [
+          {
+            "h": "Base pequena",
+            "p": "Mais de 60% dos acessos no Brasil vêm do celular.",
+            "s": 1,
+            "only": 1
+          },
+          {
+            "h": "@media (min-width)",
+            "p": "Melhora para telas maiores. Breakpoints: 768px e 1200px.",
+            "s": 2,
+            "only": 2
+          },
+          {
+            "h": "Device Mode",
+            "p": "Ctrl+Shift+M no DevTools simula celulares.",
+            "s": 3,
+            "only": 3
+          },
+          {
+            "h": "Imagem contida",
+            "p": "A causa nº 1 de scroll horizontal no celular.",
+            "s": 4,
+            "only": 4
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Mobile-first: o CSS base é para a tela pequena.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "E a media query melhora para cima, a partir de 768 pixels.",
+          "passo": 2
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Testem sempre no Device Mode, de 320 até 1920 pixels. Nada pode vazar.",
+          "passo": 3
+        },
+        {
+          "personagem": "kaito",
+          "texto": "E esta regra vai no reset: imagem nunca estoura o pai.",
+          "passo": 4
+        }
+      ]
+    },
+    {
+      "titulo": "Flex ou Grid?",
+      "visual": {
+        "type": "versus",
+        "l": {
+          "h": "Flexbox",
+          "s": 1,
+          "items": [
+            [
+              "Uma dimensão: linha OU coluna",
+              1
+            ],
+            [
+              "Navbar, botões, centralizar",
+              1
+            ],
+            [
+              "Os itens ditam o tamanho",
+              1
+            ]
+          ]
+        },
+        "r": {
+          "h": "Grid",
+          "s": 2,
+          "items": [
+            [
+              "Duas dimensões: linhas E colunas",
+              2
+            ],
+            [
+              "Layout da página, galerias",
+              2
+            ],
+            [
+              "O layout dita o tamanho",
+              2
+            ]
+          ]
+        },
+        "note": {
+          "t": "Padrão profissional: Grid para o esqueleto da página, Flexbox para os componentes internos.",
+          "s": 3
+        }
+      },
+      "falas": [
+        {
+          "personagem": "lurdes",
+          "texto": "E qual eu escolho, flex ou grid?",
+          "passo": 1,
+          "expressao": "surprised"
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Flexbox para uma dimensão. Grid para duas.",
+          "passo": 2
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Na prática, os dois juntos.",
+          "passo": 3,
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "Revisão",
+      "visual": {
+        "type": "mcq",
+        "qs": [
+          {
+            "q": "display: flex vai no...",
+            "o": [
+              "Filho que quero mover",
+              "Pai (container)",
+              "body, sempre"
+            ],
+            "a": 1,
+            "why": "Os filhos do container viram itens flex."
+          },
+          {
+            "q": "p {gray}, .destaque {orange}, #principal {teal}, p {purple}. Qual a cor de &lt;p class=\"destaque\" id=\"principal\"&gt;?",
+            "o": [
+              "purple",
+              "teal",
+              "orange"
+            ],
+            "a": 1,
+            "why": "O id vence classe e elemento. A ordem só desempata especificidade igual."
+          },
+          {
+            "q": "O box model, de dentro para fora:",
+            "o": [
+              "content, padding, border, margin",
+              "margin, border, padding, content",
+              "content, border, padding, margin"
+            ],
+            "a": 0,
+            "why": "Padding é o respiro interno; margin fica fora da borda."
+          },
+          {
+            "q": "O que faz @media (min-width: 768px)?",
+            "o": [
+              "Aplica as regras só em telas com pelo menos 768px",
+              "Esconde a página em telas grandes",
+              "Fixa a largura em 768px"
+            ],
+            "a": 0,
+            "why": "É a base do mobile-first."
+          },
+          {
+            "q": "Para o layout geral da página, com linhas e colunas:",
+            "o": [
+              "Flexbox",
+              "Grid",
+              "Tabela"
+            ],
+            "a": 1,
+            "why": "Grid trabalha em duas dimensões."
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Revisão relâmpago!"
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Fim do episódio 4! No próximo, o PetHora vira site de verdade.",
+          "expressao": "happy"
+        }
+      ]
+    }
+  ]
+}

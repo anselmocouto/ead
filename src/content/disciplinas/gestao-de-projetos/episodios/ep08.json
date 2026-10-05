@@ -1,0 +1,297 @@
+{
+  "numero": 8,
+  "titulo": "Revisão final",
+  "subtitulo": "Preparação para a prova intermediária",
+  "elenco": [
+    {
+      "personagem": "yumi",
+      "expressao": "happy"
+    },
+    {
+      "personagem": "kaito",
+      "expressao": "normal"
+    }
+  ],
+  "topicos": [
+    "Formato da prova",
+    "Estudo de caso",
+    "Treino de questões",
+    "Dicas"
+  ],
+  "cenas": [
+    {
+      "titulo": "Abertura",
+      "visual": {
+        "type": "title"
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Prova chegando. Por onde eu começo a revisar?"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Pelos seus próprios artefatos! Quem viveu o checkpoint já praticou quase tudo.",
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "Formato da prova",
+      "visual": {
+        "type": "cards",
+        "n": 3,
+        "items": [
+          {
+            "h": "Parte teórica",
+            "p": "Definições, diferenças e classificação de exemplos, como premissa × restrição × risco.",
+            "s": 1
+          },
+          {
+            "h": "Estudo de caso",
+            "p": "Um mini-caso para identificar objetivo SMART, escopo e riscos.",
+            "s": 2
+          },
+          {
+            "h": "Consulta",
+            "p": "Conforme combinado em sala.",
+            "s": 3
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "A prova tem uma parte teórica: definições e classificação de exemplos.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "E um estudo de caso, onde você aplica os conceitos a um projeto.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "O que pode consultar é o que foi combinado em sala.",
+          "passo": 3
+        }
+      ]
+    },
+    {
+      "titulo": "Estudo de caso",
+      "visual": {
+        "type": "case",
+        "text": "Uma equipe de 4 pessoas vai construir um sistema de controle de estoque para uma distribuidora. A filial tem internet instável e pediu para o sistema funcionar offline. Um dos programadores é estagiário e sai em 2 meses. O prazo combinado é de 4 meses.",
+        "qs": [
+          {
+            "q": "a) Uma premissa",
+            "a": "A distribuidora terá um dispositivo compatível na filial.",
+            "s": 2
+          },
+          {
+            "q": "b) Uma restrição",
+            "a": "Prazo de 4 meses, imposto pelo cliente.",
+            "s": 3
+          },
+          {
+            "q": "c) Um risco e sua resposta",
+            "a": "O estagiário sair no meio do projeto. Mitigação: documentar o código dele desde já.",
+            "s": 4
+          },
+          {
+            "q": "d) Um objetivo SMART",
+            "a": "Lançar até [data] o controle de estoque funcionando offline na filial, com sincronização ao reconectar.",
+            "s": 5
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Este é o formato do estudo de caso. Leia o texto com calma: a resposta está nos detalhes.",
+          "passo": 1
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Premissa é o que assumimos: que a filial tem um dispositivo compatível.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Restrição é o que foi imposto: o prazo de 4 meses.",
+          "passo": 3
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Risco é incerto: o estagiário pode sair antes de terminar. A resposta é documentar desde já.",
+          "passo": 4
+        },
+        {
+          "personagem": "yumi",
+          "texto": "E o objetivo SMART com as cinco letras. Tente responder antes de avançar!",
+          "passo": 5,
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "Treino geral",
+      "visual": {
+        "type": "mcq",
+        "h": "Treino",
+        "qs": [
+          {
+            "q": "“Fazer o backup dos servidores toda madrugada” é:",
+            "o": [
+              "Projeto",
+              "Operação"
+            ],
+            "a": 1,
+            "why": "Repete-se todo dia, sem linha de chegada."
+          },
+          {
+            "q": "No triângulo de ferro, o que fica no centro?",
+            "o": [
+              "O custo",
+              "A qualidade",
+              "O cliente"
+            ],
+            "a": 1,
+            "why": "A qualidade sofre quando escopo, tempo e custo são forçados ao mesmo tempo."
+          },
+          {
+            "q": "Qual objetivo é SMART?",
+            "o": [
+              "Melhorar o aplicativo de delivery",
+              "Lançar até 30/11 o rastreamento de pedido, reduzindo em 50% as mensagens de “cadê meu pedido?”",
+              "Fazer o melhor app do mercado"
+            ],
+            "a": 1,
+            "why": "Tem o quê, número verificável, relevância e prazo."
+          },
+          {
+            "q": "“Entrega final até 18/12” é:",
+            "o": [
+              "Premissa",
+              "Restrição",
+              "Risco"
+            ],
+            "a": 1,
+            "why": "É imposto e certo."
+          },
+          {
+            "q": "Quantos blocos tem o Project Model Canvas?",
+            "o": [
+              "9",
+              "13",
+              "5"
+            ],
+            "a": 1,
+            "why": "13 blocos que respondem a 5 perguntas."
+          },
+          {
+            "q": "Otimista 4, provável 6, pessimista 14. Estimativa de três pontos:",
+            "o": [
+              "7",
+              "8",
+              "6"
+            ],
+            "a": 0,
+            "why": "(4 + 4×6 + 14) ÷ 6 = 42 ÷ 6 = 7."
+          },
+          {
+            "q": "Na ferramenta, a configuração mínima exige que todo cartão tenha:",
+            "o": [
+              "Responsável e prazo",
+              "Três etiquetas",
+              "Pelo menos um anexo"
+            ],
+            "a": 0,
+            "why": "Zero cartão órfão."
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Agora um treino misturando todos os episódios. Sete perguntas."
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Errou alguma? Ótimo: você acabou de descobrir exatamente o que revisar.",
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "Dicas",
+      "visual": {
+        "type": "cards",
+        "n": 3,
+        "items": [
+          {
+            "h": "Gerencie o tempo",
+            "p": "Leia a prova toda primeiro e comece pelo que domina.",
+            "s": 1
+          },
+          {
+            "h": "Releia o caso",
+            "p": "A resposta está nos detalhes: prazo, restrição, contexto.",
+            "s": 1
+          },
+          {
+            "h": "Imposto, assumido ou incerto?",
+            "p": "A pergunta que desfaz a confusão campeã.",
+            "s": 2
+          },
+          {
+            "h": "SMART: as 5 letras",
+            "p": "Faltou uma, o objetivo não está completo.",
+            "s": 2
+          },
+          {
+            "h": "Responda o que foi pedido",
+            "p": "Pediu 1 exemplo? Dê 1, bem justificado.",
+            "s": 3
+          },
+          {
+            "h": "Descanse na véspera",
+            "p": "Um bom plano de estudo evita a virada.",
+            "s": 3
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Algumas dicas para o dia da prova.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Na dúvida entre premissa, restrição e risco, pergunte: isso foi imposto, assumido ou é incerto?",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "E gestão de projetos também vale para estudar: planejar bem evita virar a noite!",
+          "passo": 3,
+          "expressao": "happy"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Fim da primeira temporada! Na próxima, o mundo ágil: User Stories, Scrum e Kanban.",
+          "passo": 3,
+          "expressao": "happy"
+        }
+      ]
+    }
+  ],
+  "conexoes": [
+    {
+      "disciplina": "front-end",
+      "episodio": 7,
+      "motivo": "as duas preparam para a prova intermediária"
+    }
+  ]
+}

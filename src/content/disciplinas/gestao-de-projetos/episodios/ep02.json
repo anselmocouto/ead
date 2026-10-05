@@ -1,0 +1,471 @@
+{
+  "numero": 2,
+  "titulo": "O que sobrevive ao projeto",
+  "subtitulo": "Produto de software",
+  "elenco": [
+    {
+      "personagem": "yumi",
+      "expressao": "happy"
+    },
+    {
+      "personagem": "lurdes",
+      "expressao": "surprised"
+    }
+  ],
+  "topicos": [
+    "Produto × projeto",
+    "Características do software",
+    "Tipos de produto",
+    "Ciclo de vida",
+    "Visão",
+    "MVP"
+  ],
+  "cenas": [
+    {
+      "titulo": "Abertura",
+      "visual": {
+        "type": "title"
+      },
+      "falas": [
+        {
+          "personagem": "lurdes",
+          "texto": "Se todo projeto nasce para acabar, quando o projeto terminar o meu sistema some?",
+          "expressao": "surprised"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Não! O projeto acaba. O produto continua vivendo. Hoje vamos entender a diferença.",
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "Produto × projeto",
+      "visual": {
+        "type": "versus",
+        "l": {
+          "h": "Projeto",
+          "s": 1,
+          "items": [
+            [
+              "Esforço temporário: entrega e acaba",
+              1
+            ],
+            [
+              "Sucesso = prazo, custo e escopo cumpridos",
+              1
+            ],
+            [
+              "Ex.: fazer a v1 do PetHora até dezembro",
+              1
+            ]
+          ]
+        },
+        "r": {
+          "h": "Produto",
+          "s": 2,
+          "items": [
+            [
+              "O que o projeto entrega, e continua vivendo",
+              2
+            ],
+            [
+              "Sucesso = valor para usuário e negócio",
+              2
+            ],
+            [
+              "Atravessa muitos projetos: v1, redesign, novo módulo",
+              2
+            ]
+          ]
+        },
+        "note": {
+          "t": "Dá para entregar no prazo algo que ninguém usa. É o fracasso mais caro que existe.",
+          "s": 4
+        }
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "O projeto é temporário. O sucesso dele é cumprir prazo, custo e escopo.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "O produto é o que o projeto entrega. Ele vive por várias versões, e o sucesso dele é gerar valor.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Tipo o WhatsApp: ele é o produto. Adicionar chamadas de vídeo foi um projeto.",
+          "passo": 3,
+          "expressao": "happy"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Isso. E sucesso de projeto não garante sucesso de produto.",
+          "passo": 4
+        }
+      ]
+    },
+    {
+      "titulo": "Software é peculiar",
+      "visual": {
+        "type": "cards",
+        "n": 5,
+        "items": [
+          {
+            "h": "Intangível",
+            "p": "Não dá para ver o progresso como numa obra. Mostrar cedo é vital.",
+            "s": 1
+          },
+          {
+            "h": "Muda o tempo todo",
+            "p": "Requisitos evoluem durante a construção.",
+            "s": 2
+          },
+          {
+            "h": "Manutenção é a maior parte",
+            "p": "Depois do lançamento custa mais que o desenvolvimento inicial.",
+            "s": 3
+          },
+          {
+            "h": "Reprodução quase grátis",
+            "p": "Uma cópia ou um milhão custam quase o mesmo.",
+            "s": 4
+          },
+          {
+            "h": "Feito por pessoas",
+            "p": "O gargalo é comunicação e entendimento, não máquina.",
+            "s": 4
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Software é um produto meio estranho, né? Não dá para ver o progresso como numa obra.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "É intangível. E muda o tempo todo: requisitos evoluem durante a construção. Mudança é a regra do jogo.",
+          "passo": 2
+        },
+        {
+          "personagem": "yumi",
+          "texto": "E a manutenção depois do lançamento, com correções e evoluções, custa mais que o desenvolvimento inicial.",
+          "passo": 3
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Pelo menos copiar é quase de graça. E o gargalo quase nunca é a máquina: é gente se entendendo.",
+          "passo": 4,
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "Tipos de produto",
+      "visual": {
+        "type": "cards",
+        "n": 4,
+        "items": [
+          {
+            "h": "Sob encomenda",
+            "p": "Feito para UM cliente. Ex.: o PetHora da Dona Lurdes.",
+            "s": 2,
+            "only": 2
+          },
+          {
+            "h": "Mercado / SaaS",
+            "p": "Um software, muitos clientes. Ex.: Trello, iFood.",
+            "s": 2,
+            "only": 2
+          },
+          {
+            "h": "Interno",
+            "p": "Feito e usado pela própria empresa. Ex.: painel de RH.",
+            "s": 3,
+            "only": 3
+          },
+          {
+            "h": "Embarcado",
+            "p": "Roda dentro de um hardware. Ex.: carro, smart TV.",
+            "s": 3,
+            "only": 3
+          }
+        ],
+        "note": {
+          "t": "O tipo muda a gestão: sob encomenda tem contrato e cliente na mesa; SaaS tem milhares de usuários e ninguém assinando o aceite.",
+          "s": 4
+        }
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "O tipo de produto muda a forma de gerir.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Sob encomenda é feito para um cliente só, como o PetHora. SaaS é um software vendido para muitos clientes.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Interno é feito e usado pela própria empresa. E embarcado roda dentro de um hardware, tipo o do carro.",
+          "passo": 3
+        },
+        {
+          "personagem": "lurdes",
+          "texto": "Então no meu caso tem contrato e eu sentada na mesa. Num SaaS ninguém assina o aceite!",
+          "passo": 4,
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "Ciclo de vida",
+      "visual": {
+        "type": "curve",
+        "path": "M24 166 C 70 164, 95 120, 150 70 S 230 28, 280 40 S 350 110, 386 150",
+        "bands": [
+          {
+            "l": 4,
+            "w": 24,
+            "t": "Introdução",
+            "only": 2
+          },
+          {
+            "l": 28,
+            "w": 24,
+            "t": "Crescimento",
+            "only": 2
+          },
+          {
+            "l": 52,
+            "w": 24,
+            "t": "Maturidade",
+            "only": 3
+          },
+          {
+            "l": 76,
+            "w": 23,
+            "t": "Declínio",
+            "only": 3
+          }
+        ],
+        "labels": [
+          {
+            "x": 15,
+            "y": 62,
+            "t": "PetHora está aqui",
+            "s": 4,
+            "cls": "pin"
+          },
+          {
+            "x": 92,
+            "y": 8,
+            "t": "uso →",
+            "s": 1,
+            "cls": "plain"
+          }
+        ],
+        "note": {
+          "t": "Na introdução, decisões devem maximizar aprendizado, não perfeição.",
+          "s": 4
+        }
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Todo produto tem um ciclo de vida.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Na introdução há poucos usuários e muito aprendizado. No crescimento a adoção acelera, e o time cresce junto.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Na maturidade vem estabilidade e concorrência. No declínio: renovar, pivotar ou aposentar. Tipo o Orkut!",
+          "passo": 3
+        },
+        {
+          "personagem": "yumi",
+          "texto": "O PetHora nasce na introdução. Aprender rápido vale mais que construir muito.",
+          "passo": 4,
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "Visão de produto",
+      "visual": {
+        "type": "rows",
+        "h": "Elevator pitch",
+        "items": [
+          {
+            "k": "PARA",
+            "v": "donos de petshop de bairro",
+            "s": 2
+          },
+          {
+            "k": "QUE",
+            "v": "perdem clientes por agenda desorganizada,",
+            "s": 2
+          },
+          {
+            "k": "O",
+            "v": "PetHora",
+            "s": 2,
+            "hi": true
+          },
+          {
+            "k": "É",
+            "v": "um sistema de agendamento online",
+            "s": 2
+          },
+          {
+            "k": "QUE",
+            "v": "lota a agenda sem telefonemas.",
+            "s": 2
+          },
+          {
+            "k": "DIFERENTE DE",
+            "v": "planilhas e WhatsApp,",
+            "s": 3
+          },
+          {
+            "k": "ELE",
+            "v": "confirma horários sozinho e lembra o cliente da consulta.",
+            "s": 3
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "A visão do produto cabe numa frase que qualquer pessoa da equipe consegue repetir. É o norte antes do mapa.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Para quem, que problema tem, o produto é o quê e que benefício traz.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "E diferente de qual alternativa, qual é o diferencial. Pronto: elevator pitch!",
+          "passo": 3,
+          "expressao": "happy"
+        },
+        {
+          "personagem": "lurdes",
+          "texto": "Nossa, é exatamente o meu problema. Planilha e WhatsApp não dão conta.",
+          "passo": 3,
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "MVP",
+      "visual": {
+        "type": "mvp",
+        "note": {
+          "t": "MVP do PetHora: o cliente agenda online e o petshop vê a agenda. Pagamento, lembretes e relatórios vêm depois.",
+          "s": 4
+        }
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Então o MVP é uma versão malfeita para lançar rápido?"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Não! MVP é a menor versão que entrega valor e gera aprendizado real. Pequena, mas completa no essencial.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Errado é entregar só uma roda e chamar de MVP. Uma roda sozinha não leva ninguém a lugar nenhum.",
+          "passo": 2,
+          "expressao": "surprised"
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Já o skate anda! Depois patinete, bicicleta, moto e carro. Cada etapa resolve o problema um pouco melhor.",
+          "passo": 3,
+          "expressao": "happy"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "A pergunta-guia: qual é a única jornada que, funcionando de ponta a ponta, prova que o produto vale a pena?",
+          "passo": 4
+        }
+      ]
+    },
+    {
+      "titulo": "Revisão",
+      "visual": {
+        "type": "mcq",
+        "qs": [
+          {
+            "q": "Qual frase descreve a relação entre projeto e produto?",
+            "o": [
+              "O produto acaba e o projeto continua",
+              "O projeto acaba e o produto continua vivendo",
+              "São a mesma coisa com nomes diferentes"
+            ],
+            "a": 1,
+            "why": "O produto atravessa muitos projetos: v1, redesign, novos módulos."
+          },
+          {
+            "q": "O que um MVP corta?",
+            "o": [
+              "Qualidade",
+              "Funcionalidades",
+              "Testes"
+            ],
+            "a": 1,
+            "why": "Corta funcionalidades, nunca a qualidade do que ficou. Skate, não roda."
+          },
+          {
+            "q": "O produto está na fase de introdução. Qual deve ser o foco?",
+            "o": [
+              "Maximizar aprendizado",
+              "Otimizar custos ao máximo",
+              "Planejar a aposentadoria do produto"
+            ],
+            "a": 0,
+            "why": "Na introdução há poucos usuários e muita incerteza: aprender rápido vale mais."
+          },
+          {
+            "q": "Um app de delivery vendido por assinatura para centenas de restaurantes é:",
+            "o": [
+              "Sob encomenda",
+              "Embarcado",
+              "Mercado / SaaS"
+            ],
+            "a": 2,
+            "why": "Um software, muitos clientes."
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Revisão relâmpago! Responda direto no palco."
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Fim do episódio 2! No próximo, o pitch vira Termo de Abertura.",
+          "expressao": "happy"
+        }
+      ]
+    }
+  ]
+}

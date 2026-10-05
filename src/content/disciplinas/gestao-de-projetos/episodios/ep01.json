@@ -1,0 +1,457 @@
+{
+  "numero": 1,
+  "titulo": "Todo projeto nasce para acabar",
+  "subtitulo": "Introdução à gestão de projetos",
+  "elenco": [
+    {
+      "personagem": "lurdes",
+      "expressao": "happy"
+    },
+    {
+      "personagem": "kaito",
+      "expressao": "surprised"
+    }
+  ],
+  "topicos": [
+    "Projeto × operação",
+    "Gerir não é mandar",
+    "Restrição tripla",
+    "Papéis",
+    "Preditivo × ágil"
+  ],
+  "cenas": [
+    {
+      "titulo": "Abertura",
+      "visual": {
+        "type": "title"
+      },
+      "falas": [
+        {
+          "personagem": "lurdes",
+          "texto": "Então vocês vão fazer o sistema de agendamento do meu petshop? Os clientes vivem reclamando da agenda!",
+          "expressao": "happy"
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Deixa com a gente, Dona Lurdes! Eu já começo a programar hoje à noite.",
+          "expressao": "happy"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Calma, Kaito. Sabia que só uns 30% dos projetos de software têm pleno sucesso? A maioria estoura prazo, orçamento ou entrega menos do que prometeu."
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Só 30%?! E a culpa é dos bugs?",
+          "expressao": "surprised"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Quase nunca. Requisito mal entendido, comunicação falha e falta de prioridade derrubam mais projetos do que código. É isso que a gestão ataca."
+        }
+      ]
+    },
+    {
+      "titulo": "Projeto × operação",
+      "visual": {
+        "type": "versus",
+        "l": {
+          "h": "Projeto",
+          "s": 2,
+          "items": [
+            [
+              "Tem início e fim definidos",
+              2
+            ],
+            [
+              "Gera um resultado único",
+              2
+            ],
+            [
+              "Ex.: criar o PetHora",
+              2
+            ],
+            [
+              "Acaba quando o objetivo é entregue",
+              2
+            ]
+          ]
+        },
+        "r": {
+          "h": "Operação",
+          "s": 3,
+          "items": [
+            [
+              "Contínua e repetitiva",
+              3
+            ],
+            [
+              "Mantém o negócio funcionando",
+              3
+            ],
+            [
+              "Ex.: banho e tosa de cada dia",
+              3
+            ],
+            [
+              "Não termina: se repete",
+              3
+            ]
+          ]
+        },
+        "note": {
+          "t": "Temporário não quer dizer curto. O que define operação é a repetição, não a duração.",
+          "s": 4
+        }
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Primeiro conceito. Projeto é um esforço temporário para criar um produto, serviço ou resultado único.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Ele tem início e fim. Construir o PetHora é um projeto: acaba quando o sistema for entregue.",
+          "passo": 2
+        },
+        {
+          "personagem": "lurdes",
+          "texto": "E dar banho nos cachorros todo dia? Isso é projeto?",
+          "passo": 2,
+          "expressao": "surprised"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Isso é operação: contínua e repetitiva. Mantém o petshop funcionando e não tem linha de chegada.",
+          "passo": 3,
+          "expressao": "happy"
+        },
+        {
+          "personagem": "kaito",
+          "texto": "E temporário não quer dizer curto, né? Tem projeto que dura anos.",
+          "passo": 4
+        }
+      ]
+    },
+    {
+      "titulo": "Gerir não é mandar",
+      "visual": {
+        "type": "cards",
+        "n": 4,
+        "items": [
+          {
+            "tag": "1",
+            "h": "Planejar",
+            "p": "O que será feito, por quem, quando e como, antes de sair codando.",
+            "s": 2
+          },
+          {
+            "tag": "2",
+            "h": "Organizar pessoas",
+            "p": "Papéis claros, comunicação fluida, conflitos resolvidos cedo.",
+            "s": 2
+          },
+          {
+            "tag": "3",
+            "h": "Monitorar",
+            "p": "Acompanhar o real contra o planejado e ver desvios a tempo.",
+            "s": 3
+          },
+          {
+            "tag": "4",
+            "h": "Adaptar",
+            "p": "Replanejar quando a realidade muda. E ela sempre muda.",
+            "s": 3
+          }
+        ],
+        "note": {
+          "t": "Gerir não é mandar: é criar as condições para o time entregar valor.",
+          "s": 4
+        }
+      },
+      "falas": [
+        {
+          "personagem": "kaito",
+          "texto": "Então a gerente de projeto é quem manda em todo mundo?"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Nada disso! Gerir é aplicar conhecimentos, habilidades e técnicas para o projeto atingir seus objetivos.",
+          "passo": 1,
+          "expressao": "happy"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Eu planejo o que será feito, por quem e quando. E organizo as pessoas para a comunicação fluir.",
+          "passo": 2
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Depois monitoro o real contra o planejado e adapto quando a realidade muda.",
+          "passo": 3
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Entendi. O gerente serve o projeto, e não o contrário.",
+          "passo": 4,
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "Restrição tripla",
+      "visual": {
+        "type": "tri",
+        "tag": "+ WhatsApp, + pagamento",
+        "note": {
+          "t": "“Podemos incluir, sim. O que ajustamos: o prazo, o orçamento ou o que fica de fora?”",
+          "s": 4
+        }
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Todo projeto equilibra três restrições. Escopo é o que entregamos, tempo é quando e custo é com quantos recursos.",
+          "passo": 1
+        },
+        {
+          "personagem": "lurdes",
+          "texto": "E se eu quiser também lembrete por WhatsApp e pagamento online?",
+          "passo": 2,
+          "expressao": "happy"
+        },
+        {
+          "personagem": "kaito",
+          "texto": "O escopo cresce e puxa o triângulo. Se o prazo e o custo não mudarem, quem paga a conta é a qualidade!",
+          "passo": 3,
+          "expressao": "surprised"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Por isso existe a frase que vocês vão usar a vida toda. Negociar restrições é o trabalho.",
+          "passo": 4,
+          "expressao": "happy"
+        }
+      ]
+    },
+    {
+      "titulo": "Quem é quem",
+      "visual": {
+        "type": "cards",
+        "n": 5,
+        "items": [
+          {
+            "tag": "Dona Lurdes",
+            "h": "Patrocinador",
+            "p": "Banca o projeto, remove barreiras e decide seguir ou parar.",
+            "s": 0,
+            "only": 1
+          },
+          {
+            "tag": "Yumi",
+            "h": "Gerente de projeto",
+            "p": "Planeja, coordena e comunica. O maestro.",
+            "s": 0,
+            "only": 2
+          },
+          {
+            "tag": "Kaito",
+            "h": "Equipe",
+            "p": "Quem constrói: devs, designers, QA.",
+            "s": 0,
+            "only": 2
+          },
+          {
+            "tag": "Clientes do petshop",
+            "h": "Cliente e usuários",
+            "p": "Quem encomenda e quem usa. Nem sempre a mesma pessoa!",
+            "s": 0,
+            "only": 3
+          },
+          {
+            "tag": "Jurídico etc.",
+            "h": "Stakeholders",
+            "p": "Todos os afetados ou interessados no projeto.",
+            "s": 0,
+            "only": 4
+          }
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Cada pessoa tem um papel. A Dona Lurdes é a patrocinadora: banca o projeto e decide se ele segue ou para.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Eu sou a gerente: planejo, coordeno e comunico. O Kaito é a equipe, quem constrói.",
+          "passo": 2
+        },
+        {
+          "personagem": "lurdes",
+          "texto": "E os meus clientes que agendam o banho? Eles não pagam o sistema, mas vão usar todo dia.",
+          "passo": 3,
+          "expressao": "surprised"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Exato: cliente e usuário nem sempre são a mesma pessoa. E stakeholders são todos os afetados ou interessados, do jurídico à concorrência.",
+          "passo": 4
+        }
+      ]
+    },
+    {
+      "titulo": "Preditivo × ágil",
+      "visual": {
+        "type": "curve",
+        "path": "M24 164 L80 164 L80 138 L150 138 L150 110 L220 110 L220 82 L290 82 L290 54 L360 54 L360 28 L386 28",
+        "s": 1,
+        "path2": {
+          "d": "M24 164 L330 164 L330 28 L386 28",
+          "s": 1
+        },
+        "labels": [
+          {
+            "x": 14,
+            "y": 5,
+            "t": "valor entregue ↑",
+            "s": 1,
+            "cls": "plain"
+          },
+          {
+            "x": 88,
+            "y": 98,
+            "t": "tempo do projeto →",
+            "s": 1,
+            "cls": "plain"
+          },
+          {
+            "x": 62,
+            "y": 72,
+            "t": "Preditivo: planeja tudo, entrega no fim",
+            "s": 2
+          },
+          {
+            "x": 30,
+            "y": 26,
+            "t": "Ágil: entrega a cada ciclo e ajusta",
+            "s": 3,
+            "cls": "pin"
+          }
+        ],
+        "note": {
+          "t": "Não é guerra de torcidas: o bom gestor conhece os dois e escolhe, ou combina.",
+          "s": 4
+        }
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Existem dois jeitos de dirigir um projeto.",
+          "passo": 1
+        },
+        {
+          "personagem": "yumi",
+          "texto": "O preditivo planeja tudo no início e executa em fases. Funciona bem quando o escopo é estável e conhecido.",
+          "passo": 2
+        },
+        {
+          "personagem": "kaito",
+          "texto": "E o ágil planeja pouco, entrega cedo e ajusta em ciclos curtos. Perfeito para software, que muda o tempo todo!",
+          "passo": 3,
+          "expressao": "happy"
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Primeiro vamos aprender a planejar bem. Depois, a adaptar rápido. Nessa ordem, de propósito.",
+          "passo": 4
+        }
+      ]
+    },
+    {
+      "titulo": "Revisão",
+      "visual": {
+        "type": "sort",
+        "prompt": "Projeto ou operação?",
+        "cats": [
+          "Projeto",
+          "Operação"
+        ],
+        "items": [
+          [
+            "Migrar o sistema de e-mail da empresa para uma nova plataforma até março",
+            0,
+            "tem fim definido e um resultado único."
+          ],
+          [
+            "Responder aos chamados de suporte que chegam todos os dias",
+            1,
+            "é contínuo e repetitivo, sem fim previsto."
+          ],
+          [
+            "Criar o módulo de relatórios financeiros do ERP, versão 2.0",
+            0,
+            "resultado único e delimitado."
+          ],
+          [
+            "Fazer o backup dos servidores toda madrugada",
+            1,
+            "é uma rotina diária, sem linha de chegada."
+          ],
+          [
+            "Reformar a cozinha do petshop",
+            0,
+            "começa, termina e gera algo novo."
+          ]
+        ]
+      },
+      "falas": [
+        {
+          "personagem": "yumi",
+          "texto": "Hora do teste! Classifique cada frase como projeto ou operação."
+        },
+        {
+          "personagem": "kaito",
+          "texto": "Dica: duração longa não define operação. Repetição, sim."
+        },
+        {
+          "personagem": "yumi",
+          "texto": "Fim do episódio 1! No próximo: afinal, o que é o produto que estamos construindo?",
+          "expressao": "happy"
+        }
+      ]
+    }
+  ],
+  "aprendizados": [
+    {
+      "tipo": "-",
+      "texto": "Projeto é qualquer trabalho que a empresa faz"
+    },
+    {
+      "tipo": "+",
+      "texto": "Projeto é temporário e entrega um resultado único; operação é contínua e repetitiva"
+    },
+    {
+      "tipo": "-",
+      "texto": "Gerente de projeto é quem manda em todo mundo"
+    },
+    {
+      "tipo": "+",
+      "texto": "Gerir é criar as condições para o time entregar valor"
+    },
+    {
+      "tipo": "+",
+      "texto": "Escopo, tempo e custo se equilibram: mexeu em um, negocia os outros"
+    },
+    {
+      "tipo": "+",
+      "texto": "Cliente e usuário nem sempre são a mesma pessoa"
+    },
+    {
+      "tipo": "+",
+      "texto": "Preditivo entrega tudo no fim; ágil entrega em ciclos curtos"
+    }
+  ]
+}
