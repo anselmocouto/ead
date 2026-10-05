@@ -168,9 +168,13 @@ export const visualSchema = z.union([
 export const expressaoSchema = z.enum(['normal', 'happy', 'surprised']);
 
 export const aparenciaSchema = z.object({
-  cabelo: z.enum(['longo', 'espetado', 'coque']),
+  cabelo: z.enum(['longo', 'curto', 'espetado', 'cacheado', 'chanel', 'rabo', 'coque', 'careca']),
   corCabelo: z.string(), corOlhos: z.string(), corRoupa: z.string(),
   oculos: z.boolean(), fundo: z.string(),
+  // opcionais: personagens antigos seguem valendo sem eles
+  corPele: z.string().optional(),
+  barba: z.boolean().optional(),
+  acessorio: z.enum(['nenhum', 'bone', 'fone', 'laco']).optional(),
 }).strict();
 
 export const personagemSchema = z.object({

@@ -187,3 +187,23 @@ ul.ed-erro { padding-left: 18px; display: flex; flex-direction: column; gap: 3px
 .ed-curso[open] > summary { margin-bottom: 14px; }
 
 .ed-pendentes { margin-top: 8px; padding: 10px 12px; border: 1px solid var(--amarelo); border-radius: 6px; color: var(--tx); }
+
+/* criador de personagens: modelos prontos e tom de pele */
+.ed-criador { grid-template-columns: 300px minmax(0, 1fr); grid-template-areas: "palco form" "modelos form"; }
+.ed-criador .ed-palco-char { grid-area: palco; }
+.ed-criador .ed-form { grid-area: form; }
+.ed-modelos { grid-area: modelos; }
+.ed-modelos h2 { margin-bottom: 4px; }
+.ed-modelos-lista { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.ed-modelos-lista button { aspect-ratio: 1; padding: 4px 4px 0; border: 1px solid var(--linha-2); border-radius: 8px; overflow: hidden; cursor: pointer; }
+.ed-modelos-lista button:hover { border-color: var(--tx); }
+.ed-modelos-lista svg { width: 100%; height: 100%; display: block; }
+.ed-pele { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--tx-2); }
+.ed-tom { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--linha-2); cursor: pointer; }
+.ed-tom[aria-pressed="true"] { border-color: var(--tx); box-shadow: 0 0 0 2px var(--bg-painel), 0 0 0 4px var(--tx); }
+.ed label.ed-tom-livre { flex-direction: row; align-items: center; gap: 8px; }
+.ed-tom-livre input { width: 56px; }
+@media (max-width: 1100px) { .ed-criador { grid-template-columns: 1fr; grid-template-areas: "palco" "modelos" "form"; } }
+
+.ed-ficha > div { overflow-wrap: anywhere; }
+.ed-ficha .ed-btn { flex-shrink: 0; }

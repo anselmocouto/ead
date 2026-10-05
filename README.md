@@ -42,7 +42,7 @@ scripts/seed.ts                    importa src/content para o banco
 
 Um curso novo é uma entrada em `src/content/cursos.json` (ou Editor › Cursos). Cada disciplina pertence a um curso; com mais de um, a tela inicial, o progresso e o mapa agrupam por curso, e cada curso tem o seu `main` no mapa.
 
-Personagens novos vão em `src/content/personagens.json`. A aparência é paramétrica: `cabelo` (`longo`, `espetado`, `coque`), cores, `oculos` e a cor de `fundo` do avatar.
+Personagens novos vão em `src/content/personagens.json`. A aparência é paramétrica: `cabelo` (`longo`, `curto`, `espetado`, `cacheado`, `chanel`, `rabo`, `coque`, `careca`), cores (cabelo, olhos, roupa, `corPele`), `oculos`, `barba`, `acessorio` (`bone`, `fone`, `laco`) e a cor de `fundo` do avatar. O criador de personagens do editor traz modelos prontos (`src/characters/modelos.ts`).
 
 ## Tipos de cena
 

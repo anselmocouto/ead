@@ -147,3 +147,5 @@
 .lat-aviso { margin: 18px 12px 0; padding: 12px; border: 1px solid var(--amarelo); border-radius: 8px; font-size: 12.5px; line-height: 1.5; color: var(--tx-2); }
 .lat-aviso b { display: block; color: var(--tx); margin-bottom: 2px; }
 .lat-aviso.ok { border-color: var(--linha-2); color: var(--mut); }
+
+@media (max-width: 900px) { .inicio-elenco svg:nth-child(n+4) { display: none; } }

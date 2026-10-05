@@ -29,7 +29,8 @@ export function Inicio({ conteudo }: { conteudo: Conteudo }) {
             </div>
           </div>
           <div className="inicio-elenco">
-            {Object.values(personagens).map(p => <Character key={p.id} personagem={p} expressao="happy" tinta="#111" />)}
+            {/* o elenco cresceu: a faixa mostra só alguns, para não empurrar o título */}
+            {Object.values(personagens).slice(0, 5).map(p => <Character key={p.id} personagem={p} expressao="happy" tinta="#111" />)}
           </div>
         </div>
         <div className="trilhas">

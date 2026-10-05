@@ -28,6 +28,7 @@ export function Repositorios({ disciplinas, atual }: { disciplinas: DisciplinaCo
         <li><a href={link.progresso()}>Meu progresso</a></li>
         {disponivel && <li><a href={link.conta()}>{conta ? 'Minha conta' : 'Entrar ou criar conta'}</a></li>}
         <li><a href={link.verificar()}>Conferir certificado</a></li>
+        <li><a href={link.editor()}>Editor (professores)</a></li>
       </ul>
       {disponivel && (conta ? (
         <p className="lat-aviso ok">Você está com a conta aberta: os episódios que concluir contam para o certificado.</p>
