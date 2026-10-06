@@ -48,8 +48,12 @@ export function Importar({ ctx, slug }: { ctx: Ctx; slug: string }) {
     if (!arquivo) return;
     setOcupado('lendo'); setFalha(null);
     try {
-      const lista = await lerPptx(arquivo);
-      if (!lista.some(temTexto)) throw new Error('Não encontrei texto nos slides. Se eles são imagens (fotos ou prints), cole o conteúdo no campo de texto abaixo.');
+      const pdf = /\.pdf$/i.test(arquivo.name) || arquivo.type === 'application/pdf';
+      // o leitor de PDF só é carregado quando alguém abre um PDF
+      const lista = pdf ? await (await import('./pdf')).lerPdf(arquivo) : await lerPptx(arquivo);
+      if (!lista.some(temTexto)) throw new Error(pdf
+        ? 'Não encontrei texto neste PDF: as páginas parecem ser imagens (slides escaneados ou exportados como figura). Envie o .pptx original ou cole o conteúdo no campo de texto abaixo.'
+        : 'Não encontrei texto nos slides. Se eles são imagens (fotos ou prints), cole o conteúdo no campo de texto abaixo.');
       receber(lista, arquivo.name);
     } catch (e) { setSlides(null); setFalha(mensagem(e)); }
     finally { setOcupado(null); }
@@ -116,9 +120,9 @@ export function Importar({ ctx, slug }: { ctx: Ctx; slug: string }) {
       <section className="imp-secao">
         <h2>1. A aula</h2>
         <label className="imp-arquivo">
-          <b>Apresentação (.pptx)</b>
-          <span className="mut">O arquivo é lido aqui no seu navegador: só o texto dos slides e as anotações do apresentador são aproveitados.</span>
-          <input type="file" accept=".pptx,application/vnd.openxmlformats-officedocument.presentationml.presentation" disabled={!!ocupado}
+          <b>Apresentação (.pptx ou .pdf)</b>
+          <span className="mut">O arquivo é lido aqui no seu navegador: só o texto dos slides é aproveitado. Prefira o .pptx quando tiver: ele traz as anotações do apresentador e marca o título de cada slide; no PDF, o título é a linha de letra maior.</span>
+          <input type="file" accept=".pptx,.pdf,application/pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation" disabled={!!ocupado}
             onChange={e => { abrirArquivo(e.target.files?.[0]); e.target.value = ''; }} />
         </label>
         <details className="ed-caixa">

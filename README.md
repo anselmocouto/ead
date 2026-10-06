@@ -61,7 +61,7 @@ O código está em `src/editor`: `repo.ts` define o contrato de armazenamento, c
 
 ### Importar slides
 
-Em cada disciplina, o botão **Importar slides** (`#/editor/d/<slug>/importar`) transforma uma aula em um episódio novo, sempre como rascunho. O `.pptx` é lido no navegador (`src/editor/pptx.ts`): só o texto dos slides, as tabelas e as anotações do apresentador; quem tem slides em imagem pode colar o texto. O professor confere o que foi lido, desmarca o que não deve virar cena e escolhe:
+Em cada disciplina, o botão **Importar slides** (`#/editor/d/<slug>/importar`) transforma uma aula em um episódio novo, sempre como rascunho. O arquivo é lido no navegador: `.pptx` (`src/editor/pptx.ts`: texto dos slides, tabelas e anotações do apresentador) ou PDF com texto selecionável (`src/editor/pdf.ts`: uma página é um slide, e o título é a linha de letra maior). Quem tem slides em imagem pode colar o texto. O professor confere o que foi lido, desmarca o que não deve virar cena e escolhe:
 
 - **Sem IA**: cada slide vira uma cena de cartões e as anotações viram a fala. É um esqueleto para não partir do zero.
 - **Com IA**: a função `api/importar.ts` (Vercel) envia os slides à API da Anthropic e devolve o episódio completo (cenas, falas, visuais, quiz e diff do conhecimento). O editor valida a resposta contra o esquema antes de salvar; um visual fora do formato é trocado por um cartão simples e o professor é avisado.

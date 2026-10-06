@@ -70,7 +70,7 @@ export async function lerPptx(arquivo: File): Promise<Slide[]> {
   let zip: Record<string, Uint8Array>;
   try {
     zip = unzipSync(new Uint8Array(await arquivo.arrayBuffer()), { filter: f => /^ppt\/.*\.(xml|rels)$/.test(f.name) && !f.name.includes('/media/') });
-  } catch { throw new Error('Não consegui abrir o arquivo. Ele precisa ser uma apresentação .pptx (PowerPoint, Google Slides ou LibreOffice exportam nesse formato).'); }
+  } catch { throw new Error('Não consegui abrir o arquivo. Ele precisa ser uma apresentação .pptx (PowerPoint, Google Slides ou LibreOffice exportam nesse formato) ou um PDF.'); }
   const apresentacao = zip['ppt/presentation.xml'];
   if (!apresentacao) throw new Error('O arquivo não parece ser uma apresentação .pptx.');
 
