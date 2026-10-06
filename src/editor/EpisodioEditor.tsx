@@ -287,12 +287,15 @@ export function EpisodioEditor({ ctx, slug, numero }: { ctx: Ctx; slug: string; 
                   <VisualForm v={cena.visual} aoMudar={aplicarVisual} />
                 </>
               ) : (
-                <label className="larga">Visual (JSON). O campo <code>s</code> ou <code>at</code> é o passo em que o elemento aparece.
+                <label className="larga"><span>Visual em JSON (modo avançado). O campo <code>s</code> ou <code>at</code> é o passo em que o elemento aparece.</span>
                   <textarea className="mono" rows={12} spellCheck={false} value={visualTxt} onChange={e => editarVisual(e.target.value)} aria-invalid={errosVisual.length > 0} />
                 </label>
               )}
               {temFormulario(cena.visual.type)
-                ? <div className="larga"><button type="button" className="ed-btn" onClick={() => setEmJson(!emJson)}>{emJson ? 'Voltar ao formulário' : 'Editar em JSON (avançado)'}</button></div>
+                ? <div className="larga ed-linha">
+                    <button type="button" className="ed-btn" onClick={() => setEmJson(!emJson)}>{emJson ? 'Voltar ao formulário' : 'Editar em JSON (avançado)'}</button>
+                    {emJson && <span className="mut">É o mesmo conteúdo do formulário, em texto. Não precisa mexer aqui.</span>}
+                  </div>
                 : <p className="mut larga">Este tipo de cena ainda não tem formulário: o visual é editado em JSON, a partir do modelo.</p>}
               {errosVisual.length > 0 && <ul className="ed-erro larga">{errosVisual.map((e, i) => <li key={i}>{e}</li>)}</ul>}
             </div>
