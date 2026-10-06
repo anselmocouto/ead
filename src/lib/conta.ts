@@ -30,20 +30,34 @@ async function tentar<T extends { error?: unknown }>(f: () => Promise<T>): Promi
   try { return await f(); } catch (e) { return { error: { message: e instanceof Error ? e.message : String(e) } }; }
 }
 
+/**
+ * Logo depois do login, o cliente ainda pode mandar o token de visitante por alguns instantes;
+ * o banco então nega a leitura (42501). Em vez de mostrar erro, espera e tenta de novo.
+ */
+const pausa = (ms: number) => new Promise(r => setTimeout(r, ms));
+export async function comSessao<T extends { error: { code?: string } | null }>(f: () => PromiseLike<T>): Promise<T> {
+  let r = await f();
+  for (let i = 0; i < 8 && r.error?.code === '42501'; i++) { await pausa(400); r = await f(); }
+  return r;
+}
+
+interface UsuarioAuth { id: string; name?: string | null; email?: string | null }
+
 let estado: { pronta: boolean; conta: Conta | null } = { pronta: !usaBanco(), conta: null };
 const ouvintes = new Set<() => void>();
 const publicar = (conta: Conta | null) => { definirContaAtiva(conta?.id ?? null); estado = { pronta: true, conta }; ouvintes.forEach(f => f()); };
 
-async function lerConta(): Promise<Conta | null> {
+/** `conhecido` é o usuário devolvido pelo próprio login: evita depender da sessão em cache. */
+async function lerConta(conhecido?: UsuarioAuth): Promise<Conta | null> {
   const sb = await cliente();
-  const user = (await sb.auth.getSession()).data?.user;
+  const user: UsuarioAuth | undefined = conhecido ?? (await sb.auth.getSession()).data?.user ?? undefined;
   if (!user) return null;
-  const buscar = () => sb.from('perfis').select('nome, papel, aprovado').eq('id', user.id).maybeSingle();
+  const buscar = () => comSessao(() => sb.from('perfis').select('nome, papel, aprovado').eq('id', user.id).maybeSingle());
   let p = await buscar();
   if (p.error) throw falha(p.error, 'Não foi possível ler o seu perfil.');
   if (!p.data) {
     // primeiro acesso: o perfil nasce como aluno (23505 = outra chamada já criou)
-    const i = await sb.from('perfis').insert({ id: user.id, nome: user.name ?? '' });
+    const i = await comSessao(() => sb.from('perfis').insert({ id: user.id, nome: user.name ?? '' }));
     if (i.error && i.error.code !== '23505') throw falha(i.error, 'Não foi possível criar o seu perfil.');
     p = await buscar();
   }
@@ -70,24 +84,25 @@ export function useConta() {
 
 export async function entrar(email: string, senha: string): Promise<void> {
   const sb = await cliente();
-  const { error } = await tentar(() => sb.auth.signIn.email({ email, password: senha }));
-  if (error) throw new Error('E-mail ou senha incorretos.');
-  await aposEntrar();
+  const r = await tentar(() => sb.auth.signIn.email({ email, password: senha }));
+  if (r.error || !r.data?.user) throw new Error('E-mail ou senha incorretos.');
+  await aposEntrar(r.data.user);
 }
 
 export async function cadastrar(nome: string, email: string, senha: string): Promise<void> {
   const sb = await cliente();
   const r = await tentar(() => sb.auth.signUp.email({ name: nome, email, password: senha }));
   if (r.error || !r.data?.user) throw falha(r.error as { message?: string } | null, 'Não foi possível criar a conta.');
-  await aposEntrar();
+  await aposEntrar(r.data.user);
 }
 
-async function aposEntrar() {
-  const c = await lerConta();
-  if (!c) throw new Error('A conta foi criada, mas a sessão não abriu. Tente entrar com o e-mail e a senha.');
+async function aposEntrar(user: UsuarioAuth) {
+  const c = await lerConta(user);
+  if (!c) throw new Error('Não foi possível abrir a sessão. Tente entrar de novo.');
   publicar(c);
   if (c.nome && !lerAlunoLocal().nome.trim()) definirNomeLocal(c.nome);
-  await sincronizarProgresso();
+  // o login já deu certo: se a cópia do progresso falhar agora, ela é refeita no próximo avanço
+  await sincronizarProgresso().catch(() => {});
 }
 
 /** Envia ao e-mail um código para redefinir a senha. Não revela se o e-mail tem conta. */
@@ -132,7 +147,7 @@ export function sincronizarProgresso(): Promise<void> {
     const sb = await cliente();
     const [d, p] = await Promise.all([
       sb.from('disciplinas').select('id, slug'),
-      sb.from('progresso_episodios').select('disciplina_id, numero, iniciado_em, concluido_em, quiz_acertos, quiz_total').eq('aluno_id', conta.id),
+      comSessao(() => sb.from('progresso_episodios').select('disciplina_id, numero, iniciado_em, concluido_em, quiz_acertos, quiz_total').eq('aluno_id', conta.id)),
     ]);
     if (d.error || p.error) throw falha(d.error ?? p.error, 'Não foi possível sincronizar o progresso.');
     const slugDe = new Map<string, string>(d.data!.map(x => [x.id, x.slug]));
@@ -168,7 +183,7 @@ export function sincronizarProgresso(): Promise<void> {
       }];
     });
     if (enviar.length) {
-      const u = await sb.from('progresso_episodios').upsert(enviar, { onConflict: 'aluno_id,disciplina_id,numero' });
+      const u = await comSessao(() => sb.from('progresso_episodios').upsert(enviar, { onConflict: 'aluno_id,disciplina_id,numero' }));
       if (u.error) throw falha(u.error, 'Não foi possível enviar o progresso.');
     }
   })().finally(() => { sincronizando = null; });

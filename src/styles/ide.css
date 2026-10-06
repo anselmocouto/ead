@@ -149,3 +149,9 @@
 .lat-aviso.ok { border-color: var(--linha-2); color: var(--mut); }
 
 @media (max-width: 900px) { .inicio-elenco svg:nth-child(n+4) { display: none; } }
+
+/* quem está logado: à direita da barra de abas, visível em qualquer tamanho de tela */
+.ide-abas > .ide-conta { margin-left: auto; gap: 7px; flex-shrink: 0; position: sticky; right: 0; border-right: 0; border-left: 1px solid var(--linha); background: var(--bg-barra); color: var(--tx-2); font-weight: 600; }
+.ide-abas > .ide-conta.logado { color: var(--tx); }
+.ide-abas > .ide-conta.logado svg { color: var(--verde); }
+.ide-abas > .ide-conta:hover { color: var(--tx); background: #1C2330; }

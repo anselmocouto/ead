@@ -1,4 +1,5 @@
 import { banco } from '../data/cliente';
+import { comSessao } from '../lib/conta';
 import { CAMPOS_CURSO, paraCurso } from '../data/neon';
 import { ordenarCursos, porCurso } from '../lib/cursos';
 import type { Episodio } from '../domain/types';
@@ -35,13 +36,14 @@ interface ContaAuth { id: string; name?: string | null; email?: string | null }
 
 async function lerPerfil(user: ContaAuth): Promise<Usuario | null> {
   const sb = banco();
-  const buscar = () => sb.from('perfis').select('nome, papel').eq('id', user.id).maybeSingle();
+  // logo depois do login o cliente ainda pode mandar o token de visitante: comSessao espera e repete
+  const buscar = () => comSessao(() => sb.from('perfis').select('nome, papel').eq('id', user.id).maybeSingle());
   let r = await buscar();
   if (r.error) throw new Error(r.error.message);
   if (!r.data) {
     // primeiro acesso: o perfil nasce como aluno; o administrador promove a professor.
     // 23505 = já existe (outra chamada criou ao mesmo tempo): basta ler de novo.
-    const i = await sb.from('perfis').insert({ id: user.id, nome: user.name ?? '' });
+    const i = await comSessao(() => sb.from('perfis').insert({ id: user.id, nome: user.name ?? '' }));
     if (i.error && i.error.code !== '23505') throw new Error(i.error.message);
     r = await buscar();
     if (r.error || !r.data) throw new Error(r.error?.message ?? 'Não foi possível ler o seu perfil. Saia e entre de novo.');
@@ -54,9 +56,9 @@ async function lerPerfil(user: ContaAuth): Promise<Usuario | null> {
 // O perfil é lido uma vez por sessão: várias telas perguntam "quem sou eu" ao mesmo tempo.
 let perfilEmCache: { id: string; p: Promise<Usuario | null> } | null = null;
 
-async function usuarioAtual(): Promise<Usuario | null> {
-  const { data } = await banco().auth.getSession();
-  const user = data?.user as ContaAuth | undefined;
+/** `conhecido` é o usuário devolvido pelo próprio login: evita depender da sessão em cache. */
+async function usuarioAtual(conhecido?: ContaAuth): Promise<Usuario | null> {
+  const user = conhecido ?? ((await banco().auth.getSession()).data?.user as ContaAuth | undefined);
   if (!user) { perfilEmCache = null; return null; }
   if (perfilEmCache?.id !== user.id) {
     const p = lerPerfil(user);
@@ -71,12 +73,13 @@ export const repoNeon: EditorRepo = {
 
   sessao: usuarioAtual,
   async entrar(email, senha) {
-    const { error } = await banco().auth.signIn.email({ email, password: senha });
-    if (error) throw new Error('E-mail ou senha incorretos.');
+    let r: { data?: { user?: ContaAuth } | null; error?: unknown };
+    try { r = await banco().auth.signIn.email({ email, password: senha }); } catch { r = { error: true }; }
+    if (r.error || !r.data?.user) throw new Error('E-mail ou senha incorretos.');
     perfilEmCache = null;   // o papel pode ter mudado desde a última tentativa
-    const u = await usuarioAtual();
+    const u = await usuarioAtual(r.data.user);
     if (!u) {
-      const id = (await banco().auth.getSession()).data?.user?.id;
+      const id = r.data.user.id;
       perfilEmCache = null;
       await banco().auth.signOut();
       throw new Error(`Esta conta ainda é de aluno e não entra no editor. O administrador a promove pelo id: ${id}`);

@@ -3,6 +3,7 @@ import { IdeShell, type Aba } from '../shell/IdeShell';
 import { link } from '../lib/router';
 import { obterRepo, type EditorRepo, type Usuario } from './repo';
 import { Login } from './Login';
+import { iniciarConta } from '../lib/conta';
 import { Painel } from './Painel';
 import { DisciplinaEditor } from './DisciplinaEditor';
 import { EpisodioEditor } from './EpisodioEditor';
@@ -22,6 +23,10 @@ export default function Editor({ caminho }: { caminho: string[] }) {
   useEffect(() => {
     obterRepo().then(async r => { setRepo(r); setUsuario(await r.sessao()); }).catch(e => setErro(String(e.message ?? e)));
   }, []);
+
+  // a barra de cima mostra quem está logado: acompanha o login e a saída feitos aqui no editor
+  const idUsuario = usuario?.id;
+  useEffect(() => { if (usuario !== undefined) iniciarConta(); }, [idUsuario, usuario]);
 
   const sair = useCallback(async () => { await repo?.sair(); setUsuario(null); }, [repo]);
 
