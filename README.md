@@ -59,6 +59,15 @@ O editor fica em `#/editor` (ícone de lápis na barra lateral). Tem login, pain
 
 O código está em `src/editor`: `repo.ts` define o contrato de armazenamento, com as implementações `repoLocal.ts` e `repoNeon.ts`. No editor de episódio, título, elenco, cenas e falas são formulários. O visual da cena também tem formulário nos tipos mais usados (`src/editor/VisualForm.tsx`: abertura, cartões, código com cartões, quiz, sequência, comparação, linhas, barras, checklist e classificação), que cobrem cerca de 80% das cenas atuais; os demais tipos são editados em JSON, a partir de um modelo (`modelos.json`). Para dar formulário a mais um tipo, acrescente o caso em `VisualForm` e o tipo em `COM_FORMULARIO`.
 
+### Importar slides
+
+Em cada disciplina, o botão **Importar slides** (`#/editor/d/<slug>/importar`) transforma uma aula em um episódio novo, sempre como rascunho. O `.pptx` é lido no navegador (`src/editor/pptx.ts`): só o texto dos slides, as tabelas e as anotações do apresentador; quem tem slides em imagem pode colar o texto. O professor confere o que foi lido, desmarca o que não deve virar cena e escolhe:
+
+- **Sem IA**: cada slide vira uma cena de cartões e as anotações viram a fala. É um esqueleto para não partir do zero.
+- **Com IA**: a função `api/importar.ts` (Vercel) envia os slides à API da Anthropic e devolve o episódio completo (cenas, falas, visuais, quiz e diff do conhecimento). O editor valida a resposta contra o esquema antes de salvar; um visual fora do formato é trocado por um cartão simples e o professor é avisado.
+
+A geração com IA só liga quando existe a variável `ANTHROPIC_API_KEY` na Vercel (veja Deploy). Só professores e administradores usam, com limite de 5 gerações por pessoa por dia: a regra fica no banco (`registrar_importacao`, migração 0005) e a função a consulta com o token de quem pediu. O prompt está em `SISTEMA`, dentro de `api/importar.ts`.
+
 ## O Git como metáfora
 
 O que torna o app único é levar a sério a ideia de que estudar é versionar o que você sabe.
@@ -101,3 +110,5 @@ Permissões (RLS): qualquer pessoa lê o que está publicado; professores editam
 ## Deploy na Vercel
 
 Framework preset **Vite**. Build command `npm run build`, output `dist`. Se usar o banco, defina `VITE_CONTENT_SOURCE=neon` e `VITE_NEON_URL` nas variáveis de ambiente do projeto.
+
+Para a importação de slides com IA, crie uma chave em [platform.claude.com](https://platform.claude.com), defina um limite de gasto mensal na conta e cadastre a chave na Vercel como `ANTHROPIC_API_KEY` (Settings › Environment Variables), seguida de um novo deploy. A chave nunca vai para o código nem para o `.env` do front: variáveis sem o prefixo `VITE_` ficam só no servidor. A pasta `api/` é publicada pela Vercel como função; `vercel.json` dá a ela até 5 minutos por chamada.

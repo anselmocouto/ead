@@ -1,0 +1,5 @@
+{
+  "functions": {
+    "api/importar.ts": { "maxDuration": 300 }
+  }
+}

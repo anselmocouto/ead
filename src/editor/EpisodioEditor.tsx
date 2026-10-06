@@ -50,7 +50,12 @@ export function EpisodioEditor({ ctx, slug, numero }: { ctx: Ctx; slug: string; 
   };
   useEffect(() => {
     const e = base.dados?.[0];
-    if (e && !ep) { setInfo(e); carregar(e.conteudo); }
+    if (e && !ep) {
+      setInfo(e); carregar(e.conteudo);
+      // recado deixado pela importação de slides, mostrado uma vez só
+      const recado = sessionStorage.getItem('commit:importacao');
+      if (recado) { sessionStorage.removeItem('commit:importacao'); setAviso({ tipo: 'erro', texto: recado }); }
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [base.dados]);
 

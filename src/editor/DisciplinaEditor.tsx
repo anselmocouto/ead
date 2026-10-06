@@ -35,7 +35,7 @@ export function DisciplinaEditor({ ctx, slug }: { ctx: Ctx; slug: string }) {
           <h1>{d.nome}</h1>
           <p className="mut">{cursos.find(c => c.slug === d.curso)?.curso ?? 'curso não cadastrado'} · {d.responsavel ? `Professor responsável: ${d.responsavel}` : 'Sem professor responsável'} · {d.publicada ? 'publicada' : 'não publicada'}{d.cargaHoraria ? ` · ${d.cargaHoraria} h` : ' · carga horária não informada'}</p>
         </div>
-        <div className="ed-linha"><a className="ed-btn" href={link.editor('d', slug, 'alunos')}>Acompanhamento dos alunos</a><button type="button" className="btn-pri" onClick={novo}>Novo episódio</button></div>
+        <div className="ed-linha"><a className="ed-btn" href={link.editor('d', slug, 'alunos')}>Acompanhamento dos alunos</a><a className="ed-btn" href={link.editor('d', slug, 'importar')}>Importar slides</a><button type="button" className="btn-pri" onClick={novo}>Novo episódio</button></div>
       </header>
       {falha && <p className="ed-erro" role="alert">{falha}</p>}
 

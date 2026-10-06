@@ -11,6 +11,7 @@ import { Personagens } from './Personagens';
 import { Acompanhamento } from './Acompanhamento';
 import { Usuarios } from './Usuarios';
 import { PullRequests } from './PullRequests';
+import { Importar } from './Importar';
 import '../styles/editor.css';
 
 export interface Ctx { repo: EditorRepo; usuario: Usuario }
@@ -53,6 +54,9 @@ export default function Editor({ caminho }: { caminho: string[] }) {
   } else if (a === 'd' && slug && n === 'alunos') {
     abas = [{ rotulo: 'disciplinas', href: link.editor() }, { rotulo: slug, href: link.editor('d', slug) }, { rotulo: 'alunos', ativa: true }];
     tela = <Acompanhamento key={slug} ctx={ctx} slug={slug} />;
+  } else if (a === 'd' && slug && n === 'importar') {
+    abas = [{ rotulo: 'disciplinas', href: link.editor() }, { rotulo: slug, href: link.editor('d', slug) }, { rotulo: 'importar', ativa: true }];
+    tela = <Importar key={slug} ctx={ctx} slug={slug} />;
   } else if (a === 'd' && slug && numero > 0) {
     abas = [{ rotulo: 'disciplinas', href: link.editor() }, { rotulo: slug, href: link.editor('d', slug) }, { rotulo: `ep${String(numero).padStart(2, '0')}`, ativa: true }];
     tela = <EpisodioEditor key={`${slug}/${numero}`} ctx={ctx} slug={slug} numero={numero} />;
