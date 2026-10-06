@@ -12,6 +12,7 @@ import { Acompanhamento } from './Acompanhamento';
 import { Usuarios } from './Usuarios';
 import { PullRequests } from './PullRequests';
 import { Importar } from './Importar';
+import { CaixaDeConfirmacao } from './Confirmar';
 import '../styles/editor.css';
 
 export interface Ctx { repo: EditorRepo; usuario: Usuario }
@@ -92,6 +93,7 @@ export default function Editor({ caminho }: { caminho: string[] }) {
       }
     >
       <div className={`ed ${cheia ? 'ed-cheia' : 'ed-pagina'}`}>{tela}</div>
+      <CaixaDeConfirmacao />
     </IdeShell>
   );
 }

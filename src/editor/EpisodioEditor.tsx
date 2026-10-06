@@ -8,6 +8,7 @@ import { Carregando, mensagem, quando, Selo, useCarga } from './util';
 import { lerVisual, modelo, TIPOS_DE_CENA, validarEpisodio } from './validar';
 import { podeMesclar, rodarChecks } from './checks';
 import { diffEpisodio } from './diffEp';
+import { confirmar } from './Confirmar';
 import { NOME_DO_TIPO, temFormulario, VisualForm } from './VisualForm';
 import { motivoDe, sugerirConexoes, type Sugestao } from './sugestoes';
 import { carregarConteudo } from '../data/source';
@@ -271,7 +272,7 @@ export function EpisodioEditor({ ctx, slug, numero }: { ctx: Ctx; slug: string; 
                   <button type="button" className="ed-mini" aria-label={`Subir a cena ${i + 1}`} disabled={i === 0} onClick={() => { mudar(x => mover(x.cenas, i, -1)); escolherDepois(i - 1); }}>↑</button>
                   <button type="button" className="ed-mini" aria-label={`Descer a cena ${i + 1}`} disabled={i === ep.cenas.length - 1} onClick={() => { mudar(x => mover(x.cenas, i, 1)); escolherDepois(i + 1); }}>↓</button>
                   <button type="button" className="ed-mini" aria-label={`Remover a cena ${i + 1}`} disabled={ep.cenas.length === 1}
-                    onClick={() => { if (confirm(`Remover a cena ${i + 1}, “${c.titulo}”?`)) { mudar(x => { x.cenas.splice(i, 1); }); escolherDepois(Math.max(0, Math.min(sel, ep.cenas.length - 2))); } }}>×</button>
+                    onClick={async () => { if (await confirmar({ titulo: `Remover a cena ${i + 1}, “${c.titulo}”?`, texto: 'As falas e o visual dela saem do episódio. Enquanto você não salvar, a versão salva continua como estava.', confirmar: 'Remover cena', perigo: true })) { mudar(x => { x.cenas.splice(i, 1); }); escolherDepois(Math.max(0, Math.min(sel, ep.cenas.length - 2))); } }}>×</button>
                 </li>
               ))}
             </ol>
@@ -282,7 +283,7 @@ export function EpisodioEditor({ ctx, slug, numero }: { ctx: Ctx; slug: string; 
             <div className="ed-form">
               <label>Título da cena<input value={cena.titulo} onChange={e => mudar(x => { x.cenas[sel].titulo = e.target.value; })} /></label>
               <label>Tipo de visual
-                <select value={cena.visual.type} onChange={e => { if (confirm('Trocar o tipo substitui o visual desta cena por um modelo. Continuar?')) trocarTipo(e.target.value as Visual['type']); }}>
+                <select value={cena.visual.type} onChange={async e => { const tipo = e.target.value as Visual['type']; if (await confirmar({ titulo: 'Trocar o tipo desta cena?', texto: 'O visual atual da cena é substituído por um modelo do novo tipo. As falas continuam.', confirmar: 'Trocar tipo' })) trocarTipo(tipo); }}>
                   {TIPOS_DE_CENA.map(t => <option key={t} value={t}>{NOME_DO_TIPO[t]}{temFormulario(t) ? '' : ' (só em JSON)'}</option>)}
                 </select>
               </label>
@@ -362,7 +363,7 @@ export function EpisodioEditor({ ctx, slug, numero }: { ctx: Ctx; slug: string; 
                   {info.status === 'rascunho' && <button type="button" className="btn-pri" disabled={ocupado || !mesclavel} onClick={() => salvar('revisao', true)}>Abrir pull request</button>}
                   {admin && info.status !== 'publicado' && <button type="button" className="btn-pri" disabled={ocupado || !mesclavel} onClick={() => salvar('publicado', true)}>Fazer merge (publicar)</button>}
                   {admin && info.status === 'revisao' && <button type="button" className="ed-btn" disabled={ocupado} onClick={() => salvar('rascunho', false)}>Pedir alterações</button>}
-                  {admin && info.noAr && <button type="button" className="ed-btn" disabled={ocupado} onClick={() => { if (confirm('Arquivar tira o episódio do ar para os alunos. Continuar?')) salvar('arquivado', false); }}>Arquivar (tirar do ar)</button>}
+                  {admin && info.noAr && <button type="button" className="ed-btn" disabled={ocupado} onClick={async () => { if (await confirmar({ titulo: 'Arquivar este episódio?', texto: 'Ele sai do ar para os alunos. O conteúdo e o histórico ficam guardados, e dá para publicar de novo depois.', confirmar: 'Arquivar', perigo: true })) salvar('arquivado', false); }}>Arquivar (tirar do ar)</button>}
                   <button type="button" className="ed-btn" onClick={baixar}>Baixar JSON</button>
                   {info.noAr && <a href={link.episodio(slug, numero)}>Ver a versão no ar</a>}
                 </div>
@@ -423,7 +424,7 @@ export function EpisodioEditor({ ctx, slug, numero }: { ctx: Ctx; slug: string; 
                 {versoes.map(v => (
                   <li key={v.id}>
                     <div><Selo status={v.status} /> <b>{v.conteudo.titulo}</b><br /><span className="mut">{quando(v.criadoEm)} · {v.autor} · {v.conteudo.cenas.length} cenas</span></div>
-                    <button type="button" className="ed-btn" onClick={() => { if (!sujo || confirm('Carregar esta versão substitui o que está no editor e ainda não foi salvo. Continuar?')) { carregar(v.conteudo); setSujo(true); setAba('previa'); setAviso({ tipo: 'ok', texto: 'Versão carregada no editor. Salve para ficar com ela.' }); } }}>Carregar no editor</button>
+                    <button type="button" className="ed-btn" onClick={async () => { if (!sujo || await confirmar({ titulo: 'Carregar esta versão?', texto: 'Ela substitui o que está no editor e ainda não foi salvo.', confirmar: 'Carregar versão' })) { carregar(v.conteudo); setSujo(true); setAba('previa'); setAviso({ tipo: 'ok', texto: 'Versão carregada no editor. Salve para ficar com ela.' }); } }}>Carregar no editor</button>
                   </li>
                 ))}
               </ul>

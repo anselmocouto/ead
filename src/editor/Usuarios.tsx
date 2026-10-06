@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { Ctx } from './Editor';
 import type { Conta, Papel } from './repo';
 import { Carregando, mensagem, quando, useCarga } from './util';
+import { confirmar } from './Confirmar';
 
 const PAPEIS: [Papel, string, string][] = [
   ['aluno', 'Aluno', 'assiste aos episódios; não entra no editor'],
@@ -36,7 +37,7 @@ export function Usuarios({ ctx }: { ctx: Ctx }) {
   const mudar = async (c: Conta, papel: Papel) => {
     if (papel === c.papel) return;
     const de = responsavelDe(c);
-    if (papel === 'aluno' && de.length && !confirm(`${c.nome} é responsável por ${de.join(', ')}. Como aluno, deixa de poder editar. Continuar?`)) return;
+    if (papel === 'aluno' && de.length && !await confirmar({ titulo: `Tornar ${c.nome} aluno?`, texto: `${c.nome} é responsável por ${de.join(', ')}. Como aluno, deixa de poder editar.`, confirmar: 'Tornar aluno', perigo: true })) return;
     setOcupado(c.id); setAviso(null);
     try {
       await repo.definirPapel(c.id, papel);

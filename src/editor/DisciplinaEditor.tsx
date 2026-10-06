@@ -3,6 +3,7 @@ import type { Episodio } from '../domain/types';
 import { link } from '../lib/router';
 import type { Ctx } from './Editor';
 import { DisciplinaForm } from './DisciplinaForm';
+import { confirmar } from './Confirmar';
 import { Carregando, mensagem, quando, Selo, useCarga } from './util';
 
 export function DisciplinaEditor({ ctx, slug }: { ctx: Ctx; slug: string }) {
@@ -28,9 +29,12 @@ export function DisciplinaEditor({ ctx, slug }: { ctx: Ctx; slug: string }) {
   };
 
   const excluir = async (numero: number, titulo: string) => {
-    if (!confirm(`Excluir o rascunho ${String(numero).padStart(2, '0')} · ${titulo}?
-
-O episódio, as versões e os comentários dele são apagados. Não tem como desfazer.`)) return;
+    const sim = await confirmar({
+      titulo: `Excluir o rascunho ${String(numero).padStart(2, '0')} · ${titulo}?`,
+      texto: 'O episódio, as versões e os comentários dele são apagados. Não tem como desfazer.',
+      confirmar: 'Excluir rascunho', perigo: true,
+    });
+    if (!sim) return;
     setFalha(null);
     try { await repo.excluirEpisodio(slug, numero); recarregar(); }
     catch (e) { setFalha(mensagem(e)); }

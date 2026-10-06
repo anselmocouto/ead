@@ -7,6 +7,7 @@ import { limparEditorLocal } from './repoLocal';
 import type { DisciplinaEd, Status } from './repo';
 import { CursoCab } from '../shell/CursoCab';
 import { Carregando, useCarga } from './util';
+import { confirmar } from './Confirmar';
 
 const conta = (d: DisciplinaEd, s: Status) => d.episodios.filter(e => e.status === s).length;
 
@@ -84,7 +85,7 @@ export function Painel({ ctx }: { ctx: Ctx }) {
         <section className="ed-caixa ed-aviso">
           <h2>Modo local</h2>
           <p>As alterações ficam só neste navegador. Para levá-las ao repositório, use “Baixar JSON” em cada episódio. Quando o banco for ligado, o mesmo editor passa a salvar nele.</p>
-          <button type="button" className="ed-btn" onClick={() => { if (confirm('Descartar tudo o que foi feito no editor local e voltar ao conteúdo do repositório?')) { limparEditorLocal(); recarregar(); } }}>
+          <button type="button" className="ed-btn" onClick={async () => { if (await confirmar({ titulo: 'Descartar o que foi feito no editor local?', texto: 'Tudo o que está salvo só neste navegador é apagado, e o editor volta ao conteúdo do repositório. Não tem como desfazer.', confirmar: 'Descartar tudo', perigo: true })) { limparEditorLocal(); recarregar(); } }}>
             Descartar alterações locais
           </button>
         </section>
