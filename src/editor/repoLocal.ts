@@ -140,6 +140,15 @@ export const repoLocal: EditorRepo = {
     return { ...resumo(rec), conteudo, publicado };
   },
 
+  async excluirEpisodio(slug, numero) {
+    const { e, eps } = await montar();
+    exigir(e);
+    const k = chave(slug, numero), ant = eps.get(k);
+    if (!ant || ant.status !== 'rascunho' || ant.publicado) throw new Error('Só dá para excluir rascunho que nunca foi publicado.');
+    delete e.episodios[k]; delete e.versoes[k]; delete e.comentarios[k];
+    gravar(e);
+  },
+
   async versoes(slug, numero) { return ler().versoes[chave(slug, numero)] ?? []; },
   async comentarios(slug, numero) { return ler().comentarios[chave(slug, numero)] ?? []; },
 

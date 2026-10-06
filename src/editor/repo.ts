@@ -63,6 +63,8 @@ export interface EditorRepo {
   episodio(slug: string, numero: number): Promise<EpisodioEd | null>;
   /** Devolve o episódio como ficou: o status pedido pode ser rebaixado (professor editando publicado vai para revisão). */
   salvarEpisodio(slug: string, numero: number, conteudo: Episodio, status: Status): Promise<EpisodioEd>;
+  /** Só para rascunho que nunca foi ao ar; leva junto versões e comentários. Não tem volta. */
+  excluirEpisodio(slug: string, numero: number): Promise<void>;
   versoes(slug: string, numero: number): Promise<Versao[]>;
   comentarios(slug: string, numero: number): Promise<Comentario[]>;
   comentar(slug: string, numero: number, texto: string): Promise<void>;

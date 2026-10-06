@@ -151,6 +151,13 @@ export const repoNeon: EditorRepo = {
     return paraEd(linha as LinhaEp);
   },
 
+  async excluirEpisodio(slug, numero) {
+    const disc = await idDisciplina(slug);
+    // a regra (rascunho nunca publicado) é do banco: se ele não deixar, nenhuma linha volta
+    const apagadas = ok(await banco().from('episodios').delete().eq('disciplina_id', disc).eq('numero', numero).select('id'));
+    if (apagadas.length === 0) throw new Error('Só dá para excluir rascunho que nunca foi publicado.');
+  },
+
   async versoes(slug, numero): Promise<Versao[]> {
     const ep = await idEpisodio(slug, numero);
     const linhas = ok(await banco().from('episodio_versoes')

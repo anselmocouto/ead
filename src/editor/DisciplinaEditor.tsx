@@ -27,6 +27,15 @@ export function DisciplinaEditor({ ctx, slug }: { ctx: Ctx; slug: string }) {
     catch (e) { setFalha(mensagem(e)); }
   };
 
+  const excluir = async (numero: number, titulo: string) => {
+    if (!confirm(`Excluir o rascunho ${String(numero).padStart(2, '0')} · ${titulo}?
+
+O episódio, as versões e os comentários dele são apagados. Não tem como desfazer.`)) return;
+    setFalha(null);
+    try { await repo.excluirEpisodio(slug, numero); recarregar(); }
+    catch (e) { setFalha(mensagem(e)); }
+  };
+
   return (
     <div style={{ ['--trilha' as string]: d.cor }}>
       <header className="ed-cab">
@@ -49,7 +58,11 @@ export function DisciplinaEditor({ ctx, slug }: { ctx: Ctx; slug: string }) {
                 <td><a href={link.editor('d', slug, e.numero)}>{e.titulo}</a></td>
                 <td><Selo status={e.status} noAr={e.noAr} /></td>
                 <td className="mut">{quando(e.atualizadoEm)}</td>
-                <td><a href={link.editor('d', slug, e.numero)}>Editar</a></td>
+                <td className="ed-acoes">
+                  <a href={link.editor('d', slug, e.numero)}>Editar</a>
+                  {/* só rascunho que nunca foi ao ar: o que já foi publicado é arquivado, não excluído */}
+                  {e.status === 'rascunho' && !e.noAr && <button type="button" className="ed-excluir" onClick={() => excluir(e.numero, e.titulo)}>Excluir</button>}
+                </td>
               </tr>
             ))}
             {d.episodios.length === 0 && <tr><td colSpan={5} className="mut">Nenhum episódio ainda.</td></tr>}
