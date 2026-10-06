@@ -20,6 +20,51 @@
     "Matriz de riscos",
     "Comunicação"
   ],
+  "aprendizados": [
+    {
+      "tipo": "+",
+      "texto": "Gerenciar passa por cinco grupos de processos: iniciação, planejamento, execução, monitoramento e encerramento"
+    },
+    {
+      "tipo": "-",
+      "texto": "Monitoramento é uma fase que vem depois da execução"
+    },
+    {
+      "tipo": "+",
+      "texto": "Monitorar é uma vigília constante, em paralelo ao trabalho"
+    },
+    {
+      "tipo": "+",
+      "texto": "A EAP quebra o projeto em entregas pequenas o bastante para estimar, cobrindo 100% do trabalho"
+    },
+    {
+      "tipo": "+",
+      "texto": "Marcos são pontos de verificação com data; dependência é o que só começa depois de outra coisa"
+    },
+    {
+      "tipo": "-",
+      "texto": "Dá para estimar no chute: “uns três dias, fácil”"
+    },
+    {
+      "tipo": "+",
+      "texto": "Estimativa de três pontos: (otimista + 4 × provável + pessimista) ÷ 6"
+    },
+    {
+      "tipo": "+",
+      "texto": "Risco alto precisa de mitigação, plano B e um dono"
+    },
+    {
+      "tipo": "+",
+      "texto": "Má notícia cedo é boa notícia"
+    }
+  ],
+  "conexoes": [
+    {
+      "disciplina": "front-end",
+      "episodio": 3,
+      "motivo": "os 3 sprints da atividade são marcos de um cronograma"
+    }
+  ],
   "cenas": [
     {
       "titulo": "Abertura",
@@ -510,13 +555,6 @@
           "expressao": "happy"
         }
       ]
-    }
-  ],
-  "conexoes": [
-    {
-      "disciplina": "front-end",
-      "episodio": 3,
-      "motivo": "os 3 sprints da atividade são marcos de um cronograma"
     }
   ]
 }

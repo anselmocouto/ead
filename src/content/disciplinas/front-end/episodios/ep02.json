@@ -21,6 +21,48 @@
     "Tabelas",
     "Formulários"
   ],
+  "aprendizados": [
+    {
+      "tipo": "-",
+      "texto": "HTML é uma linguagem de programação"
+    },
+    {
+      "tipo": "+",
+      "texto": "HTML é linguagem de marcação: descreve o significado de cada pedaço do conteúdo"
+    },
+    {
+      "tipo": "+",
+      "texto": "Uma tag tem abertura, atributos, conteúdo e fechamento; algumas são vazias, como img e br"
+    },
+    {
+      "tipo": "+",
+      "texto": "Todo documento tem DOCTYPE, head (com o charset UTF-8) e body"
+    },
+    {
+      "tipo": "-",
+      "texto": "Dá para fazer a página inteira só com div"
+    },
+    {
+      "tipo": "+",
+      "texto": "header, nav, main e footer ajudam leitores de tela, buscadores e quem mantém o código"
+    },
+    {
+      "tipo": "+",
+      "texto": "Imagem sem alt é barreira, e o texto do link diz para onde ele leva"
+    },
+    {
+      "tipo": "+",
+      "texto": "Tabela é só para dados; posicionar é trabalho do CSS"
+    },
+    {
+      "tipo": "-",
+      "texto": "O placeholder substitui o label"
+    },
+    {
+      "tipo": "+",
+      "texto": "Campo de formulário precisa de label e de name: sem name, ele nem é enviado"
+    }
+  ],
   "cenas": [
     {
       "titulo": "Abertura",

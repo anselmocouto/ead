@@ -19,6 +19,32 @@
     "Perguntas da banca",
     "Checklist"
   ],
+  "aprendizados": [
+    {
+      "tipo": "-",
+      "texto": "Dá para montar o pacote de gestão na véspera do checkpoint"
+    },
+    {
+      "tipo": "+",
+      "texto": "O checkpoint avalia o pacote em uso real: pitch, TAP, PMC e a ferramenta com cartões andando"
+    },
+    {
+      "tipo": "+",
+      "texto": "Coerência é o que mais pesa na rubrica: pitch, TAP e PMC contam a mesma história"
+    },
+    {
+      "tipo": "+",
+      "texto": "Admitir o que está fraco vale nota: a autocrítica faz parte da rubrica"
+    },
+    {
+      "tipo": "+",
+      "texto": "Um roteiro de 5 minutos: pitch e MVP, TAP em síntese, canvas, quadro ao vivo e autocrítica"
+    },
+    {
+      "tipo": "+",
+      "texto": "Ensaiar as perguntas da banca é ensaiar a compreensão"
+    }
+  ],
   "cenas": [
     {
       "titulo": "Abertura",

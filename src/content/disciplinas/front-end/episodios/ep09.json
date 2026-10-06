@@ -21,6 +21,40 @@
     "Requisitos",
     "Erros clássicos"
   ],
+  "aprendizados": [
+    {
+      "tipo": "+",
+      "texto": "O navegador transforma o HTML numa árvore, o DOM, e o JavaScript pode alterá-la"
+    },
+    {
+      "tipo": "-",
+      "texto": "Mudar a página pelo JavaScript altera o arquivo HTML"
+    },
+    {
+      "tipo": "+",
+      "texto": "A mudança vive na memória: o arquivo continua igual"
+    },
+    {
+      "tipo": "+",
+      "texto": "querySelector aceita qualquer seletor CSS; textContent e classList alteram o elemento"
+    },
+    {
+      "tipo": "+",
+      "texto": "Evento é “quando X acontecer, rode Y”: o navegador chama a sua função"
+    },
+    {
+      "tipo": "+",
+      "texto": "Para renderizar uma lista: map gera o HTML de cada item, join cola tudo e innerHTML põe na página"
+    },
+    {
+      "tipo": "+",
+      "texto": "Os dados originais nunca mudam; cada filtro cria uma visão derivada"
+    },
+    {
+      "tipo": "+",
+      "texto": "Evento, filtro, render: é o ciclo de toda interface"
+    }
+  ],
   "cenas": [
     {
       "titulo": "Abertura",

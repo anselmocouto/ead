@@ -20,6 +20,40 @@
     "Visão",
     "MVP"
   ],
+  "aprendizados": [
+    {
+      "tipo": "-",
+      "texto": "Quando o projeto termina, o sistema acaba junto"
+    },
+    {
+      "tipo": "+",
+      "texto": "O projeto acaba; o produto continua vivendo, versão após versão"
+    },
+    {
+      "tipo": "+",
+      "texto": "Sucesso de projeto é cumprir prazo, custo e escopo; sucesso de produto é gerar valor"
+    },
+    {
+      "tipo": "+",
+      "texto": "Software é intangível e muda o tempo todo, e a manutenção custa mais que o desenvolvimento inicial"
+    },
+    {
+      "tipo": "+",
+      "texto": "O tipo de produto (sob encomenda, SaaS, interno, embarcado) muda a forma de gerir"
+    },
+    {
+      "tipo": "+",
+      "texto": "No início do ciclo de vida, aprender rápido vale mais que construir muito"
+    },
+    {
+      "tipo": "-",
+      "texto": "MVP é uma versão malfeita para lançar rápido"
+    },
+    {
+      "tipo": "+",
+      "texto": "MVP é a menor versão que entrega valor e gera aprendizado: pequena, mas completa no essencial"
+    }
+  ],
   "cenas": [
     {
       "titulo": "Abertura",

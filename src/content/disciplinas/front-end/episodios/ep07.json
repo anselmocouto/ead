@@ -20,6 +20,40 @@
     "Simulado",
     "Plano de estudo"
   ],
+  "aprendizados": [
+    {
+      "tipo": "+",
+      "texto": "A prova tem interpretação de código e uma parte prática de construir uma página"
+    },
+    {
+      "tipo": "+",
+      "texto": "Campo sem label não é acessível; campo sem name não é enviado"
+    },
+    {
+      "tipo": "-",
+      "texto": "No CSS, a regra que vem por último sempre vence"
+    },
+    {
+      "tipo": "+",
+      "texto": "A ordem só desempata quando a especificidade é igual"
+    },
+    {
+      "tipo": "-",
+      "texto": "8 === \"8\" é verdadeiro"
+    },
+    {
+      "tipo": "+",
+      "texto": "=== compara valor e tipo: o número 8 não é a string \"8\""
+    },
+    {
+      "tipo": "+",
+      "texto": "Simulado com cronômetro: 15 minutos de HTML, 15 de CSS e 10 de JavaScript"
+    },
+    {
+      "tipo": "+",
+      "texto": "Estudar de 30 a 50 minutos por dia vence a maratona de véspera"
+    }
+  ],
   "cenas": [
     {
       "titulo": "Abertura",

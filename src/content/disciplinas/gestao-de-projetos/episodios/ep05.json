@@ -19,6 +19,36 @@
     "Passado, presente, futuro",
     "Leitura de validação"
   ],
+  "aprendizados": [
+    {
+      "tipo": "-",
+      "texto": "Um plano de 40 páginas deixa a equipe alinhada"
+    },
+    {
+      "tipo": "+",
+      "texto": "O Project Model Canvas põe o plano numa folha de 13 blocos, feita em grupo e à vista de todos"
+    },
+    {
+      "tipo": "+",
+      "texto": "Os blocos respondem a cinco perguntas: por quê, o quê, quem, como, quando e quanto"
+    },
+    {
+      "tipo": "+",
+      "texto": "A justificativa olha para o passado, o objetivo é o presente e o benefício é o futuro"
+    },
+    {
+      "tipo": "-",
+      "texto": "“Ter o sistema” é o benefício do projeto"
+    },
+    {
+      "tipo": "+",
+      "texto": "Benefício é o que melhora por causa da entrega, não a entrega reescrita"
+    },
+    {
+      "tipo": "+",
+      "texto": "Ler o canvas em voz alta, como uma história, revela os furos do plano"
+    }
+  ],
   "cenas": [
     {
       "titulo": "Abertura",

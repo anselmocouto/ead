@@ -20,6 +20,47 @@
     "TAP",
     "Premissa × restrição × risco"
   ],
+  "aprendizados": [
+    {
+      "tipo": "-",
+      "texto": "Definir o projeto por escrito atrasa: melhor sair programando"
+    },
+    {
+      "tipo": "+",
+      "texto": "Corrigir um mal-entendido no papel leva minutos; no código pronto, custa semanas"
+    },
+    {
+      "tipo": "+",
+      "texto": "Objetivo SMART: específico, mensurável, atingível, relevante e com prazo"
+    },
+    {
+      "tipo": "+",
+      "texto": "Escopo é o que será entregue; o não-escopo, por escrito, evita decepção lá na frente"
+    },
+    {
+      "tipo": "+",
+      "texto": "Scope creep é o escopo crescer “só mais uma coisinha” por vez"
+    },
+    {
+      "tipo": "+",
+      "texto": "O TAP autoriza o projeto a existir e cabe em uma página"
+    },
+    {
+      "tipo": "-",
+      "texto": "Prazo apertado é um risco"
+    },
+    {
+      "tipo": "+",
+      "texto": "Premissa é assumida, restrição é imposta e risco é incerto"
+    }
+  ],
+  "conexoes": [
+    {
+      "disciplina": "front-end",
+      "episodio": 3,
+      "motivo": "os requisitos da Atividade Prática I são o escopo do seu projeto"
+    }
+  ],
   "cenas": [
     {
       "titulo": "Abertura",
@@ -458,13 +499,6 @@
           "expressao": "happy"
         }
       ]
-    }
-  ],
-  "conexoes": [
-    {
-      "disciplina": "front-end",
-      "episodio": 3,
-      "motivo": "os requisitos da Atividade Prática I são o escopo do seu projeto"
     }
   ]
 }

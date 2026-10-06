@@ -22,6 +22,44 @@
     "Spread",
     "Módulos"
   ],
+  "aprendizados": [
+    {
+      "tipo": "+",
+      "texto": "O defer faz o script esperar o HTML"
+    },
+    {
+      "tipo": "-",
+      "texto": "var serve para declarar variáveis"
+    },
+    {
+      "tipo": "+",
+      "texto": "const por padrão, let só quando o valor muda, e var nunca"
+    },
+    {
+      "tipo": "+",
+      "texto": "Template literal usa crase e ${}; comparar é sempre com ==="
+    },
+    {
+      "tipo": "+",
+      "texto": "Arrow function com retorno implícito: n => n * 2"
+    },
+    {
+      "tipo": "+",
+      "texto": "Array de objetos é o formato de toda lista de verdade, e o primeiro item é o zero"
+    },
+    {
+      "tipo": "+",
+      "texto": "Destructuring extrai propriedades de uma vez; spread copia e combina"
+    },
+    {
+      "tipo": "+",
+      "texto": "Criar uma versão nova em vez de mexer na antiga é imutabilidade"
+    },
+    {
+      "tipo": "+",
+      "texto": "export disponibiliza e import usa: cada arquivo é um módulo"
+    }
+  ],
   "cenas": [
     {
       "titulo": "Abertura",

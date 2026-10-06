@@ -20,6 +20,43 @@
     "Guia de decisão",
     "Cartão bem escrito"
   ],
+  "aprendizados": [
+    {
+      "tipo": "-",
+      "texto": "Uma ferramenta completa gerencia o projeto por você"
+    },
+    {
+      "tipo": "+",
+      "texto": "Primeiro o processo; a ferramenta só o torna visível"
+    },
+    {
+      "tipo": "+",
+      "texto": "O maior valor da ferramenta é ser a fonte única da verdade, onde todos veem o estado real"
+    },
+    {
+      "tipo": "+",
+      "texto": "No Trello, o quadro é o projeto, a lista é a etapa e o cartão é a tarefa"
+    },
+    {
+      "tipo": "+",
+      "texto": "No GitHub Projects, a tarefa é uma issue, e “closes #42” no commit a fecha sozinha"
+    },
+    {
+      "tipo": "+",
+      "texto": "Cartão bem escrito: verbo + objeto no título, o que significa pronto, prazo e um responsável só"
+    },
+    {
+      "tipo": "+",
+      "texto": "Escolhida a ferramenta, ela não se troca até o fim do semestre"
+    }
+  ],
+  "conexoes": [
+    {
+      "disciplina": "front-end",
+      "episodio": 5,
+      "motivo": "organize os sprints da Atividade Prática II num quadro"
+    }
+  ],
   "cenas": [
     {
       "titulo": "Abertura",
@@ -456,13 +493,6 @@
           "expressao": "happy"
         }
       ]
-    }
-  ],
-  "conexoes": [
-    {
-      "disciplina": "front-end",
-      "episodio": 5,
-      "motivo": "organize os sprints da Atividade Prática II num quadro"
     }
   ]
 }

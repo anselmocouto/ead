@@ -21,6 +21,48 @@
     "Front × back",
     "DevTools"
   ],
+  "aprendizados": [
+    {
+      "tipo": "+",
+      "texto": "Da URL à tela são cinco etapas: digitar, DNS, conexão, pedido e resposta, e renderização"
+    },
+    {
+      "tipo": "+",
+      "texto": "O DNS traduz o nome do site num endereço IP"
+    },
+    {
+      "tipo": "+",
+      "texto": "O cliente pede e o servidor responde; HTTP é o idioma dessa conversa"
+    },
+    {
+      "tipo": "-",
+      "texto": "O servidor lembra de mim entre um pedido e outro"
+    },
+    {
+      "tipo": "+",
+      "texto": "Cada pedido HTTP é independente; cookies e tokens é que criam a memória"
+    },
+    {
+      "tipo": "+",
+      "texto": "GET busca, POST cria, PUT atualiza e DELETE remove: é o CRUD"
+    },
+    {
+      "tipo": "+",
+      "texto": "Status 2xx deu certo, 3xx redireciona, 4xx é erro do pedido e 5xx é erro do servidor"
+    },
+    {
+      "tipo": "+",
+      "texto": "HTTPS criptografa a conversa e confirma a identidade do site"
+    },
+    {
+      "tipo": "-",
+      "texto": "Validar no front-end já garante a segurança"
+    },
+    {
+      "tipo": "+",
+      "texto": "Todo código do front é público: o servidor sempre valida de novo"
+    }
+  ],
   "cenas": [
     {
       "titulo": "Abertura",

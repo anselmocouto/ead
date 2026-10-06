@@ -18,6 +18,39 @@
     "Treino de questões",
     "Dicas"
   ],
+  "aprendizados": [
+    {
+      "tipo": "+",
+      "texto": "A prova tem uma parte teórica e um estudo de caso"
+    },
+    {
+      "tipo": "+",
+      "texto": "A revisão começa pelos próprios artefatos: quem viveu o checkpoint já praticou quase tudo"
+    },
+    {
+      "tipo": "+",
+      "texto": "No estudo de caso, a resposta está nos detalhes do texto"
+    },
+    {
+      "tipo": "+",
+      "texto": "Na dúvida entre premissa, restrição e risco: foi assumido, imposto ou é incerto?"
+    },
+    {
+      "tipo": "-",
+      "texto": "Errar no treino é sinal de que não estou pronto"
+    },
+    {
+      "tipo": "+",
+      "texto": "Errar no treino mostra exatamente o que revisar"
+    }
+  ],
+  "conexoes": [
+    {
+      "disciplina": "front-end",
+      "episodio": 7,
+      "motivo": "as duas preparam para a prova intermediária"
+    }
+  ],
   "cenas": [
     {
       "titulo": "Abertura",
@@ -285,13 +318,6 @@
           "expressao": "happy"
         }
       ]
-    }
-  ],
-  "conexoes": [
-    {
-      "disciplina": "front-end",
-      "episodio": 7,
-      "motivo": "as duas preparam para a prova intermediária"
     }
   ]
 }

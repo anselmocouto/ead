@@ -21,6 +21,44 @@
     "Qual método?",
     "Imutabilidade"
   ],
+  "aprendizados": [
+    {
+      "tipo": "-",
+      "texto": "Para percorrer uma lista é preciso um laço for"
+    },
+    {
+      "tipo": "+",
+      "texto": "forEach percorre, find acha um item, some e every respondem sim ou não"
+    },
+    {
+      "tipo": "+",
+      "texto": "map cria um array novo, do mesmo tamanho, com cada item transformado"
+    },
+    {
+      "tipo": "+",
+      "texto": "filter é uma peneira: só passa quem responde true"
+    },
+    {
+      "tipo": "+",
+      "texto": "reduce resume a lista inteira num único valor"
+    },
+    {
+      "tipo": "+",
+      "texto": "Os métodos se encadeiam: filtrar e depois mapear"
+    },
+    {
+      "tipo": "-",
+      "texto": "Ordenar com sort não mexe no array original"
+    },
+    {
+      "tipo": "+",
+      "texto": "sort altera o original: ordene uma cópia"
+    },
+    {
+      "tipo": "+",
+      "texto": "Jeito imutável: adicionar com spread, remover com filter, atualizar com map"
+    }
+  ],
   "cenas": [
     {
       "titulo": "Abertura",

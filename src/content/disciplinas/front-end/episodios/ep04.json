@@ -22,6 +22,44 @@
     "Grid",
     "Mobile-first"
   ],
+  "aprendizados": [
+    {
+      "tipo": "+",
+      "texto": "Uma regra CSS tem seletor e, dentro das chaves, declarações de propriedade e valor"
+    },
+    {
+      "tipo": "+",
+      "texto": "Para estilo, prefira classes; o CSS profissional fica num arquivo externo"
+    },
+    {
+      "tipo": "-",
+      "texto": "Quando duas regras brigam, vence sempre a última do arquivo"
+    },
+    {
+      "tipo": "+",
+      "texto": "Vence a regra mais específica; a ordem só desempata"
+    },
+    {
+      "tipo": "+",
+      "texto": "Tudo é uma caixa: conteúdo, padding, borda e margem"
+    },
+    {
+      "tipo": "+",
+      "texto": "box-sizing: border-box impede o padding de aumentar a largura da caixa"
+    },
+    {
+      "tipo": "+",
+      "texto": "Flexbox organiza em uma dimensão e Grid em duas; na prática, os dois juntos"
+    },
+    {
+      "tipo": "+",
+      "texto": "Mobile-first: o CSS base é para a tela pequena, e a media query melhora para cima"
+    },
+    {
+      "tipo": "-",
+      "texto": "!important é a saída para conflito de estilo"
+    }
+  ],
   "cenas": [
     {
       "titulo": "Abertura",

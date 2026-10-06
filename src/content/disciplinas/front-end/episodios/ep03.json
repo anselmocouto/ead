@@ -21,6 +21,40 @@
     "Erros clássicos",
     "Entrega"
   ],
+  "aprendizados": [
+    {
+      "tipo": "+",
+      "texto": "O Projeto Semestral evolui com o curso: HTML agora, depois CSS, JavaScript e React"
+    },
+    {
+      "tipo": "+",
+      "texto": "Os requisitos: três páginas com menu e semântica completa, tabela de dados e formulário com validação nativa"
+    },
+    {
+      "tipo": "-",
+      "texto": "Lorem ipsum serve como conteúdo do projeto"
+    },
+    {
+      "tipo": "+",
+      "texto": "O conteúdo é real, sobre um tema em que você consegue escrever de verdade"
+    },
+    {
+      "tipo": "+",
+      "texto": "A home se chama index.html, e tudo fica dentro de uma pasta só"
+    },
+    {
+      "tipo": "+",
+      "texto": "O teste é no Live Server, não abrindo o arquivo direto"
+    },
+    {
+      "tipo": "+",
+      "texto": "O trabalho vem em três sprints: esqueleto, conteúdo e formulário"
+    },
+    {
+      "tipo": "+",
+      "texto": "Indentar o código ajuda a enxergar tag sem fechar"
+    }
+  ],
   "cenas": [
     {
       "titulo": "Abertura",

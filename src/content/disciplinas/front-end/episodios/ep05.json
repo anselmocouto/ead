@@ -21,6 +21,36 @@
     "Erros clássicos",
     "Fluxo no DevTools"
   ],
+  "aprendizados": [
+    {
+      "tipo": "+",
+      "texto": "O mesmo HTML ganha cara de site só com CSS, sem mexer no conteúdo"
+    },
+    {
+      "tipo": "+",
+      "texto": "A fundação vem primeiro: paleta anotada, reset e fonte no body com fallback"
+    },
+    {
+      "tipo": "+",
+      "texto": "No máximo duas famílias de fonte por site"
+    },
+    {
+      "tipo": "+",
+      "texto": "O site precisa ficar perfeito em 320, 768 e 1200 pixels"
+    },
+    {
+      "tipo": "+",
+      "texto": "CSS organizado conta nota: um comentário por seção"
+    },
+    {
+      "tipo": "-",
+      "texto": "Ajustar o CSS é salvar e recarregar até dar certo"
+    },
+    {
+      "tipo": "+",
+      "texto": "Ajuste direto no DevTools até ficar bom, e só então copie a regra para o arquivo"
+    }
+  ],
   "cenas": [
     {
       "titulo": "Abertura",
