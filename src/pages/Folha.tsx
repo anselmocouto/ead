@@ -24,6 +24,8 @@ const porExtenso = (d: Date) => d.toLocaleDateString('pt-BR', { day: 'numeric', 
 
 /** A folha do certificado (A4 paisagem), usada na emissão e na conferência pública. */
 export function Folha({ d }: { d: DadosFolha }) {
+  const igual = (a?: string | null, b?: string | null) => !!a && !!b && a.trim().toLowerCase() === b.trim().toLowerCase();
+  const mesmaPessoa = igual(d.professor, d.assinatura?.nome);
   return (
     <article className="cert" aria-label="Certificado">
       <div className="cert-moldura">
@@ -44,8 +46,13 @@ export function Folha({ d }: { d: DadosFolha }) {
         </p>
         <p className="cert-data">{d.cidade ? `${d.cidade}, ` : ''}{porExtenso(d.data)}</p>
         <footer>
-          <Assinatura nome={d.professor} cargo="Professor responsável" falta="[Professor responsável]" />
-          {d.assinatura && <Assinatura nome={d.assinatura.nome} cargo={d.assinatura.cargo} />}
+          {/* a mesma pessoa nos dois cargos assina uma vez só */}
+          {mesmaPessoa
+            ? <Assinatura nome={d.professor} cargo={`Professor responsável e ${d.assinatura!.cargo.toLowerCase()}`} />
+            : <>
+                <Assinatura nome={d.professor} cargo="Professor responsável" falta="[Professor responsável]" />
+                {d.assinatura && <Assinatura nome={d.assinatura.nome} cargo={d.assinatura.cargo} />}
+              </>}
         </footer>
         {d.codigo
           ? <p className="cert-nota">Certificado emitido e assinado eletronicamente. Código de verificação: <b className="mono">{d.codigo}</b>. Confira em {d.enderecoVerificacao}</p>

@@ -213,3 +213,18 @@ ul.ed-erro { padding-left: 18px; display: flex; flex-direction: column; gap: 3px
 .ed-sugestoes li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; align-items: center; padding: 10px 12px; }
 .ed-sugestoes li + li { border-top: 1px solid var(--linha); }
 .ed-sugestoes li > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+
+/* formulário do visual da cena */
+.vf-dica { padding: 8px 12px; border-left: 3px solid var(--trilha, var(--rosa)); background: var(--bg); border-radius: 0 6px 6px 0; }
+.vf-lista { display: flex; flex-direction: column; gap: 8px; }
+.vf-lista h4 { margin: 0; font-size: 14px; font-weight: 600; }
+.vf-item { border: 1px solid var(--linha); border-radius: 8px; padding: 10px 12px 12px; background: var(--bg-fundo); }
+.vf-item-cab { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 6px; align-items: center; margin-bottom: 8px; font-size: 12.5px; }
+.vf-item-cab .ed-mini { min-width: 32px; min-height: 32px; }
+.vf-nota { display: flex; flex-direction: column; gap: 6px; padding-top: 6px; border-top: 1px solid var(--linha); }
+.ed label.vf-num input { max-width: 110px; }
+.vf-opcoes { margin: 0; padding: 10px 12px; border: 1px solid var(--linha); border-radius: 8px; display: flex; flex-direction: column; gap: 6px; }
+.vf-opcoes legend { padding: 0 6px; font-size: 13px; color: var(--tx-2); }
+.vf-opcao { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+.ed .vf-opcao input[type="radio"] { width: 20px; min-height: 20px; height: 20px; accent-color: var(--verde); }
+.vf-opcoes .ed-btn { align-self: flex-start; }

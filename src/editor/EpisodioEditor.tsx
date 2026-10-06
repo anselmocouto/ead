@@ -8,6 +8,7 @@ import { Carregando, mensagem, quando, Selo, useCarga } from './util';
 import { lerVisual, modelo, TIPOS_DE_CENA, validarEpisodio } from './validar';
 import { podeMesclar, rodarChecks } from './checks';
 import { diffEpisodio } from './diffEp';
+import { NOME_DO_TIPO, temFormulario, VisualForm } from './VisualForm';
 import { motivoDe, sugerirConexoes, type Sugestao } from './sugestoes';
 import { carregarConteudo } from '../data/source';
 
@@ -37,6 +38,8 @@ export function EpisodioEditor({ ctx, slug, numero }: { ctx: Ctx; slug: string; 
   const [aviso, setAviso] = useState<{ tipo: 'ok' | 'erro'; texto: string } | null>(null);
   const [ocupado, setOcupado] = useState(false);
   const [comentario, setComentario] = useState('');
+  // quem prefere pode editar o visual em JSON; os tipos sem formulário só têm essa opção
+  const [emJson, setEmJson] = useState(false);
   // sugestões de conexão: nulo = ainda não pediu; lista vazia = pediu e não achou nada
   const [sugestoes, setSugestoes] = useState<Sugestao[] | null>(null);
   const [buscando, setBuscando] = useState(false);
@@ -83,6 +86,12 @@ export function EpisodioEditor({ ctx, slug, numero }: { ctx: Ctx; slug: string; 
     const r = lerVisual(txt);
     setErrosVisual(r.erros);
     if (r.visual) mudar(e => { e.cenas[sel].visual = r.visual!; });
+  };
+  // o formulário entrega o visual pronto; o JSON acompanha, e o esquema diz se algo ficou faltando
+  const aplicarVisual = (v: Visual) => {
+    const txt = jsonDe(v);
+    setVisualTxt(txt); setErrosVisual(lerVisual(txt).erros);
+    mudar(e => { e.cenas[sel].visual = v; });
   };
   const trocarTipo = (tipo: Visual['type']) => {
     const v = modelo(tipo);
@@ -269,12 +278,22 @@ export function EpisodioEditor({ ctx, slug, numero }: { ctx: Ctx; slug: string; 
               <label>Título da cena<input value={cena.titulo} onChange={e => mudar(x => { x.cenas[sel].titulo = e.target.value; })} /></label>
               <label>Tipo de visual
                 <select value={cena.visual.type} onChange={e => { if (confirm('Trocar o tipo substitui o visual desta cena por um modelo. Continuar?')) trocarTipo(e.target.value as Visual['type']); }}>
-                  {TIPOS_DE_CENA.map(t => <option key={t} value={t}>{t}</option>)}
+                  {TIPOS_DE_CENA.map(t => <option key={t} value={t}>{NOME_DO_TIPO[t]}{temFormulario(t) ? '' : ' (só em JSON)'}</option>)}
                 </select>
               </label>
-              <label className="larga">Visual (JSON). O campo <code>s</code> ou <code>at</code> é o passo em que o elemento aparece.
-                <textarea className="mono" rows={12} spellCheck={false} value={visualTxt} onChange={e => editarVisual(e.target.value)} aria-invalid={errosVisual.length > 0} />
-              </label>
+              {temFormulario(cena.visual.type) && !emJson ? (
+                <>
+                  <p className="mut larga vf-dica"><b>Passo</b> é o número que liga o visual às falas: um elemento com passo 2 aparece quando chega a fala marcada com passo 2.</p>
+                  <VisualForm v={cena.visual} aoMudar={aplicarVisual} />
+                </>
+              ) : (
+                <label className="larga">Visual (JSON). O campo <code>s</code> ou <code>at</code> é o passo em que o elemento aparece.
+                  <textarea className="mono" rows={12} spellCheck={false} value={visualTxt} onChange={e => editarVisual(e.target.value)} aria-invalid={errosVisual.length > 0} />
+                </label>
+              )}
+              {temFormulario(cena.visual.type)
+                ? <div className="larga"><button type="button" className="ed-btn" onClick={() => setEmJson(!emJson)}>{emJson ? 'Voltar ao formulário' : 'Editar em JSON (avançado)'}</button></div>
+                : <p className="mut larga">Este tipo de cena ainda não tem formulário: o visual é editado em JSON, a partir do modelo.</p>}
               {errosVisual.length > 0 && <ul className="ed-erro larga">{errosVisual.map((e, i) => <li key={i}>{e}</li>)}</ul>}
             </div>
 

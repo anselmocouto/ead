@@ -57,7 +57,7 @@ O editor fica em `#/editor` (ícone de lápis na barra lateral). Tem login, pain
 - **Sem banco (padrão)**: funciona em modo local, com dois usuários de demonstração (administrador e professor). O que for alterado fica salvo só no navegador, por cima dos JSON de `src/content`; “Baixar JSON” em cada episódio leva a alteração para o repositório.
 - **Com o banco** (`VITE_CONTENT_SOURCE=neon`): o mesmo editor usa login por e-mail e senha e salva no banco. As permissões são as do banco.
 
-O código está em `src/editor`: `repo.ts` define o contrato de armazenamento, com as implementações `repoLocal.ts` e `repoNeon.ts`. No editor de episódio, título, elenco, cenas e falas são formulários; o visual de cada cena é editado em JSON, a partir de um modelo de cada tipo (`modelos.json`).
+O código está em `src/editor`: `repo.ts` define o contrato de armazenamento, com as implementações `repoLocal.ts` e `repoNeon.ts`. No editor de episódio, título, elenco, cenas e falas são formulários. O visual da cena também tem formulário nos tipos mais usados (`src/editor/VisualForm.tsx`: abertura, cartões, código com cartões, quiz, sequência, comparação, linhas, barras, checklist e classificação), que cobrem cerca de 80% das cenas atuais; os demais tipos são editados em JSON, a partir de um modelo (`modelos.json`). Para dar formulário a mais um tipo, acrescente o caso em `VisualForm` e o tipo em `COM_FORMULARIO`.
 
 ## O Git como metáfora
 
