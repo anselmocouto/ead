@@ -8,6 +8,8 @@ import { Carregando, mensagem, quando, Selo, useCarga } from './util';
 import { lerVisual, modelo, TIPOS_DE_CENA, validarEpisodio } from './validar';
 import { podeMesclar, rodarChecks } from './checks';
 import { diffEpisodio } from './diffEp';
+import { motivoDe, sugerirConexoes, type Sugestao } from './sugestoes';
+import { carregarConteudo } from '../data/source';
 
 const EXPRESSOES: [Expressao, string][] = [['normal', 'Normal'], ['happy', 'Feliz'], ['surprised', 'Surpresa']];
 type Aba = 'previa' | 'revisao' | 'historico';
@@ -35,6 +37,9 @@ export function EpisodioEditor({ ctx, slug, numero }: { ctx: Ctx; slug: string; 
   const [aviso, setAviso] = useState<{ tipo: 'ok' | 'erro'; texto: string } | null>(null);
   const [ocupado, setOcupado] = useState(false);
   const [comentario, setComentario] = useState('');
+  // sugestões de conexão: nulo = ainda não pediu; lista vazia = pediu e não achou nada
+  const [sugestoes, setSugestoes] = useState<Sugestao[] | null>(null);
+  const [buscando, setBuscando] = useState(false);
 
   const carregar = (e: Episodio, cena = 0) => {
     const c = structuredClone(e);
@@ -99,6 +104,18 @@ export function EpisodioEditor({ ctx, slug, numero }: { ctx: Ctx; slug: string; 
   };
   // professor que salva um episódio arquivado volta a ter um rascunho
   const manter: Status = !admin && info.status === 'arquivado' ? 'rascunho' : info.status;
+
+  // compara este episódio com os publicados das outras disciplinas do curso
+  const sugerir = async () => {
+    setBuscando(true);
+    try { setSugestoes(sugerirConexoes(ep, slug, (await carregarConteudo()).disciplinas)); }
+    catch (x) { setAviso({ tipo: 'erro', texto: mensagem(x) }); }
+    finally { setBuscando(false); }
+  };
+  const aceitar = (s: Sugestao) => {
+    mudar(x => { (x.conexoes ??= []).push({ disciplina: s.disciplina, episodio: s.episodio, motivo: motivoDe(s) }); });
+    setSugestoes(l => l && l.filter(o => o !== s));
+  };
 
   const baixar = () => {
     const a = document.createElement('a');
@@ -192,6 +209,25 @@ export function EpisodioEditor({ ctx, slug, numero }: { ctx: Ctx; slug: string; 
               <button type="button" className="ed-btn" disabled={outras.length === 0} onClick={() => mudar(x => { (x.conexoes ??= []).push({ disciplina: outras[0].slug, episodio: 1, motivo: '' }); })}>Adicionar conexão</button>
             </div>
             <p className="mut">Aparecem como linhas tracejadas no mapa de progresso do aluno.</p>
+            <div className="ed-linha">
+              <button type="button" className="ed-btn" disabled={buscando || outras.length === 0} onClick={sugerir}>{buscando ? 'Procurando…' : 'Sugerir conexões'}</button>
+              <span className="mut">Compara os tópicos e títulos com os episódios publicados das outras disciplinas do curso.</span>
+            </div>
+            {sugestoes && sugestoes.length === 0 && <p className="mut">Nenhuma sugestão: não achei outro episódio com assuntos em comum o bastante. Você ainda pode adicionar uma conexão à mão.</p>}
+            {sugestoes && sugestoes.length > 0 && (
+              <ul className="ed-sugestoes">
+                {sugestoes.map(s => (
+                  <li key={`${s.disciplina}/${s.episodio}`}>
+                    <div>
+                      <b>{s.nomeDisciplina} · ep. {s.episodio}: {s.titulo}</b>
+                      <span className="mut">em comum: {s.termos.join(', ')}</span>
+                    </div>
+                    <button type="button" className="ed-btn" onClick={() => aceitar(s)}>Aceitar</button>
+                    <button type="button" className="ed-mini" aria-label={`Dispensar a sugestão ${s.nomeDisciplina} episódio ${s.episodio}`} onClick={() => setSugestoes(l => l && l.filter(o => o !== s))}>×</button>
+                  </li>
+                ))}
+              </ul>
+            )}
             <ol className="ed-falas">
               {(ep.conexoes ?? []).map((c, i) => (
                 <li key={i} className="ed-linha-conexao">

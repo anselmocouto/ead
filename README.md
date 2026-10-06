@@ -63,7 +63,7 @@ O código está em `src/editor`: `repo.ts` define o contrato de armazenamento, c
 
 O que torna o app único é levar a sério a ideia de que estudar é versionar o que você sabe.
 
-- **Mapa de progresso** (`#/mapa`): o curso como um `git log --graph`. `main` é o curso, cada disciplina é um ramo, cada episódio é um commit e concluir a disciplina é o merge de volta. Linhas tracejadas ligam episódios de disciplinas diferentes; elas vêm do campo `conexoes` do episódio (`{ disciplina, episodio, motivo }`).
+- **Mapa de progresso** (`#/mapa`): o curso como um `git log --graph`. `main` é o curso, cada disciplina é um ramo, cada episódio é um commit e concluir a disciplina é o merge de volta. Linhas tracejadas ligam episódios de disciplinas diferentes; elas vêm do campo `conexoes` do episódio (`{ disciplina, episodio, motivo }`). As conexões são cadastradas à mão no editor do episódio; o botão “Sugerir conexões” propõe candidatas comparando tópicos e títulos com os episódios publicados das outras disciplinas do curso (`src/editor/sugestoes.ts`), e o professor aceita ou dispensa.
 - **Diff do conhecimento**: ao terminar um episódio o aluno "faz o commit" e vê o que mudou no que sabe. As linhas vêm de `aprendizados` (`+` passa a saber, `-` deixa de confundir); sem elas, entram os tópicos do episódio.
 - **Revisão como pull request** (no editor): enviar para revisão abre um PR `rascunho/epNN → main`, com checks automáticos (`src/editor/checks.ts`), a conversa e os arquivos alterados (diff cena a cena contra a versão no ar, `src/editor/diffEp.ts`). O merge, feito pelo administrador, publica. Check obrigatório reprovado bloqueia abrir o PR e fazer o merge.
 
